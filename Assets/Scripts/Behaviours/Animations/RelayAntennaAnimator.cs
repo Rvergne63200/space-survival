@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de l'antenne relais (modèle Resources/Models/RelayAntenna).
+/// Partie visuelle de l'antenne relais (modèle Resources/Models/Machines/RelayAntenna).
 /// À placer sur la racine de l'instance, à côté de l'Animator (RelayAntenna.controller).
 /// Le controller a 3 couches indépendantes :
 ///   "Dish"     : Dish_Deploy / Dish_Undeploy   (parabole qui se relève / se rabat)

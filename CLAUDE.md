@@ -108,7 +108,7 @@ Pars de ce qu'il a observé. S'il manque une information (quel objet, où exacte
 
 ## Fichiers et outils
 
-- **Racine du projet** : rien en vrac. Les fichiers Blender vont dans `ArtPipeline/Blends/<Model>.blend`, les rendus dans `ArtPipeline/Renders/<Model>_<vue>.png`, les scripts Blender dans `ArtPipeline/Blender/`. Les modèles exportés vont dans `Assets/Resources/Models/<Model>/` (voir `Instructions/Pipeline 3D/11 - Export FBX`).
+- **Racine du projet** : rien en vrac. Les fichiers Blender vont dans `ArtPipeline/Blends/<Model>.blend`, les scripts Blender dans `ArtPipeline/Blender/`. Les rendus de contrôle ne sont **pas** stockés dans le projet (dossier temporaire / scratchpad). Les modèles exportés vont dans `Assets/Resources/Models/<Catégorie>/<Model>/` (voir `Instructions/Pipeline 3D/11 - Export FBX`).
 - **Python n'est pas installé** : pour un script local, utilise Node.js (`node`). Le Python des modèles s'exécute dans Blender via le MCP.
 - Shell Windows : les chemins contiennent des espaces et des accents, mets-les entre guillemets.
 - Ne touche pas à `obsidian/.obsidian/` (configuration de l'application Obsidian).

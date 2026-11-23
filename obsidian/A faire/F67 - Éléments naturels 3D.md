@@ -10,16 +10,17 @@ statut: en cours
 
 Modèles 3D d'éléments naturels posés sur le terrain généré, pour les formes qu'un relief en grille (heightmap) ne peut pas faire : arches, falaises en surplomb, rochers, éboulis. Demande de l'utilisateur (2026-11-23), à traiter après la refonte du terrain ([[R22 - Refonte de la génération du terrain|R22]]).
 
-## Choix de l'utilisateur (2026-11-23)
+## Choix de l'utilisateur
 
 - **Méthode** : un modèle validé d'abord (rocher moyen, validé), puis les déclinaisons avec la même méthode.
 - **Roche** : rouille d'abord ; le basalte plus tard.
 - **Rôle** : décor avec collision (on contourne ou on grimpe), sans interaction.
 - **Éléments voulus** : rochers gros, moyens et petits ; arches ; pitons et cheminées (rochers en équilibre, aiguilles) ; orgues de basalte et blocs de lave figée ; éboulis, dalles fissurées et affleurements à moitié enterrés ; fragments de météorite, croûtes de sel et polygones de dessiccation.
+- **Géants pour habiller les falaises** (2026-11-24) : pans de falaise, blocs géants, buttes et mesas, surplombs et corniches ; détail de près par une texture de détail partagée.
 
 ## Avancement
 
-19 modèles de roche rouille (`rk_build.py`, `ArtPipeline/Blends/Rocks.blend`), un dossier Unity par famille, un jeu de textures cuites par modèle, un enfant `Collider` simplifié (MeshCollider invisible à l'import). **À voir en jeu.**
+30 modèles de roche rouille (`rk_build.py`, `ArtPipeline/Blends/Rocks.blend`) dans `Assets/Resources/Models/Nature/`, un dossier par famille, un jeu de textures cuites par modèle, la texture de détail partagée `Rock_Detail` (grain net de près), un enfant `Collider` simplifié (MeshCollider invisible à l'import). Vus en jeu par l'utilisateur le 2026-11-24 : « ça rend bien ».
 
 | Famille (dossier) | Modèles | Taille | Triangles |
 |---|---|---|---|
@@ -33,11 +34,19 @@ Modèles 3D d'éléments naturels posés sur le terrain généré, pour les form
 | `Rock_Scree` | 01 (éboulis de blocs) | 4,7 × 3,2 m | 13 400 |
 | `Rock_Slab` | 01 (dalle fissurée en plaques, à moitié enterrée) | 5,1 × 3,7 m | 5 500 |
 | `Rock_Outcrop` | 01 (affleurement de couches inclinées en gradins) | 6,5 × 3 m | 11 400 |
+| `Rock_Cliff` | 01 à 03 (pans de falaise ; 03 courbe, bout arrondi d'une avancée de plateau) | 20 à 30 m de large, 11 à 17 m de haut | ~16 500 |
+| `Rock_Giant` | 01 à 03 (blocs géants éboulés) | 8 à 14 m | ~14 000 |
+| `Rock_Butte` | 01, 02 (tours à sommet plat sur éboulis) | 28 et 36 m de haut | ~19 000 |
+| `Rock_Mesa` | 01 (mesa allongée, trois masses) | 43 × 22 m, 22 m de haut | 17 800 |
+| `Rock_Ledge` | 01, 02 (couche en surplomb sur un abri sous roche) | 14 et 20 m de large | 12 700 et 13 800 |
+
+- Origine des géants : le sol au pied de la façade, façade vers +Z Unity, enfoncés de 1 à 2 m pour entrer dans la pente.
+- Les corniches, buttes et la mesa sont restées à leur première cuisson (taches de couleur à l'échelle absolue, creux des corniches sur presque toute la largeur) : la recuisson a été arrêtée, l'utilisateur les a jugées bonnes en jeu. Le script contient les réglages corrigés, à relancer si besoin.
 
 - [x] Rochers petits, moyens et grands, arches, cheminées, rocher en équilibre, aiguille, éboulis, dalle, affleurement (roche rouille).
-- [ ] Validation en jeu (échelle face au joueur, accord avec le sol `Ground_Rust`, enfoncement sur les pentes).
+- [x] Géants : pans de falaise, blocs géants, buttes, mesa, corniches ; texture de détail sur tous les rochers.
 - [ ] Variantes basalte, orgues de basalte, lave figée.
 - [ ] Fragments de météorite, croûtes de sel, polygones de dessiccation.
-- [ ] Placement par la génération du monde (code, avec [[F31 - Structures générées|F31]]) : les modèles sont enfoncés de 5 à 50 cm sous leur origine pour suivre un sol irrégulier.
+- [ ] Placement par la génération du monde (code, avec [[F31 - Structures générées|F31]]) : petits rochers enfoncés de 5 à 50 cm, géants de 1 à 2 m ; pans de falaise et corniches alignés le long des paliers de [[Terrain procédural]].
 
 Voir aussi : [[Objets du décor]] · [[Paysages de la planète]] · [[09 - Textures]] · [[12 - Import Unity]]

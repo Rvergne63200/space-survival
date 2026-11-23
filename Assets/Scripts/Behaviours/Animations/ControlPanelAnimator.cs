@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle du panneau de contrôle (modèle Resources/Models/ControlPanel) : pupitre holographique.
+/// Partie visuelle du panneau de contrôle (modèle Resources/Models/Machines/ControlPanel) : pupitre holographique.
 /// À placer sur la racine de l'instance, à côté de l'Animator (ControlPanel.controller, une couche) :
 ///   Power_On : la barre du projecteur (objet "Projector") sort de son logement à l'arrière du pupitre, puis l'écran
 ///              holographique (objet "Hologram") se déploie depuis la lentille

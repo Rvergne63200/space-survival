@@ -37,7 +37,7 @@ tags: [jeu-colonie, pipeline-3d, blender]
   - les pièces fixes sont fusionnées dans `Body` / `Base`.
 - **Collection** `Models`. Les objets dont le nom commence par `_` (caméra, lumières de preview) ne sont ni supprimés ni exportés.
 - **Un `.blend` par modèle ou par kit**, sauvegardé dans **`ArtPipeline/Blends/<Model>.blend`** (les blends existants y sont). Ne jamais le mettre sous `Assets/`, ni à la racine du projet ou dans un dossier par modèle à la racine.
-- **Rendus de preview** dans **`ArtPipeline/Renders/<Model>_<vue>.png`** (ex. `ControlPanel_on.png`). Rien à la racine du projet.
+- **Rendus de preview** : jamais stockés dans le projet (choix de l'utilisateur, 2026-11-24). Ils vont dans un dossier temporaire (scratchpad de la session), et ceux à montrer sont envoyés directement à l'utilisateur.
 - **Budget indicatif :** de quelques milliers à environ 20 000 triangles par module.
 
 [[00 - Index Pipeline 3D|Index]] · ← [[09 - Textures]] · [[11 - Export FBX]] →

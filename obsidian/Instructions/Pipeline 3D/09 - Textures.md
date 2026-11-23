@@ -33,7 +33,18 @@ Un rocher n'est pas un relief en grille : la méthode des gisements est adaptée
 3. **Modèle du jeu** : la forme remeshée au voxel du budget de triangles, plaquée sur le modèle détaillé (shrinkwrap), triangulée, UV en Smart UV Project (60°). Pas de couture visible, la cuisson part de bruits en coordonnées objet. Le remesh donne environ 1,5 fois le nombre de triangles visé.
 4. **Collider** : copie décimée du modèle du jeu (1/8 des triangles, 120 au moins), enfant `Collider` (voir [[12 - Import Unity]]).
 5. **Matériau** et **cuisson** comme pour les gisements (cage = voxel du modèle du jeu, 4 cm au moins ; distance 2,5 × la cage : une cage plus courte laisse des points clairs). Poussière sur les faces tournées vers le haut et au pied : discrète (≤ 0,32), sinon elle fait des taches claires.
-6. **Rangement** : un dossier Unity par famille (`Rock_Small/`, `Rock_Arch/`…), un jeu de textures `<Model>_*` par modèle (1024 pour les petits, 2048 sinon, plafonné à 2048 par l'import), tous les modèles dans `ArtPipeline/Blends/Rocks.blend` (modèle détaillé supprimé après la cuisson, le script le recrée).
+6. **Rangement** : un dossier Unity par famille sous `Models/Nature/` (`Rock_Small/`, `Rock_Arch/`…), un jeu de textures `<Model>_*` par modèle (1024 pour les petits, 2048 sinon, plafonné à 2048 par l'import), tous les modèles dans `ArtPipeline/Blends/Rocks.blend` (modèle détaillé supprimé après la cuisson, le script le recrée).
+7. **Texture de détail** (`Nature/Rock_Detail`, `build_detail_texture`) : grain de roche raccordable, tuile de 1,5 m en 1024, gris centré sur 0,5 (neutre pour le detail x2 du Standard) avec sa normal map. Tous les rochers ont un 2e jeu d'UV `DetailUV` (les UV de base remis à l'échelle du monde : Smart UV garde une seule densité par modèle). Net de près même sur une paroi de 25 m, sans coût par modèle.
+   - Pas de microfissures aléatoires dans le détail : elles font des « vers » en boucle.
+
+### Géants (habillage des falaises, 2026-11-24)
+
+- **Pans de falaise** (`Rock_Cliff`) : une paroi continue faite de **tranches qui se chevauchent** le long de X (enveloppe des points de façade et du dos de chaque tranche), façade et crête suivant un bruit lisse ; les bouts s'abaissent et reculent pour se fondre dans la pente. Des blocs juxtaposés font un mur de briques ; un bruit de façade faible fait une caisse (le bruit de `mathutils` reste vers ±0,4 : l'amplifier).
+- **Corniches** (`Rock_Ledge`) : paroi + couche dure en surplomb + creux booléen étroit (30 % de la largeur de chaque côté) : un creux sur toute la largeur fait une table.
+- **Buttes et mesa** : colonnes à paliers de 3 m, anneaux peu variés (0,97 à 1,02) et chevauchement de moitié, sur un éboulis de pied.
+- **Budget** : `hp_verts` 600 000 pour le modèle détaillé ; `lo_k = 1,2` sur le voxel du modèle du jeu (le remesh donne ~1,5 fois les triangles visés) : 14 000 à 19 000 triangles.
+- **Marge d'UV** 0,01 (au lieu de 0,004) : une marge étroite laisse des pointes sombres le long des coutures dans les mipmaps.
+- **Taches de couleur** agrandies de √(unit / 1,5) pour `unit` ≥ 2,5 : à l'échelle absolue, les géants ressemblent à une éponge vus de loin.
 
 - Le sol orange existe aussi en texture raccordable pour le terrain : `Assets/Terrain/Ground_<Zone>.terrainlayer` (`ground_build.py`, tuile de 16 m), une texture par zone de sol (voir [[Terrain procédural]]).
 

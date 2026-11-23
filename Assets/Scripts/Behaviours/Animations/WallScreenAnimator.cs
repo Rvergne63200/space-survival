@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de l'écran mural (modèle Resources/Models/WallScreen) : télévision incurvée accrochée au mur plein
+/// Partie visuelle de l'écran mural (modèle Resources/Models/Furniture/WallScreen) : télévision incurvée accrochée au mur plein
 /// des dômes. Modèle statique, sans Animator : à placer sur la racine de l'instance.
 /// Origine du modèle : point de contact avec le mur, au milieu de la hauteur de l'écran ; le dos est contre le mur,
 /// la face avant vers l'intérieur du dôme (+Z de la racine).

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle du panneau solaire au sol (modèle Resources/Models/SolarPanel).
+/// Partie visuelle du panneau solaire au sol (modèle Resources/Models/Machines/SolarPanel).
 /// À placer sur la racine de l'instance, à côté de l'Animator (SolarPanel.controller, 2 couches indépendantes) :
 ///   "Panel"    : Panel_Deploy / Panel_Fold (ailes qui se déplient puis inclinaison de 30° vers l'avant)
 ///   "Rotation" : Rotate_Loop (la tête tourne sur l'axe vertical, 1 tour en 4 s) / Idle (arrêt sur place)

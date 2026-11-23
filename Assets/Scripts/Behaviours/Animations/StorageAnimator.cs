@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle des modèles de stockage (Resources/Models/Crate_Small, Crate_Large, Cabinet).
+/// Partie visuelle des modèles de stockage (Resources/Models/Furniture/Crate_Small, Crate_Large, Cabinet).
 /// Script commun : les trois modèles ont exactement la même logique, une paire de clips d'ouverture / fermeture
 /// (Lid_Open / Lid_Close pour les caissons, Doors_Open / Doors_Close pour l'armoire), détectée dans le controller.
 /// À placer sur la racine de l'instance, à côté de l'Animator (le .controller du modèle, une couche).

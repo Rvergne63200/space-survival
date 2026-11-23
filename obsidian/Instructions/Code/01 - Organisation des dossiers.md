@@ -32,7 +32,7 @@ Un nouveau script va dans le dossier de son domaine. Un nouveau domaine prend un
 | `Assets/Prefabs/<Domaine>/` | `Build/` (structures, connecteurs), `Environment/` (objets du monde ; `Energy/` pour les machines électriques), `Entities/`, `Camera/`, `UI/` |
 | `Assets/ScriptableObjects/` | `Items/` (items du jeu), `TestItems/` (items de test `T…`), `Recipes/`, `Structures/` |
 | `Assets/UI/` | `Menus/` et `Game/` : UXML et USS (`Menus.uss`, `Game.uss`), modifiables dans le UI Builder |
-| `Assets/Resources/` | `Models/<Model>/` (modèles exportés, voir [[11 - Export FBX]]), matériaux, shaders et sprites chargés par le code |
+| `Assets/Resources/` | `Models/<Catégorie>/<Model>/` (modèles exportés, rangés par nature : `Buildings`, `Machines`, `Furniture`, `Deposits`, `Nature`, `Vehicles`, voir [[11 - Export FBX]]), matériaux, shaders et sprites chargés par le code |
 | `Assets/Scenes/` | `Bootstrap`, `0_MainMenu`, `0_World`, `1_TestScene` |
 
 Voir aussi : [[02 - Conventions de code]] · [[00 - Index Code]]

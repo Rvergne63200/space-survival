@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Solar panel (placed item 29): a generator whose power follows the sun. The model (Resources/Models/SolarPanel) is
+// Solar panel (placed item 29): a generator whose power follows the sun. The model (Resources/Models/Machines/SolarPanel) is
 // moved by its SolarPanelAnimator, on the model child:
 // - On: it deploys, then its head turns toward the sun (sun of the DayNightCycle). Off (or held off by a distribution
 //   panel): it folds and its head goes back to its rest pose, toward the front of the object

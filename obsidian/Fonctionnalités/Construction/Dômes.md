@@ -4,7 +4,7 @@ tags: [jeu-colonie, fonctionnalite, construction, batiments]
 
 # Dômes
 
-Prefabs `Prefabs/Build/Dome_8m`, `Dome_12m`, `Dome_16m`, modèles `Resources/Models/Dome_<taille>`, assets `ScriptableObjects/Structures/Dome_<taille>`, dans le catalogue.
+Prefabs `Prefabs/Build/Dome_8m`, `Dome_12m`, `Dome_16m`, modèles `Resources/Models/Buildings/Dome_<taille>`, assets `ScriptableObjects/Structures/Dome_<taille>`, dans le catalogue.
 
 - Rayon 4, 6 et 8 m. Coût 10 fer + 15 bois, 20 + 30, 35 + 50 ; remboursement 5, 10 et 17 fer.
 - Chacun a son intérieur (`Interior`, voir [[Intérieur des bâtiments]]), sa prise électrique (`PowerSocket`, juste dehors, à +Z, voir [[Électricité des bâtiments]]), sa borne intérieure (`PanelTerminal`) et le composant `Dome` :

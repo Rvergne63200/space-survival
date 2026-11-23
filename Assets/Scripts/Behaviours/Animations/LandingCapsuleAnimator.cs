@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de la capsule d'atterrissage (modèle Resources/Models/LandingCapsule), premier abri du joueur.
+/// Partie visuelle de la capsule d'atterrissage (modèle Resources/Models/Vehicles/LandingCapsule), premier abri du joueur.
 /// À placer sur la racine de l'instance, à côté de l'Animator (LandingCapsule.controller, une couche) :
 ///   Door_Open / Door_Close : la porte de la facette avant se rabat vers l'extérieur et devient la rampe d'accès.
 /// Voyant (matériau *_Status, au-dessus de la porte) : bleu porte fermée, orange porte ouverte, clignotant pendant le mouvement.

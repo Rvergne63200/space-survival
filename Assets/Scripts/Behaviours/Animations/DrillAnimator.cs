@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de la foreuse (modèle Resources/Models/Drill) : derrick à trépied, tête à molettes poussée par deux vérins.
+/// Partie visuelle de la foreuse (modèle Resources/Models/Machines/Drill) : derrick à trépied, tête à molettes poussée par deux vérins.
 /// À placer sur la racine de l'instance, à côté de l'Animator (Drill.controller, 2 couches indépendantes) :
 ///   "Feed" : Drill_Lower / Drill_Raise (le chariot descend la tête dans le sol, ou la remonte)
 ///   "Spin" : Drill_Spin (rotation de la tête, 1 tour en 2 s à vitesse 1, paramètre SpinSpeed) / Idle

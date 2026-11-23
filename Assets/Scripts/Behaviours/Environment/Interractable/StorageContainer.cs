@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Placed storage (items 8 Large Crate, 31 Small Crate, 32 Cabinet; models Resources/Models/Crate_Large, Crate_Small,
+// Placed storage (items 8 Large Crate, 31 Small Crate, 32 Cabinet; models Resources/Models/Furniture/Crate_Large, Crate_Small,
 // Cabinet, moved by their StorageAnimator on the model child):
 // - Interaction: opens its storage next to the inventory (Searcher) and opens the lid or the doors; closing the interface
 //   closes them

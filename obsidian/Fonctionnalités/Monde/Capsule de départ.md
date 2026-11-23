@@ -6,7 +6,7 @@ tags: [jeu-colonie, fonctionnalite, monde, modeles]
 
 Prefab `SpaceCapsule`, posé dans `0_World`.
 
-- Le modèle `Resources/Models/LandingCapsule` (cabine octogonale sur 4 pieds, porte qui se rabat en rampe), avec son `Animator` (`LandingCapsule.controller`), `LandingCapsuleAnimator` et `LandingCapsule`.
+- Le modèle `Resources/Models/Vehicles/LandingCapsule` (cabine octogonale sur 4 pieds, porte qui se rabat en rampe), avec son `Animator` (`LandingCapsule.controller`), `LandingCapsuleAnimator` et `LandingCapsule`.
 - L'intérieur est vide pour l'instant (sol de la cabine à 0,72 m au-dessus de l'origine du modèle).
 - Posée sur le terrain par `ChunkManager.ToReplace` : le bas de ses colliders (les `MeshCollider` des pieds) est placé 5 cm au-dessus de la surface.
 - Le joueur commence avec un inventaire et une barre d'outils vides. Un coffre de test avec tous les items est posé à côté (voir [[Scènes et chargement]]).

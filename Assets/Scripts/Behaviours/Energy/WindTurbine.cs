@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Wind turbine (placed item 33, prefab Prefabs/Environment/Energy/WindTurbine): a generator whose power follows the wind
-// of the WeatherSystem. The model (Resources/Models/WindTurbine) is moved by its WindTurbineAnimator, on the model child:
+// of the WeatherSystem. The model (Resources/Models/Machines/WindTurbine) is moved by its WindTurbineAnimator, on the model child:
 // - On: it deploys (mast, then blades), its nacelle turns to face the wind and its rotor turns with the wind. Off (or held
 //   off by a distribution panel): it slows down, folds its blades and lowers its mast
 // - Power: "generation" (the max) x a curve of the wind speed: nothing under "cutInSpeed", full from "ratedSpeed"

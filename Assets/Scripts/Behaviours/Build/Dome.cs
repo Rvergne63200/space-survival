@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Dome (prefabs Prefabs/Build/Dome_8m, Dome_12m, Dome_16m, model Resources/Models/Dome_<size>), on the root:
+// Dome (prefabs Prefabs/Build/Dome_8m, Dome_12m, Dome_16m, model Resources/Models/Buildings/Dome_<size>), on the root:
 // - Connectors: airlocks and corridors attach to its wall through its connector (DomeConnection), created as children
 // - Mask: its materials are replaced by masked copies (shaders SpaceSurvival/Masked Standard and Masked Transparent):
 //   what is inside the mask of a connector is not drawn

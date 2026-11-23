@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de l'éolienne (modèle Resources/Models/WindTurbine).
+/// Partie visuelle de l'éolienne (modèle Resources/Models/Machines/WindTurbine).
 /// À placer sur la racine de l'instance, à côté de l'Animator (WindTurbine.controller, 2 couches indépendantes) :
 ///   "Deploy" : Turbine_Deploy / Turbine_Fold (mât télescopique + pales qui se déplient / se replient)
 ///   "Rotor"  : Rotor_Spin (1 tour en 2 s à vitesse 1, paramètre RotorSpeed) / Idle

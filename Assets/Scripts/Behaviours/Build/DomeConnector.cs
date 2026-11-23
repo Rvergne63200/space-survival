@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Connector between a dome and what is attached to it (airlock, corridor), on the root of the prefabs
-// Prefabs/Build/Connectors/DomeConnector_<size> (model Resources/Models/DomeConnector_<size>). Created by DomeConnection
+// Prefabs/Build/Connectors/DomeConnector_<size> (model Resources/Models/Buildings/DomeConnector_<size>). Created by DomeConnection
 // as a child of the dome, at the wall: origin on the outer skin of the wall at ground level, +Z outward. Its child
 // "Socket" is the flange where the airlock or the corridor starts.
 // Mask: a box (local space) where the dome is hidden (masked shaders of the dome, see Dome) and where its colliders

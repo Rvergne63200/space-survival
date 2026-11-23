@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle de la station de craft (modèle Resources/Models/CraftStation) :
+/// Partie visuelle de la station de craft (modèle Resources/Models/Machines/CraftStation) :
 /// allumage / extinction (animation + fondu des néons) et fabrication (bras + laser + anneau de scan).
 /// À placer sur la racine de l'instance du modèle, à côté de l'Animator (CraftStation.controller).
 /// Les hologrammes (Hologram, Hologram_Screen, Hologram_Ring) apparaissent / disparaissent via les animations.

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Coal generator (placed item 30, prefab Prefabs/Environment/Energy/CoalGenerator, model Resources/Models/CoalGenerator
+// Coal generator (placed item 30, prefab Prefabs/Environment/Energy/CoalGenerator, model Resources/Models/Machines/CoalGenerator
 // moved by its CoalGeneratorAnimator, on the model child):
 // - Fuel: a reserve of one slot that only takes coal (ItemStorage, 99). Switched on, it burns one coal after the other,
 //   "burnTime" seconds each (60), and gives its full power ("generation", 1000 W) while a coal burns, whatever the

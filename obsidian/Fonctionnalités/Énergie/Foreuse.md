@@ -4,7 +4,7 @@ tags: [jeu-colonie, fonctionnalite, energie, ressources]
 
 # Foreuse
 
-`Drill` (`EnergyConsumer`, 500 W), objet `37_Drill` (Drill), prefab `Prefabs/Environment/Energy/Drill`, modèle `Resources/Models/Drill` (derrick à trépied, 4,5 × 3,3 m, 4,4 m de haut) en enfant `Model`, avec son `Animator` (`Drill.controller`) et `DrillAnimator`.
+`Drill` (`EnergyConsumer`, 500 W), objet `37_Drill` (Drill), prefab `Prefabs/Environment/Energy/Drill`, modèle `Resources/Models/Machines/Drill` (derrick à trépied, 4,5 × 3,3 m, 4,4 m de haut) en enfant `Model`, avec son `Animator` (`Drill.controller`) et `DrillAnimator`.
 
 - **Extraction** : alimentée (allumée et réseau qui la fournit), elle fore un minerai toutes les 20 s (`extractionTime`), tiré au hasard selon des poids (`outputs`) : Rock 40, Iron Ore 20, Copper Ore 15, Coal 15, Ice 7, Titanium Ore 3. Le monde n'a pas encore de gisements ([[F32 - Ressources générées|F32]]) : elle donne la même chose partout.
 - Le temps ne compte que tête descendue dans le sol : à la mise en route, la tête accélère puis le chariot descend (quelques secondes).

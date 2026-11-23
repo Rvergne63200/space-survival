@@ -14,7 +14,7 @@ public class CorridorData : StructureData
     [SerializeField] private float _maxLength = 20f;
     public float MaxLength => _maxLength;
 
-    // Pieces of the model (Resources/Models/Tunnel): straight piece repeated, and stretchable extension
+    // Pieces of the model (Resources/Models/Buildings/Tunnel): straight piece repeated, and stretchable extension
     [SerializeField] private GameObject _straightPiece;
     public GameObject StraightPiece => _straightPiece;
 

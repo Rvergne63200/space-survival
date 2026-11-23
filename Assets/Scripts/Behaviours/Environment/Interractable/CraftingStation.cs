@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Crafting station (placed item 24_Crafter, model Resources/Models/CraftStation moved by its CraftingStationAnimator):
+// Crafting station (placed item 24_Crafter, model Resources/Models/Machines/CraftStation moved by its CraftingStationAnimator):
 // - Electricity: an EnergyConsumer on the same object (20 W, cabled to a network). Powered and on: the animator powers
 //   the station on (screen and holograms). Off or not powered: it powers off, nothing can be launched, the queue waits.
 //   Switched on / off from its interface (CraftingStationUI) and from the control panel, like the other machines

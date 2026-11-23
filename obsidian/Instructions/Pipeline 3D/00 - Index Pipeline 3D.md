@@ -15,7 +15,7 @@ Ces notes sont les règles que l'IA doit respecter pour toute session qui modél
 - Scripts Blender de référence : `ArtPipeline/Blender/` (voir [[17 - Scripts de référence]]). **Toujours repartir de ces helpers** au lieu de réinventer la modélisation.
 - Script d'import Unity : `Assets/Scripts/Editor/ModelImportSetup.cs`.
 - Scripts d'animation runtime : `Assets/Scripts/Behaviours/Animations/<Model>Animator.cs`.
-- Fichiers de travail : `ArtPipeline/Blends/` (un `.blend` par modèle), `ArtPipeline/Renders/` (rendus de preview), `ArtPipeline/Blender/` (scripts).
+- Fichiers de travail : `ArtPipeline/Blends/` (un `.blend` par modèle ou par kit), `ArtPipeline/Blender/` (scripts). Les rendus de preview ne sont pas stockés dans le projet.
 
 ## Sommaire
 

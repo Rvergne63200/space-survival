@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle du sas (modèle Resources/Models/Airlock) : portes coulissantes et cycle de pressurisation.
+/// Partie visuelle du sas (modèle Resources/Models/Buildings/Airlock) : portes coulissantes et cycle de pressurisation.
 /// À placer sur la racine de l'instance du modèle, à côté de l'Animator (Airlock.controller).
 /// Règle du sas : jamais les deux portes ouvertes en même temps (chaque clip ferme l'autre porte).
 /// Les voyants (matériaux *_Status) sont orange côté extérieur / pendant le cycle, bleus quand le sas est pressurisé.

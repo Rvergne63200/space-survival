@@ -388,7 +388,7 @@ def build_mesh(model, ore, mat, col):
 
 def build(kind):
     ore = ORES[kind]; model = "Deposit_" + kind
-    folder = f"{PROJ}/Assets/Resources/Models/{model}"
+    folder = f"{PROJ}/Assets/Resources/Models/Deposits/{model}"
     import os; os.makedirs(folder, exist_ok=True)
     col = bpy.data.collections.get("Models")
     if col is None:

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Airlock (AirlockData, prefab Prefabs/Build/Airlock, model Resources/Models/Airlock), added by BuildUtility on its plan
+// Airlock (AirlockData, prefab Prefabs/Build/Airlock, model Resources/Models/Buildings/Airlock), added by BuildUtility on its plan
 // and on the finished structure, like Corridor. It is attached to a dome (found again by its save id): its origin is on
 // the flange of the connector of the dome, +Z outward (DomeConnection).
 // Finished: mesh colliders on its model, and the connector of the dome (it opens the dome wall). Nothing can be placed

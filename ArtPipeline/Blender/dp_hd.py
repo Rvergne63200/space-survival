@@ -190,7 +190,7 @@ def pixels(img):
 
 def build_hd(kind, samples=16):
     ore = ORES[kind]; model = "Deposit_" + kind
-    folder = f"{PROJ}/Assets/Resources/Models/{model}"
+    folder = f"{PROJ}/Assets/Resources/Models/Deposits/{model}"
     col = bpy.data.collections.get("Models")
     hpcol = bpy.data.collections.get("_HighPoly") or bpy.data.collections.new("_HighPoly")
     if hpcol.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(hpcol)

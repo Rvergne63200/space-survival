@@ -6,7 +6,8 @@ using UnityEditor.Animations;
 using UnityEngine;
 
 /// <summary>
-/// Configuration automatique des modèles déposés dans Assets/Resources/Models/&lt;Nom&gt;/ :
+/// Configuration automatique des modèles déposés dans Assets/Resources/Models/&lt;Catégorie&gt;/&lt;Nom&gt;/
+/// (catégories : Buildings, Machines, Furniture, Deposits, Nature, Vehicles) :
 ///  - FBX : conversion d'axes, rig Generic, découpage des clips (CraftStation), boucle des clips *_Loop,
 ///          remplacement des matériaux importés par les .mat du dossier.
 ///  - Textures : Normal map / linéaire selon le suffixe du fichier.
@@ -140,7 +141,12 @@ public class ModelImportSetup : AssetPostprocessor
     public override uint GetVersion() => 9;
 
     static bool InRoot(string p) => p.Replace('\\', '/').StartsWith(Root);
-    static bool IsModelFolder(string dir) => dir.Replace('\\', '/').TrimEnd('/') + "/" != Root;   // pas la racine Models/
+    // dossier d'un modèle ou d'un kit : Models/<Catégorie>/<Nom> (ni la racine Models/, ni un dossier de catégorie)
+    static bool IsModelFolder(string dir)
+    {
+        string d = dir.Replace('\\', '/').TrimEnd('/') + "/";
+        return d.StartsWith(Root) && d.Substring(Root.Length).TrimEnd('/').Split('/').Length == 2;
+    }
 
     // ---------------------------------------------------------------- textures
     void OnPreprocessTexture()
@@ -253,6 +259,11 @@ public class ModelImportSetup : AssetPostprocessor
     {
         if (!IsModelFolder(dir)) return;      // fichiers posés directement dans Models/ : ignorés
         string folder = Path.GetFileName(dir);
+        if (dir == RockDetailDir)             // texture de détail (ré)importée : tous les dossiers de roches
+        {
+            foreach (var sub in Directory.GetDirectories(RocksDir, "Rock_*")) ApplyRockDetail(sub.Replace('\\', '/'));
+            return;
+        }
         // un dossier = un modèle (Dome/Dome.fbx) ou un kit de pièces partageant leurs matériaux (Tunnel/Tunnel_*.fbx)
         var fbxs = Directory.GetFiles(dir, "*.fbx").Select(p => p.Replace('\\', '/'))
             .Where(p => AssetDatabase.LoadAssetAtPath<GameObject>(p) != null).ToArray();
@@ -267,6 +278,7 @@ public class ModelImportSetup : AssetPostprocessor
             if (prefix != folder) created |= CreateLitMaterial(dir, prefix);
         }
         foreach (var fbx in fbxs) created |= CreateFlatMaterials(dir, fbx);
+        ApplyRockDetail(dir);
         if (created)
             foreach (var fbx in fbxs) AssetDatabase.ImportAsset(fbx, ImportAssetOptions.ForceUpdate); // applique le remap
 
@@ -276,6 +288,33 @@ public class ModelImportSetup : AssetPostprocessor
             if (ModelClips.ContainsKey(model) && AssetDatabase.LoadAssetAtPath<AnimatorController>($"{dir}/{model}.controller") == null)
                 CreateController(dir, fbx, model);
         }
+    }
+
+    // Roches : grain de roche raccordable partagé (detail map du Standard), net de près sur les grandes roches.
+    // Il suit le 2e jeu d'UV des modèles (UV1, à l'échelle du monde : une tuile de RockDetailTile m, cf. rk_build.py).
+    const string RocksDir = Root + "Nature";
+    const string RockDetailDir = RocksDir + "/Rock_Detail";
+
+    static void ApplyRockDetail(string dir)
+    {
+        if (!Path.GetFileName(dir).StartsWith("Rock_") || dir == RockDetailDir || !AssetDatabase.IsValidFolder(dir)) return;
+        var alb = AssetDatabase.LoadAssetAtPath<Texture2D>($"{RockDetailDir}/Rock_Detail_Albedo.png");
+        var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>($"{RockDetailDir}/Rock_Detail_Normal.png");
+        if (alb == null || nrm == null) return;
+        foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { dir }))
+        {
+            string p = AssetDatabase.GUIDToAssetPath(guid);
+            if (Path.GetDirectoryName(p).Replace('\\', '/') != dir) continue;
+            var m = AssetDatabase.LoadAssetAtPath<Material>(p);
+            if (m == null || !m.name.StartsWith("M_Rock_") || m.GetTexture("_DetailAlbedoMap") == alb) continue;
+            m.SetTexture("_DetailAlbedoMap", alb);
+            m.SetTexture("_DetailNormalMap", nrm);
+            m.SetFloat("_DetailNormalMapScale", 1f);
+            m.SetFloat("_UVSec", 1f);
+            m.EnableKeyword("_DETAIL_MULX2");
+            EditorUtility.SetDirty(m);
+        }
+        AssetDatabase.SaveAssets();
     }
 
     static Texture2D Tex(string dir, string prefix, params string[] suffixes)

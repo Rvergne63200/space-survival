@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Partie visuelle du générateur à charbon (modèle Resources/Models/CoalGenerator).
+/// Partie visuelle du générateur à charbon (modèle Resources/Models/Machines/CoalGenerator).
 /// À placer sur la racine de l'instance, à côté de l'Animator (CoalGenerator.controller, 3 couches indépendantes) :
 ///   "Hatch" : Hatch_Open / Hatch_Close (trappe de la trémie à charbon)
 ///   "Power" : Power_On / Power_Off (levier de marche sur la façade)

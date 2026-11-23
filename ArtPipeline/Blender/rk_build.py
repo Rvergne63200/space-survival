@@ -20,6 +20,7 @@ def srgb(h): return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 ROCK, ROCK_L, ROCK_D = srgb("#b5562d"), srgb("#c98b5a"), srgb("#7e3a20")
 DUST = srgb("#c99a72")
 
+GIANT = dict(tex=2048, hp_verts=600000, lo_k=1.2, uv_margin=0.01)   # lo_k : the voxel remesh gives ~1.5x the aimed triangles
 SMALL = dict(kind="boulder", unit=0.3, strata=0.05, sink=0.05, tris=600, tex=1024)
 MEDIUM = dict(kind="boulder", unit=1.0, strata=0.11, sink=0.18, tris=3800, tex=2048)
 LARGE = dict(kind="boulder", unit=2.0, strata=0.20, sink=0.40, tris=7000, tex=2048, extra=2, smooth=2, lump=0.7)
@@ -55,6 +56,32 @@ MODELS = {
                            foot=(4.8, 3.4), thick=0.45, top=0.18, pieces=6, gap=0.07, lump=0.5),
     "Rock_Outcrop_01": dict(kind="outcrop", seed=901, unit=1.1, strata=0.12, sink=0.9, tris=8000, tex=2048,
                             length=6.5, width=3.2, layers=4, dip=22.0),
+    # ---- giants (cliff dressing). Origin = ground at the front foot, front = -Y (Unity +Z), buried by "sink".
+    # cliff pieces : a wall of chunky blocks (planar faces), deep enough to be pushed into the slope
+    "Rock_Cliff_01":  dict(GIANT, kind="cliff", seed=1001, unit=3.5, strata=0.5, sink=2.0, tris=18000,
+                           width=20, height=15, depth=8, cols=6, smooth=5, lump=1.2),
+    "Rock_Cliff_02":  dict(GIANT, kind="cliff", seed=1002, unit=3.5, strata=0.5, sink=2.0, tris=18000,
+                           width=26, height=11, depth=8, cols=8, smooth=5, lump=1.2),
+    "Rock_Cliff_03":  dict(GIANT, kind="cliff", seed=1003, unit=3.5, strata=0.5, sink=2.0, tris=18000,
+                           width=18, height=17, depth=10, cols=6, bend=80.0, smooth=5, lump=1.2),     # rounded end of a plateau tongue
+    "Rock_Giant_01":  dict(GIANT, kind="boulder", seed=1101, unit=3.0, strata=0.4, sink=1.2, tris=14000,
+                           size=(13, 10, 8.5), points=14, extra=2, smooth=2, lump=0.7),
+    "Rock_Giant_02":  dict(GIANT, kind="boulder", seed=1102, unit=3.0, strata=0.4, sink=1.2, tris=14000,
+                           size=(18, 11.5, 9), points=14, extra=2, smooth=2, lump=0.7),
+    "Rock_Giant_03":  dict(GIANT, kind="boulder", seed=1103, unit=3.0, strata=0.4, sink=1.2, tris=14000,
+                           size=(11, 10.5, 13), points=13, extra=2, smooth=2, lump=0.7),
+    # buttes and mesa : flat-topped towers of stacked layers on a talus skirt ; cols = (x, y, height, foot r, top r)
+    "Rock_Butte_01":  dict(GIANT, kind="butte", seed=1201, unit=4.0, strata=0.6, sink=2.0, tris=20000, step=3.2,
+                           cols=[(0, 0, 24, 9.0, 7.5)], talus=(26, 24, 5), smooth=6, lump=1.2),
+    "Rock_Butte_02":  dict(GIANT, kind="butte", seed=1202, unit=4.0, strata=0.6, sink=2.0, tris=20000, step=3.0,
+                           cols=[(0, 0, 30, 8.0, 6.0)], talus=(24, 22, 6), smooth=6, lump=1.2),
+    "Rock_Mesa_01":   dict(GIANT, kind="butte", seed=1203, unit=4.0, strata=0.6, sink=2.0, tris=20000, step=3.0,
+                           cols=[(-7, 0, 18, 10.0, 9.0), (6, 1.5, 17, 9.5, 8.5), (16, -1, 15, 7.0, 6.0)], talus=(44, 26, 4), smooth=6, lump=1.2),
+    # overhangs : a hard top layer sticking out over a hollow carved under it (rock shelter)
+    "Rock_Ledge_01":  dict(GIANT, kind="ledge", seed=1301, unit=2.5, strata=0.35, sink=1.0, tris=16000,
+                           width=14, height=7, depth=6, cap=1.6, over=3.0, hollow=2.5, smooth=5, lump=1.2),
+    "Rock_Ledge_02":  dict(GIANT, kind="ledge", seed=1302, unit=2.5, strata=0.35, sink=1.0, tris=16000,
+                           width=20, height=10, depth=7, cap=2.2, over=4.5, hollow=3.5, smooth=5, lump=1.2),
 }
 
 def family(model): return model.rsplit("_", 1)[0]
@@ -152,10 +179,10 @@ def k_arch(bm, rng, r):
         for y in (-D, D): pts.append((x * rng.uniform(0.95, 1.0), y, -1.0))
     return [np.array(pts)]
 
-def column(bm, rng, x, y, H, r0, rn, rc, cap=True, lean=(0.0, 0.0), tip=None):
+def column(bm, rng, x, y, H, r0, rn, rc, cap=True, lean=(0.0, 0.0), tip=None, step=None, rj=(0.92, 1.06), ov=0.3):
     """Stacked frustums (hull of two jittered rings), radius from r0 at the foot to rn at 80 % (or to tip),
     overlapping : a continuous column with small ledges ; an optional wider cap rock on top."""
-    step = max((rn or tip) * 1.7, 0.5)
+    step = step or max((rn or tip) * 1.7, 0.5)
     top = H - (rc * 0.45 if cap else 0)
     def rad_at(z):
         t = max(z, 0) / H
@@ -167,10 +194,10 @@ def column(bm, rng, x, y, H, r0, rn, rc, cap=True, lean=(0.0, 0.0), tip=None):
     while z < top:
         z1 = min(z + step, top)
         pts = []
-        for zz, k in ((z - step * 0.3, 1.0), (z1, rng.uniform(0.97, 1.03))):
-            rr = rad_at(zz) * rng.uniform(0.92, 1.06) * k; cx, cy = ctr(zz)
+        for zz, k in ((z - step * ov, 1.0), (z1, rng.uniform(0.97, 1.03))):
+            rr = rad_at(zz) * rng.uniform(*rj) * k; cx, cy = ctr(zz)
             ell = rng.uniform(0.8, 0.95); ph = rng.uniform(0, 6.3)
-            for a in np.linspace(0, 2 * math.pi, 11, False):
+            for a in np.linspace(0, 2 * math.pi, max(11, int(rr * 4)), False):
                 q = rr * rng.uniform(0.9, 1.0)
                 pts.append((cx + math.cos(a + ph) * q, cy + math.sin(a + ph) * q * ell, zz + rng.uniform(-0.04, 0.04)))
         hull(bm, np.array(pts))
@@ -271,7 +298,81 @@ def k_outcrop(bm, rng, r):
         hull(bm, np.array(pts))
         w0 += t * 0.97
 
-KINDS = dict(boulder=k_boulder, arch=k_arch, hoodoo=k_hoodoo, balanced=k_balanced, spire=k_spire,
+def noise1(x, seed, f):
+    return mn.noise(Vector((x * f, seed * 3.7, 0.5)))
+
+def wall(bm, rng, W, z0, top, front, back, place, nseg):
+    """Continuous wall : overlapping slices along X (hull of their front and back points), the front line and the
+    top line follow smooth noise, the face leans back slightly towards the top. No visible joint between slices."""
+    xs = np.linspace(-W / 2, W / 2, nseg + 1); ov = (xs[1] - xs[0]) * 0.45
+    for i in range(nseg):
+        pts = []
+        for x in np.linspace(xs[i] - ov, xs[i + 1] + ov, 4):
+            x = float(np.clip(x, -W / 2, W / 2)); tz = top(x); fy = front(x)
+            for k, z in enumerate(np.linspace(z0, tz, 5)):
+                lean = (z - z0) / max(tz - z0, 1e-3) * 0.06 * (tz - z0)
+                pts.append(place(x, fy + lean + rng.uniform(-0.1, 0.1), z))
+            pts.append(place(x, back, z0)); pts.append(place(x, back, tz))
+        hull(bm, np.array(pts))
+
+def k_cliff(bm, rng, r):
+    """Wall piece : a continuous rock face, buttresses and recesses from the front line, an uneven skyline,
+    a few fallen boulders at the foot. Straight, or bent around a centre behind it (convex rounded end)."""
+    W, H, D = r["width"], r["height"], r["depth"]
+    sd = r["seed"]
+    bend = math.radians(r.get("bend", 0.0))
+    R = W / bend if bend else None
+    def place(x, y, z):
+        if not R: return (x, y, z)
+        a = x / R
+        return (math.sin(a) * (R + y), R - math.cos(a) * (R + y), z)
+    # the ends drop and step back : they melt into the slope instead of ending as a cut box
+    end = lambda x: (2 * x / W) ** 4
+    top = lambda x: H * (0.85 + 0.35 * noise1(x, sd, 0.1) + 0.18 * noise1(x, sd + 1, 0.35)) * (1 - 0.45 * end(x))
+    # strong buttresses and gullies (mathutils noise stays within about +-0.4 : scaled up)
+    front = lambda x: D * (0.75 * noise1(x, sd + 2, 0.2) + 0.3 * noise1(x, sd + 3, 0.6) + 0.35 * end(x))
+    wall(bm, rng, W, -1.0, top, front, D, place, int(W))
+    for _ in range(4):                                            # fallen boulders at the foot
+        s = rng.uniform(1.8, 3.5)
+        x = rng.uniform(-0.42, 0.42) * W
+        blob(bm, rng, place(x, front(x) - s * 0.7, s * 0.35), (s, s * 0.8, s * 0.65), n=12, rot=rot_z(rng.uniform(0, 6.3)))
+
+def k_butte(bm, rng, r):
+    for (x, y, H, r0, rn) in r["cols"]:
+        column(bm, rng, x, y, H, r0, rn, 0, cap=False, step=r["step"], rj=(0.97, 1.02), ov=0.5)
+    tx, ty, tz = r["talus"]                                       # talus skirt (debris slope around the foot)
+    blob(bm, rng, (0, 0, 0), (tx / 2, ty / 2, tz), n=22, squash=1.0)
+
+def k_ledge(bm, rng, r):
+    """Wall with a hard cap layer sticking out over a hollow carved at its foot (cutter returned)."""
+    W, H, D, T, P, A = r["width"], r["height"], r["depth"], r["cap"], r["over"], r["hollow"]
+    sd = r["seed"]
+    place = lambda x, y, z: (x, y, z)
+    front = lambda x: D * 0.5 * noise1(x, sd + 2, 0.25)
+    wall(bm, rng, W, -1.0, lambda x: H - T + 0.4, front, D, place, 6)
+    # cap layer : sticks out by P (less towards the ends), its edge wavy, its top uneven
+    over = lambda x: -P * (0.8 + 0.2 * noise1(x, sd + 4, 0.25)) * (1 - 0.45 * (2 * x / W) ** 4)
+    xs = np.linspace(-W / 2, W / 2, 7); ov = (xs[1] - xs[0]) * 0.45
+    for i in range(6):
+        pts = []
+        for x in np.linspace(xs[i] - ov, xs[i + 1] + ov, 4):
+            x = float(np.clip(x, -W / 2, W / 2)); fy = over(x)
+            zt = H + 0.25 * noise1(x, sd + 5, 0.3)
+            for z in (H - T, H - T * 0.4, zt):
+                pts.append((x, fy + (0.35 if z == H - T else 0) + rng.uniform(-0.1, 0.1), z))
+            pts.append((x, D, H - T)); pts.append((x, D, zt))
+        hull(bm, np.array(pts))
+    # hollow : a flattened half-dome dug into the foot of the wall, under the cap
+    pts = []
+    for a in np.linspace(0, math.pi, 13):
+        x = -math.cos(a) * W * 0.3 * rng.uniform(0.95, 1.05)
+        z = math.sin(a) ** 0.6 * (H - T - 0.4) * rng.uniform(0.95, 1.02)
+        pts.append((x, -P - 1.0, z)); pts.append((x, A * (0.4 + 0.6 * math.sin(a)), z))
+    for x in (-W * 0.3, W * 0.3):
+        for y in (-P - 1.0, A * 0.4): pts.append((x, y, -1.5))
+    return [np.array(pts)]
+
+KINDS = dict(boulder=k_boulder, cliff=k_cliff, butte=k_butte, ledge=k_ledge, arch=k_arch, hoodoo=k_hoodoo, balanced=k_balanced, spire=k_spire,
              scree=k_scree, slab=k_slab, outcrop=k_outcrop)
 
 # ------------------------------------------------------------------ shape
@@ -313,7 +414,7 @@ def strata_z(co, r):
 def high_poly(r, base, col):
     u = r["unit"]; S = r["strata"]; ks = S / 0.11
     ob = copy_ob(base, "_HP_Body", col)
-    hv = r.get("hp_voxel") or float(np.clip(math.sqrt(area(base.data) / 220000), 0.004, 0.02))
+    hv = r.get("hp_voxel") or float(np.clip(math.sqrt(area(base.data) / r.get("hp_verts", 220000)), 0.004, 0.08))
     remesh(ob, hv)
     rng = np.random.default_rng(r["seed"] + 1)
     co, nr = verts_normals(ob.data)
@@ -344,7 +445,7 @@ def high_poly(r, base, col):
 
 def low_poly(r, base, hp, col, mat):
     ob = copy_ob(base, "Body", col)
-    lv = r.get("lo_voxel") or math.sqrt(2 * area(base.data) / r["tris"]) * 0.95
+    lv = r.get("lo_voxel") or math.sqrt(2 * area(base.data) / r["tris"]) * r.get("lo_k", 0.95)
     remesh(ob, lv)
     sel_only(ob)
     m = ob.modifiers.new("sw", "SHRINKWRAP"); m.target = hp; m.wrap_method = "NEAREST_SURFACEPOINT"
@@ -356,8 +457,9 @@ def low_poly(r, base, hp, col, mat):
     me.uv_layers.new(name="UVMap")
     sel_only(ob)
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.004, scale_to_bounds=True)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=r.get("uv_margin", 0.004), scale_to_bounds=True)
     bpy.ops.object.mode_set(mode="OBJECT")
+    detail_uv(ob)
     return ob, lv
 
 def collider(r, lo, col):
@@ -373,6 +475,9 @@ def collider(r, lo, col):
 # ------------------------------------------------------------------ node material of the high-poly
 def hp_material(r):
     u = float(np.clip(r["unit"], 0.4, 1.5))
+    # colour patches : absolute (one material for every rock) up to the large rocks ; the giants get bigger
+    # patches, otherwise they look like a sponge from a distance
+    cs = math.sqrt(r["unit"] / 1.5) if r["unit"] >= 2.5 else 1.0
     m = bpy.data.materials.get("_HP_RockMat") or bpy.data.materials.new("_HP_RockMat")
     m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); L = nt.links.new
     N = lambda t: nt.nodes.new(t)
@@ -421,16 +526,16 @@ def hp_material(r):
     wave.inputs["Detail Scale"].default_value = 1.5
     L(mp.outputs["Vector"], wave.inputs["Vector"])
     # rock : big soft patches, a layer tint, ochre blotches, grain, dirt in the cavities, lighter worn edges
-    rock = ramp(noise(0.9, 6, 0.55, 0.3), [(0.30, rgb(ROCK_D)), (0.52, rgb(ROCK)), (0.74, rgb(ROCK_L))])
+    rock = ramp(noise(0.9 / cs, 6, 0.55, 0.3), [(0.30, rgb(ROCK_D)), (0.52, rgb(ROCK)), (0.74, rgb(ROCK_L))])
     rock = mix(rock, ramp(wave.outputs["Fac"], [(0.0, (0.88, 0.86, 0.85, 1)), (1.0, (1.08, 1.06, 1.04, 1))]), 1.0, "MULTIPLY")
-    rock = mix(rock, rgb(ROCK_L), mth("MULTIPLY", ramp(noise(3.0, 5, 0.6), [(0.56, B), (0.76, W)]), 0.4))
-    rock = mix(rock, rgb(ROCK_D * 0.9), mth("MULTIPLY", ramp(noise(5.0, 4, 0.6, 0.5), [(0.60, B), (0.72, W)]), 0.35))
+    rock = mix(rock, rgb(ROCK_L), mth("MULTIPLY", ramp(noise(3.0 / cs, 5, 0.6), [(0.56, B), (0.76, W)]), 0.4))
+    rock = mix(rock, rgb(ROCK_D * 0.9), mth("MULTIPLY", ramp(noise(5.0 / cs, 4, 0.6, 0.5), [(0.60, B), (0.72, W)]), 0.35))
     rock = mix(rock, ramp(noise(60.0, 3, 0.7), [(0.2, (0.86, 0.86, 0.86, 1)), (0.8, (1.10, 1.10, 1.10, 1))]), 1.0, "MULTIPLY")
     rock = mix(rock, ramp(ao.outputs["AO"], [(0.0, rgb(srgb("#4e2112"))), (0.85, W)]), 1.0, "MULTIPLY")
     rock = mix(rock, ramp(ao2.outputs["AO"], [(0.3, (0.55, 0.5, 0.48, 1)), (0.95, W)]), 1.0, "MULTIPLY")
     rock = mix(rock, rgb(ROCK_L * 1.12), mth("MULTIPLY", edge, 0.55))
     # dust settled on the surfaces facing up, broken by noise ; a dusty skirt at the foot (ground contact)
-    up = ramp(mth("ADD", nsep.outputs["Z"], mth("MULTIPLY", mth("SUBTRACT", noise(4.0, 4, 0.6), 0.5), 0.5)),
+    up = ramp(mth("ADD", nsep.outputs["Z"], mth("MULTIPLY", mth("SUBTRACT", noise(4.0 / cs, 4, 0.6), 0.5), 0.5)),
               [(0.65, B), (0.92, W)])
     foot = ramp(mth("ADD", sep.outputs["Z"], mth("MULTIPLY", mth("SUBTRACT", noise(3.0, 3, 0.6), 0.5), 0.12 * u)),
                 [(0.02 * u, W), (0.16 * u, B)])
@@ -490,7 +595,92 @@ def make_material(model, imgs):
     nt.links.new(tm.outputs["Alpha"], inv.inputs[1]); nt.links.new(inv.outputs[0], bs.inputs["Roughness"])
     nt.links.new(bs.outputs[0], out.inputs["Surface"])
     m.diffuse_color = (0.45, 0.12, 0.05, 1)
+    preview_detail(m)
     return m
+
+def preview_detail(m):
+    """Preview only (renders) : the shared Rock_Detail on the DetailUV, as Unity's Standard detail does it
+    (albedo x2 in gamma space, detail normal added to the base normal)."""
+    d = f"{PROJ}/Assets/Resources/Models/Nature/Rock_Detail"
+    if not os.path.exists(f"{d}/Rock_Detail_Albedo.png"): return
+    nt = m.node_tree; L = nt.links.new
+    bs = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    base_col = bs.inputs["Base Color"].links[0].from_socket
+    base_nrm = bs.inputs["Normal"].links[0].from_socket
+    uv = nt.nodes.new("ShaderNodeUVMap"); uv.uv_map = "DetailUV"
+    def img(name, noncolor):
+        i = bpy.data.images.get(name + ".png") or bpy.data.images.load(f"{d}/{name}.png", check_existing=True)
+        i.colorspace_settings.name = "Non-Color" if noncolor else "sRGB"
+        t = nt.nodes.new("ShaderNodeTexImage"); t.image = i; L(uv.outputs["UV"], t.inputs["Vector"]); return t
+    ta, tn = img("Rock_Detail_Albedo", False), img("Rock_Detail_Normal", True)
+    # gamma-space x2 : linear albedo * (detail_linear / 0.214)
+    mul = nt.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs[0].default_value = 1.0
+    sc = nt.nodes.new("ShaderNodeVectorMath"); sc.operation = "SCALE"; sc.inputs["Scale"].default_value = 1 / 0.214
+    L(ta.outputs["Color"], sc.inputs[0]); L(base_col, mul.inputs[6]); L(sc.outputs[0], mul.inputs[7])
+    L(mul.outputs[2], bs.inputs["Base Color"])
+    nm2 = nt.nodes.new("ShaderNodeNormalMap"); nm2.uv_map = "DetailUV"; L(tn.outputs["Color"], nm2.inputs["Color"])
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    add = nt.nodes.new("ShaderNodeVectorMath"); add.operation = "ADD"
+    sub = nt.nodes.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"
+    nrm = nt.nodes.new("ShaderNodeVectorMath"); nrm.operation = "NORMALIZE"
+    L(base_nrm, add.inputs[0]); L(nm2.outputs["Normal"], add.inputs[1])
+    L(add.outputs[0], sub.inputs[0]); L(geo.outputs["Normal"], sub.inputs[1]); L(sub.outputs[0], nrm.inputs[0])
+    L(nrm.outputs[0], bs.inputs["Normal"])
+
+# ------------------------------------------------------------------ shared detail texture (close-up grain)
+DETAIL_TILE = 1.5      # m covered by one tile of Rock_Detail (UV1 of every rock is in world scale : 1 unit = 1 tile)
+DETAIL_TEX = 1024
+
+def detail_uv(ob):
+    """UV1 = UV0 rescaled to the world : one unit = DETAIL_TILE m (smart UV keeps one texel density per model)."""
+    me = ob.data
+    n = len(me.loops)
+    uv = np.zeros(n * 2); me.uv_layers[0].data.foreach_get("uv", uv); uv = uv.reshape(-1, 2)
+    co = np.zeros(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    vi = np.zeros(n, np.int64); me.loops.foreach_get("vertex_index", vi)
+    a3 = auv = 0.0
+    for p in me.polygons:
+        l = list(p.loop_indices)
+        if len(l) != 3: continue
+        P = co[vi[l]]; U = uv[l]
+        a3 += np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) / 2
+        auv += abs((U[1, 0] - U[0, 0]) * (U[2, 1] - U[0, 1]) - (U[1, 1] - U[0, 1]) * (U[2, 0] - U[0, 0])) / 2
+    k = math.sqrt(a3 / auv) / DETAIL_TILE
+    while len(me.uv_layers) > 1: me.uv_layers.remove(me.uv_layers[1])
+    l1 = me.uv_layers.new(name="DetailUV"); l1.data.foreach_set("uv", (uv * k).ravel())
+    me.uv_layers.active_index = 0
+    for i, layer in enumerate(me.uv_layers): layer.active_render = (i == 0)
+    return k
+
+def periodic_noise(rng, size, f0, f1, beta):
+    """Tileable noise : random spectrum, band f0..f1 cycles per tile, power ~ f^-beta, normalised to 0..1."""
+    fy = np.fft.fftfreq(size) * size; fx = np.fft.rfftfreq(size) * size
+    f = np.hypot(fy[:, None], fx[None, :])
+    amp = np.where((f >= f0) & (f <= f1), np.maximum(f, 1) ** (-beta / 2), 0.0)
+    spec = amp * (rng.normal(size=f.shape) + 1j * rng.normal(size=f.shape))
+    n = np.fft.irfft2(spec, s=(size, size))
+    return (n - n.min()) / (n.max() - n.min())
+
+def build_detail_texture():
+    """Rock_Detail_Albedo (grey, 0.5 = neutral for the Standard detail x2) and Rock_Detail_Normal : sand grain,
+    small pits, tileable. Kept subtle : it only adds definition at arm's length."""
+    folder = f"{PROJ}/Assets/Resources/Models/Nature/Rock_Detail"; os.makedirs(folder, exist_ok=True)
+    S = DETAIL_TEX; rng = np.random.default_rng(77)
+    grain = periodic_noise(rng, S, 60, S / 2, 1.2)                 # 1.5 - 25 mm grains
+    mid = periodic_noise(rng, S, 6, 60, 2.0)                       # 2.5 - 25 cm undulation
+    pitn = periodic_noise(rng, S, 25, 120, 1.5)
+    pits = sstep(0.70, 0.80, pitn)                                 # small round hollows
+    # no hairline cracks : random crack lines read as worms (rejected on the deposits)
+    h = 0.0024 * grain + 0.004 * mid - 0.003 * pits       # metres
+    px = DETAIL_TILE / S
+    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * px); dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * px)
+    n = np.dstack([-dx, -dy, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2)[..., None]
+    speck = sstep(0.82, 0.9, periodic_noise(rng, S, 150, S / 2, 0.5))
+    g = 0.512 + 0.10 * (grain - 0.5) + 0.06 * (mid - 0.5) - 0.10 * pits + 0.05 * speck
+    one = np.ones((S, S))
+    save_png("Rock_Detail_Albedo", np.dstack([g, g * 0.99, g * 0.98, one]), f"{folder}/Rock_Detail_Albedo.png", False)
+    save_png("Rock_Detail_Normal", np.dstack([n * 0.5 + 0.5, one]), f"{folder}/Rock_Detail_Normal.png", True)
+    return dict(gmin=float(g.min()), gmax=float(g.max()), slope=float(np.abs(dx).max()))
 
 # ------------------------------------------------------------------ build
 def collections():
@@ -525,7 +715,7 @@ def build_geometry(model):
 def bake_textures(model, samples=16):
     """Step 2 : bake the high-poly material onto Body, save the texture set in the family folder."""
     r = MODELS[model]
-    folder = f"{PROJ}/Assets/Resources/Models/{family(model)}"; os.makedirs(folder, exist_ok=True)
+    folder = f"{PROJ}/Assets/Resources/Models/Nature/{family(model)}"; os.makedirs(folder, exist_ok=True)
     root = bpy.data.objects[model]
     lo = [c for c in root.children if c.name.startswith("Body")][0]
     hp = bpy.data.objects["_HP_Body"]
@@ -557,14 +747,14 @@ def export(model, slot=None):
     """Step 3 : export the FBX, rename Body / Collider to unique names in the .blend, drop the high-poly,
     move the model to its place on the overview board."""
     root = bpy.data.objects[model]
-    body = [c for c in root.children if c.name.startswith("Body")][0]
-    cl = [c for c in root.children if c.name.startswith("Collider")][0]
+    body = [c for c in root.children if c.name.startswith("Body") or c.name.endswith("_Body")][0]
+    cl = [c for c in root.children if c.name.startswith("Collider") or c.name.endswith("_Collider")][0]
     body.name, cl.name = "Body", "Collider"
-    root.matrix_world = Matrix()
+    loc = root.location.copy(); root.matrix_world = Matrix()
     for o in bpy.context.view_layer.objects: o.select_set(False)
     for o in (root, body, cl): o.select_set(True)
     bpy.context.view_layer.objects.active = root
-    fbx = f"{PROJ}/Assets/Resources/Models/{family(model)}/{model}.fbx"
+    fbx = f"{PROJ}/Assets/Resources/Models/Nature/{family(model)}/{model}.fbx"
     bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, object_types={'EMPTY', 'MESH'},
         apply_scale_options='FBX_SCALE_UNITS', bake_space_transform=False, axis_forward='-Z', axis_up='Y',
         mesh_smooth_type='FACE', add_leaf_bones=False, path_mode='RELATIVE', bake_anim=False)
@@ -573,5 +763,5 @@ def export(model, slot=None):
     body.name, cl.name = model + "_Body", model + "_Collider"
     hp = bpy.data.objects.get("_HP_Body")
     if hp: bpy.data.objects.remove(hp)
-    if slot is not None: root.location = slot
+    root.location = slot if slot is not None else loc
     return dict(model=model, nonmanifold=nm, volume=round(vol, 3))

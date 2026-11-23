@@ -205,7 +205,7 @@ def set_gauge(level):
 
 def export(model):
     root = bpy.data.objects[model]
-    fbx = rf"F:/Users/Richard/Documents/Richard/Dev/Jeux/Projets Unity/Space Survival/Assets/Resources/Models/{model}/{model}.fbx"
+    fbx = rf"F:/Users/Richard/Documents/Richard/Dev/Jeux/Projets Unity/Space Survival/Assets/Resources/Models/Machines/{model}/{model}.fbx"
     import os; os.makedirs(os.path.dirname(fbx), exist_ok=True)
     keep = root.matrix_world.copy(); root.matrix_world = Matrix()
     bpy.ops.object.select_all(action='DESELECT')

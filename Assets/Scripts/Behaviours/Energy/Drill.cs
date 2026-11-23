@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Drill (placed item 37, prefab Prefabs/Environment/Energy/Drill, model Resources/Models/Drill moved by its DrillAnimator,
+// Drill (placed item 37, prefab Prefabs/Environment/Energy/Drill, model Resources/Models/Machines/Drill moved by its DrillAnimator,
 // on the model child), placed outside only:
 // - Consumer ("consumption", 500 W): while it is powered and its reserve can take the next ore, it drills. One ore every
 //   "extractionTime" seconds (20), drawn at random from "outputs" by weight (rock mostly, titanium ore rarely). There are

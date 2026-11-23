@@ -4,7 +4,7 @@ tags: [jeu-colonie, fonctionnalite, energie, generateurs]
 
 # Panneau solaire
 
-`SolarPanel` (`EnergyGenerator`), objet `29_SolarPanel`, prefab `Prefabs/Environment/Energy/SolarPanel`, modèle `Resources/Models/SolarPanel` avec son `Animator` et `SolarPanelAnimator`. Générateur dont la puissance suit le soleil.
+`SolarPanel` (`EnergyGenerator`), objet `29_SolarPanel`, prefab `Prefabs/Environment/Energy/SolarPanel`, modèle `Resources/Models/Machines/SolarPanel` avec son `Animator` et `SolarPanelAnimator`. Générateur dont la puissance suit le soleil.
 
 - **Puissance** : `generation` (le max, 1000 W par défaut, réglable sur la prefab) × lumière du soleil × incidence.
   - Lumière : hauteur du soleil / sa hauteur à midi (`DayNightCycle.SunDirection`, `NoonSunHeight`), donc 0 la nuit et au lever / coucher.

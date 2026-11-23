@@ -4,10 +4,19 @@ tags: [jeu-colonie, pipeline-3d, blender, unity]
 
 # Export FBX
 
-- Dossier : **`Assets/Resources/Models/<Model>/`**, un dossier par modèle, contenant **uniquement ce qu'il faut à Unity** : le `.fbx`, puis les `.mat` et `.controller` générés automatiquement.
+- Dossier : **`Assets/Resources/Models/<Catégorie>/<Model>/`**, un dossier par modèle, contenant **uniquement ce qu'il faut à Unity** : le `.fbx`, puis les `.mat` et `.controller` générés automatiquement.
+  - Catégories (noms anglais, choix de l'utilisateur 2026-11-24) :
+    - `Buildings` : dômes, connecteurs, sas, couloirs ;
+    - `Machines` : machines et appareils d'énergie (station de craft, générateur, foreuse, panneau solaire, éolienne, antenne, batteries, panneau de contrôle) ;
+    - `Furniture` : mobilier et stockage (caisses, armoire, écran mural) ;
+    - `Deposits` : gisements de minerai ;
+    - `Nature` : roches et éléments naturels (`Rock_*`, et `Rock_Detail`, la texture de détail partagée) ;
+    - `Vehicles` : capsule d'atterrissage.
+  - Un nouveau type de modèle qui n'entre dans aucune catégorie : en proposer une à l'utilisateur.
   - Pas de `.blend`, de rendu ni de script dans ce dossier.
   - Un **kit** partage un dossier : `Tunnel/` contient `Tunnel_Straight`, `Tunnel_Extension`, `Tunnel_Elbow45`, `Tunnel_Elbow90`, `Tunnel_T` et `Tunnel_Cross`.
-  - Ne **rien** poser à la racine `Models/`.
+  - Ne **rien** poser à la racine `Models/` ni directement dans un dossier de catégorie (`ModelImportSetup` ne traite que `Models/<Catégorie>/<Model>/`).
+  - Déplacer un modèle d'un dossier à l'autre se fait dans Unity (`AssetDatabase.MoveAsset`), pour garder les GUID : les prefabs et les scènes référencent les modèles par GUID, aucun code ne les charge par leur chemin.
 - **Nom du FBX = nom de l'empty racine = nom du dossier** (sauf pour un kit). Ce nom sert de clé dans `ModelImportSetup.cs`.
 - Paramètres d'export FBX (obligatoires) :
   ```python

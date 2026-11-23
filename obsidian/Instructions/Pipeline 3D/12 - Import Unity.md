@@ -6,7 +6,7 @@ tags: [jeu-colonie, pipeline-3d, unity]
 
 Script : `Assets/Scripts/Editor/ModelImportSetup.cs`.
 
-Cet `AssetPostprocessor` s'applique automatiquement à tout ce qui est sous `Assets/Resources/Models/`.
+Cet `AssetPostprocessor` s'applique automatiquement à tout ce qui est sous `Assets/Resources/Models/`. Les dossiers de modèles sont `Models/<Catégorie>/<Model>/` (`IsModelFolder` : ni la racine, ni un dossier de catégorie ; voir [[11 - Export FBX]]).
 
 - **TOUS les modèles** sont importés avec `bakeAxisConversion = false` et `preserveHierarchy = true`.
   - Sinon, le modèle **bascule de 90°** dès qu'un clip joue : la conversion d'axes n'est pas appliquée aux courbes d'animation.
@@ -24,6 +24,7 @@ Cet `AssetPostprocessor` s'applique automatiquement à tout ce qui est sous `Ass
 - **Animator Controller** : créé automatiquement **seulement s'il n'existe pas** (`<Model>.controller`). Pour le régénérer après un changement de couches, **supprime-le** : il est recréé.
 - Les modèles `Dome_*` sont importés avec `isReadable = true`, pour la découpe du mur au runtime.
 - **Collider livré avec le modèle** : un enfant mesh nommé exactement `Collider` (sans matériau) devient un `MeshCollider` invisible (`OnPostprocessModel` retire son `MeshFilter` et son `MeshRenderer`). Utilisé par les rochers ; le code de placement n'a rien à ajouter.
+- **Texture de détail des roches** : chaque `M_Rock_*.mat` d'un dossier `Nature/Rock_*` reçoit le grain partagé `Nature/Rock_Detail/Rock_Detail_Albedo` et `_Normal` (detail map du Standard, `_DETAIL_MULX2`, `_UVSec = 1`), sur le 2e jeu d'UV du modèle (`DetailUV`, à l'échelle du monde : une tuile = 1,5 m). Appliqué aussi aux matériaux existants (`ApplyRockDetail`) et à tous les dossiers de roches quand la texture de détail est réimportée.
 - Après toute modification du script, **vérifie qu'il compile** : cherche `error CS` dans `%LOCALAPPDATA%\Unity\Editor\Editor.log`. Une erreur de compilation empêche toute la pipeline de tourner, avec des clips périmés et sans controller.
 
 [[00 - Index Pipeline 3D|Index]] · ← [[11 - Export FBX]] · [[13 - Animations Blender]] →
