@@ -21,6 +21,20 @@ tags: [jeu-colonie, pipeline-3d, direction-artistique, materiaux]
 4. **Cuisson** du modèle détaillé vers le modèle du jeu : couleur (`DIFFUSE`, passe couleur), normal map (tangente), rugosité. Cage 8 cm, distance 20 cm.
 5. Les éléments durs (minerai) sont de la **vraie géométrie** à facettes avec une petite texture raccordable, pas une couleur peinte sur la roche.
 
+## Rochers (volumes fermés, `rk_build.py`, 2026-11-23)
+
+Un rocher n'est pas un relief en grille : la méthode des gisements est adaptée à un volume fermé. Toutes les valeurs ci-dessous sont celles du rocher moyen validé (`unit = 1`) ; formes, voxels, bosses, creux et occlusion se multiplient par le `unit` du modèle, les bruits de couleur restent absolus (un seul matériau pour toutes les roches).
+
+1. **Forme** : des **blocs convexes** (enveloppe convexe de ~18 points sur un ellipsoïde : de grands plans), fusionnés par un remesh voxel 3 cm, lissage léger (4 passes : les plans restent lisibles), bosses de bruit le long de la normale, remesh voxel 2 cm (aucun repli possible), base enfoncée sous le sol.
+   - Une **ouverture** (arche) est une différence booléenne (solveur `EXACT`) sur le volume fusionné, puis un nouveau remesh : une arche faite de blocs le long d'un arc ressemble à un chapelet de perles.
+   - Un **linteau** d'un seul bloc allongé au-dessus de l'ouverture : deux blocs côte à côte laissent une entaille au sommet.
+   - Une **colonne** (cheminée, aiguille) : troncs de cône empilés (enveloppe de deux anneaux) qui se chevauchent d'un tiers ; des ellipsoïdes empilés font une pile d'assiettes.
+2. **Modèle détaillé** (~220 000 sommets, voxel déduit de la surface) : strates (couches déformées, épaisseur variable, sillon à chaque limite, retrait propre à chaque couche) **sur les flancs seulement** (sinon des « courbes de niveau » sur le dessus), inclinées avec les couches pour un affleurement (`dip`), petits creux d'érosion, grain. Un lissage léger après le déplacement : sinon les sillons sont dentelés (voxels).
+3. **Modèle du jeu** : la forme remeshée au voxel du budget de triangles, plaquée sur le modèle détaillé (shrinkwrap), triangulée, UV en Smart UV Project (60°). Pas de couture visible, la cuisson part de bruits en coordonnées objet. Le remesh donne environ 1,5 fois le nombre de triangles visé.
+4. **Collider** : copie décimée du modèle du jeu (1/8 des triangles, 120 au moins), enfant `Collider` (voir [[12 - Import Unity]]).
+5. **Matériau** et **cuisson** comme pour les gisements (cage = voxel du modèle du jeu, 4 cm au moins ; distance 2,5 × la cage : une cage plus courte laisse des points clairs). Poussière sur les faces tournées vers le haut et au pied : discrète (≤ 0,32), sinon elle fait des taches claires.
+6. **Rangement** : un dossier Unity par famille (`Rock_Small/`, `Rock_Arch/`…), un jeu de textures `<Model>_*` par modèle (1024 pour les petits, 2048 sinon, plafonné à 2048 par l'import), tous les modèles dans `ArtPipeline/Blends/Rocks.blend` (modèle détaillé supprimé après la cuisson, le script le recrée).
+
 - Le sol orange existe aussi en texture raccordable pour le terrain : `Assets/Terrain/Ground_<Zone>.terrainlayer` (`ground_build.py`, tuile de 16 m), une texture par zone de sol (voir [[Terrain procédural]]).
 
 [[00 - Index Pipeline 3D|Index]] · ← [[08 - Vitres]] · [[10 - Modélisation Blender]] →

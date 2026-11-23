@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "75f8ed2e26b81f38",
+        "id": "b14348374c37c24a",
         "type": "tabs",
         "children": [
           {
-            "id": "d692f96d9c5d90bf",
+            "id": "2b290f1f71617b3c",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "Nouvel onglet"
+              "icon": "lucide-git-fork",
+              "title": "Vue graphique"
             }
           }
         ]
@@ -79,7 +79,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 332.5
   },
   "right": {
     "id": "db09438cf38ef246",
@@ -167,8 +167,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 296.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -181,13 +180,19 @@
       "bases:Créer une nouvelle base": false
     }
   },
-  "active": "d692f96d9c5d90bf",
+  "active": "2b290f1f71617b3c",
   "lastOpenFiles": [
+    "Instructions/Pipeline 3D/09 - Textures.md.tmp.53476.ce57756f346c",
+    "A faire/F67 - Éléments naturels 3D.md.tmp.53476.7fa5985be335",
+    "Space Survival.base",
+    "Projet/00 - Index du projet.md",
+    "A faire/R15 - Ids uniques des objets de scène.md",
+    "A faire/B03 - Décollage en haut des pentes.md",
+    "A faire/F67 - Éléments naturels 3D.md.tmp.53476.c406dd237c12",
     "A faire/B07 - Ressenti des déplacements.md",
     "A faire/Historique/Historique - Bugs.md.tmp.37752.c05e86373a8e",
     "Fonctionnalités/Monde/Capsule de départ.md.tmp.37752.634397e38b8b",
     "A faire/B10 - Pivot de ReplaceObject trop haut.md",
-    "A faire/B03 - Décollage en haut des pentes.md",
     "A faire/O03 - Monde infini.md",
     "A faire/F68 - Bras et corps du joueur.md",
     "A faire/B21 - Curseur visible après Échap.md",
@@ -204,19 +209,14 @@
     "A faire/R22 - Refonte de la génération du terrain.md.tmp.25316.514dd2381da8",
     "Fonctionnalités/Monde/Terrain procédural.md.tmp.25316.436cd9fec37b",
     "Fonctionnalités/Monde/Terrain procédural.md.tmp.25316.d293964e4a8d",
-    "A faire/R22 - Refonte de la génération du terrain.md.tmp.25316.0a4e384a4125",
     "A faire/F67 - Éléments naturels 3D.md",
     "A faire/R22 - Refonte de la génération du terrain.md",
-    "A faire/R22 - Refonte de la génération du terrain.md.tmp.25316.013810f12f7a",
-    "Fonctionnalités/Monde/Terrain procédural.md.tmp.25316.53c84d144378",
     "Fonctionnalités/Énergie/Foreuse.md",
     "Game Design/00 - Index Game Design.md",
     "Game Design/Colonie/Base de dômes.md",
     "Game Design/Colonie/Les scientifiques.md",
-    "Projet/00 - Index du projet.md",
     "Game Design/Colonie/Production de nourriture.md",
     "Instructions/00 - Index Instructions.md",
-    "Game Design/Exploration/Véhicules.md",
-    "Game Design/Exploration/Expéditions de récupération.md"
+    "Game Design/Exploration/Véhicules.md"
   ]
 }

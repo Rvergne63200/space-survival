@@ -137,7 +137,7 @@ public class ModelImportSetup : AssetPostprocessor
     };
 
     // à incrémenter quand les réglages d'import changent : Unity réimporte alors les modèles concernés
-    public override uint GetVersion() => 8;
+    public override uint GetVersion() => 9;
 
     static bool InRoot(string p) => p.Replace('\\', '/').StartsWith(Root);
     static bool IsModelFolder(string dir) => dir.Replace('\\', '/').TrimEnd('/') + "/" != Root;   // pas la racine Models/
@@ -179,6 +179,23 @@ public class ModelImportSetup : AssetPostprocessor
             if (Path.GetDirectoryName(p).Replace('\\', '/') != dir) continue;   // FindAssets est récursif : seulement ce dossier
             var mat = AssetDatabase.LoadAssetAtPath<Material>(p);
             if (mat != null) mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), mat.name), mat);
+        }
+    }
+
+    /// <summary>
+    /// Enfant "Collider" (mesh simplifié livré avec le modèle, ex. les rochers) : devient un MeshCollider
+    /// invisible (le MeshRenderer est retiré).
+    /// </summary>
+    void OnPostprocessModel(GameObject root)
+    {
+        if (!InRoot(assetPath)) return;
+        foreach (var t in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name != "Collider" || !t.TryGetComponent(out MeshFilter mf)) continue;
+            var mc = t.gameObject.AddComponent<MeshCollider>();
+            mc.sharedMesh = mf.sharedMesh;
+            if (t.TryGetComponent(out MeshRenderer mr)) Object.DestroyImmediate(mr);
+            Object.DestroyImmediate(mf);
         }
     }
 

@@ -960,9 +960,9 @@
     "semantic_hash": "1e745353b98c7ce0cdfe4abfab20df42"
   },
   "Assets/Scripts/Editor/ModelImportSetup.cs": {
-    "mtime": 1795450896.672504,
-    "seen": 1795451823.4627812,
-    "ast_hash": "178e18f16cf556b7ff568c3576ed76fc",
+    "mtime": 1795472218.3367088,
+    "seen": 1795474307.2143776,
+    "ast_hash": "d3124b88625c46f4044346c7fa5bf516",
     "semantic_hash": ""
   },
   "Assets/Scripts/Enum/Direction.cs": {
@@ -2484,9 +2484,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/09 - Textures.md": {
-    "mtime": 1795455010.698356,
-    "seen": 1795455018.2449822,
-    "ast_hash": "1b1b7b3a0214cc1f67bdd08d75efa566",
+    "mtime": 1795474288.8808339,
+    "seen": 1795474307.214731,
+    "ast_hash": "0a55d4bdf1b6b78b1d90c8ec82290208",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/10 - Mod\u00e9lisation Blender.md": {
@@ -2502,9 +2502,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/12 - Import Unity.md": {
-    "mtime": 1795451805.7316554,
-    "seen": 1795451823.4631062,
-    "ast_hash": "b8de6759961bf5dd1b825701f72957ab",
+    "mtime": 1795474296.103976,
+    "seen": 1795474307.2147355,
+    "ast_hash": "7af96920256d71f309b1e5f16cef9181",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/13 - Animations Blender.md": {
@@ -3120,9 +3120,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F67 - \u00c9l\u00e9ments naturels 3D.md": {
-    "mtime": 1795455711.2813187,
-    "seen": 1795455719.6015189,
-    "ast_hash": "7562e0f42f2cbb5625fa0ec980e4a125",
+    "mtime": 1795474273.1494641,
+    "seen": 1795474307.2145295,
+    "ast_hash": "9a0ebe1f3d8f4ee276e791c11063735c",
     "semantic_hash": ""
   },
   "obsidian/A faire/R22 - Refonte de la g\u00e9n\u00e9ration du terrain.md": {
@@ -3255,6 +3255,396 @@
     "mtime": 1795466881.5941398,
     "seen": 1795466894.9016607,
     "ast_hash": "c6021ac2aca0d11125b2ea6cbfdb0aea",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Blender/rk_build.py": {
+    "mtime": 1795472853.3095112,
+    "seen": 1795474307.2141654,
+    "ast_hash": "f0d0691d5990ee46a4c29131455316fe",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_34.png": {
+    "mtime": 1795471950.314873,
+    "seen": 1795472004.450745,
+    "ast_hash": "75e14953eea177d8ffd60986193bebe0",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_back.png": {
+    "mtime": 1795471950.3295548,
+    "seen": 1795472004.4507475,
+    "ast_hash": "087a686fe88a6f0bcafccaad6bfbb029",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_close.png": {
+    "mtime": 1795471950.3223572,
+    "seen": 1795472004.4507494,
+    "ast_hash": "7b981e9dca957151ee629c3b405c9cc4",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Large.png": {
+    "mtime": 1795474299.1281638,
+    "seen": 1795474307.2147806,
+    "ast_hash": "581e6476947daf832cc6bdd760441580",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Small.png": {
+    "mtime": 1795474299.134895,
+    "seen": 1795474307.2147863,
+    "ast_hash": "23d15751ea4b9802b02982664b9253a6",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rocks_structures.png": {
+    "mtime": 1795474299.1132042,
+    "seen": 1795474307.2147875,
+    "ast_hash": "2d4cfd86338a679ccb2e3990c19eb9ec",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rocks_structures_2.png": {
+    "mtime": 1795474299.1208837,
+    "seen": 1795474307.214789,
+    "ast_hash": "6fd2c44bd7427654555187e93cc5448c",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_01_BaseColor.png": {
+    "mtime": 1795473486.463313,
+    "seen": 1795474307.214894,
+    "ast_hash": "38b3342e5fef62aad75a8a14de022df7",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_01_MetallicSmoothness.png": {
+    "mtime": 1795473487.0183299,
+    "seen": 1795474307.214896,
+    "ast_hash": "5450e7b74df75ef78acd3acca8bec521",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_01_Normal.png": {
+    "mtime": 1795473486.7876594,
+    "seen": 1795474307.2148972,
+    "ast_hash": "2df46fcd2d064d29740de18852986fb6",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_02_BaseColor.png": {
+    "mtime": 1795473566.6063354,
+    "seen": 1795474307.214898,
+    "ast_hash": "f9eaf8392557b91bf48911f947f29c49",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_02_MetallicSmoothness.png": {
+    "mtime": 1795473567.8321404,
+    "seen": 1795474307.2148995,
+    "ast_hash": "2a5f711e361f796be62900bf1a01234b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Arch/Rock_Arch_02_Normal.png": {
+    "mtime": 1795473567.4049816,
+    "seen": 1795474307.2149005,
+    "ast_hash": "c638fe7e8386d718efd303007ed85ba5",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Balanced/Rock_Balanced_01_BaseColor.png": {
+    "mtime": 1795473846.9994526,
+    "seen": 1795474307.2149017,
+    "ast_hash": "1b37dbf588cca5bc104da9f408051676",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Balanced/Rock_Balanced_01_MetallicSmoothness.png": {
+    "mtime": 1795473847.9608586,
+    "seen": 1795474307.214903,
+    "ast_hash": "3311c19cccd4ecad77b090bcc630989e",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Balanced/Rock_Balanced_01_Normal.png": {
+    "mtime": 1795473847.6274638,
+    "seen": 1795474307.2149043,
+    "ast_hash": "53b99afd0f022cafd4874330b1ba0b9c",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_01_BaseColor.png": {
+    "mtime": 1795473652.9494865,
+    "seen": 1795474307.214905,
+    "ast_hash": "1474915a4671717c55570036d1632b9d",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_01_MetallicSmoothness.png": {
+    "mtime": 1795473653.8562775,
+    "seen": 1795474307.2149067,
+    "ast_hash": "456edac400d917d40f820dc77f681940",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_01_Normal.png": {
+    "mtime": 1795473653.564281,
+    "seen": 1795474307.2149076,
+    "ast_hash": "6495389580ed2469692b8e048d103990",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_02_BaseColor.png": {
+    "mtime": 1795473748.0985658,
+    "seen": 1795474307.2149086,
+    "ast_hash": "fdf2c361ac91de3ddf90f964186b1337",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_02_MetallicSmoothness.png": {
+    "mtime": 1795473749.2704742,
+    "seen": 1795474307.2149103,
+    "ast_hash": "1be5ce27d81ed777169f109e43dbb522",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Hoodoo/Rock_Hoodoo_02_Normal.png": {
+    "mtime": 1795473748.7652278,
+    "seen": 1795474307.2149112,
+    "ast_hash": "875f732cfbee24175cb84071f9f913d3",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_01_BaseColor.png": {
+    "mtime": 1795473216.0658064,
+    "seen": 1795474307.2149122,
+    "ast_hash": "58904489c31f1329543724d557b16c3f",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_01_MetallicSmoothness.png": {
+    "mtime": 1795473217.2587943,
+    "seen": 1795474307.2149134,
+    "ast_hash": "2bd18d3167b3eb04f904ecc418ea9bcf",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_01_Normal.png": {
+    "mtime": 1795473216.9452138,
+    "seen": 1795474307.2149146,
+    "ast_hash": "f6fbd58e048dde4dd7ca08f3a0fc1941",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_02_BaseColor.png": {
+    "mtime": 1795473305.034153,
+    "seen": 1795474307.2149155,
+    "ast_hash": "2c2edf05db1ae23d6c94c1bede57c147",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_02_MetallicSmoothness.png": {
+    "mtime": 1795473306.340379,
+    "seen": 1795474307.2149167,
+    "ast_hash": "77228f50eddd530f864097da7fc787a9",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_02_Normal.png": {
+    "mtime": 1795473305.872661,
+    "seen": 1795474307.2149177,
+    "ast_hash": "4c658d6eda88118cbac76f135b47a33a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_03_BaseColor.png": {
+    "mtime": 1795473399.9241948,
+    "seen": 1795474307.2149189,
+    "ast_hash": "5119b5bdba42c467898959bf9d82511b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_03_MetallicSmoothness.png": {
+    "mtime": 1795473400.672827,
+    "seen": 1795474307.21492,
+    "ast_hash": "bd2fd16146839f0a9e792fc5c80df452",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Large/Rock_Large_03_Normal.png": {
+    "mtime": 1795473400.3711839,
+    "seen": 1795474307.2149212,
+    "ast_hash": "071dfb664520a79582ba055c86fb52be",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_01_BaseColor.png": {
+    "mtime": 1795472951.1292753,
+    "seen": 1795474307.2149222,
+    "ast_hash": "8aa89dd505a1d1a53193da8f7775930c",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_01_MetallicSmoothness.png": {
+    "mtime": 1795472952.18889,
+    "seen": 1795474307.2149234,
+    "ast_hash": "6709dbdc91cc09be1e03fd5d7de145fe",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_01_Normal.png": {
+    "mtime": 1795472951.6312764,
+    "seen": 1795474307.2149243,
+    "ast_hash": "6c669713b07125327032ba54417476f5",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_02_BaseColor.png": {
+    "mtime": 1795473039.7811294,
+    "seen": 1795474307.2149255,
+    "ast_hash": "ac2b491a06b1010e23eaacedb987c5bb",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_02_MetallicSmoothness.png": {
+    "mtime": 1795473040.9005344,
+    "seen": 1795474307.214927,
+    "ast_hash": "10140136e37a7cf9173ddbca65b6255a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_02_Normal.png": {
+    "mtime": 1795473040.5343254,
+    "seen": 1795474307.214928,
+    "ast_hash": "cdff052acc91a5bf25201eaa39fe31d7",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_03_BaseColor.png": {
+    "mtime": 1795473126.543748,
+    "seen": 1795474307.214929,
+    "ast_hash": "08ec66d3875608820ff747158b395c33",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_03_MetallicSmoothness.png": {
+    "mtime": 1795473127.7587316,
+    "seen": 1795474307.21493,
+    "ast_hash": "10cdc6aef3819a6a9515304a8ad08180",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_03_Normal.png": {
+    "mtime": 1795473127.4157672,
+    "seen": 1795474307.2149315,
+    "ast_hash": "cfebd1cda3c9767a0ab3c4b69e9b255b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Outcrop/Rock_Outcrop_01_BaseColor.png": {
+    "mtime": 1795474180.5066962,
+    "seen": 1795474307.2149324,
+    "ast_hash": "f23be071abfeb42e5ee8d99df88288b3",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Outcrop/Rock_Outcrop_01_MetallicSmoothness.png": {
+    "mtime": 1795474181.5473046,
+    "seen": 1795474307.2149339,
+    "ast_hash": "a0888544e30e9f68156cef3eacac0878",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Outcrop/Rock_Outcrop_01_Normal.png": {
+    "mtime": 1795474181.217651,
+    "seen": 1795474307.2149353,
+    "ast_hash": "1a049f6af4126bd5154aa5e73317f2ac",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Scree/Rock_Scree_01_BaseColor.png": {
+    "mtime": 1795474010.0203567,
+    "seen": 1795474307.2149363,
+    "ast_hash": "ad6d6d98b1b1b014f4e8b9c8c763a6df",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Scree/Rock_Scree_01_MetallicSmoothness.png": {
+    "mtime": 1795474011.0169566,
+    "seen": 1795474307.2149377,
+    "ast_hash": "de0d7c2d0e85a1822ccad86b357bef7f",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Scree/Rock_Scree_01_Normal.png": {
+    "mtime": 1795474010.6823425,
+    "seen": 1795474307.2149386,
+    "ast_hash": "435c33a4c038fdee7604d92206a501a2",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Slab/Rock_Slab_01_BaseColor.png": {
+    "mtime": 1795474092.2155957,
+    "seen": 1795474307.2149398,
+    "ast_hash": "e1c9197f4ccbf7fd6b3c751ceed323d8",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Slab/Rock_Slab_01_MetallicSmoothness.png": {
+    "mtime": 1795474093.2026818,
+    "seen": 1795474307.214941,
+    "ast_hash": "d5d777bd6e7897c6eb1fdfb81d825e25",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Slab/Rock_Slab_01_Normal.png": {
+    "mtime": 1795474092.782378,
+    "seen": 1795474307.2149425,
+    "ast_hash": "20e1561202fec08cc073efc7841a8aa4",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_01_BaseColor.png": {
+    "mtime": 1795472766.5232067,
+    "seen": 1795474307.2149436,
+    "ast_hash": "fe46e561a9b1afd91f3ff8a0830ad06a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_01_MetallicSmoothness.png": {
+    "mtime": 1795472766.7180192,
+    "seen": 1795474307.2149448,
+    "ast_hash": "f21d00dc06be2f337f28011da81f4cbe",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_01_Normal.png": {
+    "mtime": 1795472766.6423738,
+    "seen": 1795474307.214946,
+    "ast_hash": "3bb16b7adbba083dd7c58a0b5bd1022d",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_02_BaseColor.png": {
+    "mtime": 1795472871.7836788,
+    "seen": 1795474307.214947,
+    "ast_hash": "ee87a25295f2ed73e1a82b7cdee1c80a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_02_MetallicSmoothness.png": {
+    "mtime": 1795472871.946662,
+    "seen": 1795474307.2149482,
+    "ast_hash": "b064d786d54151acf179751d7887430f",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_02_Normal.png": {
+    "mtime": 1795472871.8884292,
+    "seen": 1795474307.2149494,
+    "ast_hash": "e7d871c39b7c2ddd29f11d7212e8022b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_03_BaseColor.png": {
+    "mtime": 1795472801.5935931,
+    "seen": 1795474307.2149503,
+    "ast_hash": "48c55f5403fbdf7822450d1ad2a549a3",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_03_MetallicSmoothness.png": {
+    "mtime": 1795472801.8093436,
+    "seen": 1795474307.2149515,
+    "ast_hash": "5dff2c7e19531e5e581a9e74bb0cfa44",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_03_Normal.png": {
+    "mtime": 1795472801.7576432,
+    "seen": 1795474307.2149525,
+    "ast_hash": "70eff732e6a6ce652ada1904451539fc",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_04_BaseColor.png": {
+    "mtime": 1795472821.6638997,
+    "seen": 1795474307.2149534,
+    "ast_hash": "c4d3cbfe988c07aaab32ce4a2aefcba1",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_04_MetallicSmoothness.png": {
+    "mtime": 1795472821.8169875,
+    "seen": 1795474307.2149549,
+    "ast_hash": "2006337eb09f592290268ab026f5def8",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Small/Rock_Small_04_Normal.png": {
+    "mtime": 1795472821.7616634,
+    "seen": 1795474307.2149558,
+    "ast_hash": "4d002bd3e1966c90ca5ea4d121dedadd",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Spire/Rock_Spire_01_BaseColor.png": {
+    "mtime": 1795473931.4167461,
+    "seen": 1795474307.214957,
+    "ast_hash": "f05939127d7019f5ff78fb33a8015bd3",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Spire/Rock_Spire_01_MetallicSmoothness.png": {
+    "mtime": 1795473932.7903032,
+    "seen": 1795474307.2149584,
+    "ast_hash": "87847841ef9580651779a656d499b696",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Spire/Rock_Spire_01_Normal.png": {
+    "mtime": 1795473932.264122,
+    "seen": 1795474307.2149594,
+    "ast_hash": "0165290cba41c3962eeeb72e4466485d",
     "semantic_hash": ""
   }
 }

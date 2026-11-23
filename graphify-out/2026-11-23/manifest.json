@@ -1758,21 +1758,15 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/00 - Index \u00c0 faire.md": {
-    "mtime": 1795466835.295122,
-    "seen": 1795466845.0531595,
-    "ast_hash": "1a575e5ca7d65749147a8c4f8eeeccb7",
+    "mtime": 1795466881.6823988,
+    "seen": 1795466894.9016142,
+    "ast_hash": "c5c53e59e6d83246d8f6a6fcecc3e424",
     "semantic_hash": ""
   },
   "obsidian/A faire/B03 - D\u00e9collage en haut des pentes.md": {
     "mtime": 1795385967.563699,
     "seen": 1795386356.8792896,
     "ast_hash": "b3c4f77528e84565e0841b65f5dae628",
-    "semantic_hash": ""
-  },
-  "obsidian/A faire/B07 - Ressenti des d\u00e9placements.md": {
-    "mtime": 1795466778.6660447,
-    "seen": 1795466845.0531626,
-    "ast_hash": "76f1943f9254b910e33bf2701ce97863",
     "semantic_hash": ""
   },
   "obsidian/A faire/B21 - Curseur visible apr\u00e8s \u00c9chap.md": {
@@ -1926,9 +1920,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Bugs.md": {
-    "mtime": 1795466835.1665442,
-    "seen": 1795466845.0532064,
-    "ast_hash": "91e4a01ee43385aa78663f127bf5c719",
+    "mtime": 1795466881.4894383,
+    "seen": 1795466894.9016619,
+    "ast_hash": "350032beac5399b8ce93f00a3e142991",
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Features.md": {
@@ -2490,9 +2484,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/09 - Textures.md": {
-    "mtime": 1795455010.698356,
-    "seen": 1795455018.2449822,
-    "ast_hash": "1b1b7b3a0214cc1f67bdd08d75efa566",
+    "mtime": 1795471992.547465,
+    "seen": 1795472004.4506536,
+    "ast_hash": "df5f9f3c8b2b9eb376a8eb5039cb6898",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/10 - Mod\u00e9lisation Blender.md": {
@@ -3126,9 +3120,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F67 - \u00c9l\u00e9ments naturels 3D.md": {
-    "mtime": 1795455711.2813187,
-    "seen": 1795455719.6015189,
-    "ast_hash": "7562e0f42f2cbb5625fa0ec980e4a125",
+    "mtime": 1795471992.3451443,
+    "seen": 1795472004.4502766,
+    "ast_hash": "c2c5d8f0bbeb6c78eb5baf6beec03c97",
     "semantic_hash": ""
   },
   "obsidian/A faire/R22 - Refonte de la g\u00e9n\u00e9ration du terrain.md": {
@@ -3258,9 +3252,51 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F68 - Bras et corps du joueur.md": {
-    "mtime": 1795465787.115634,
-    "seen": 1795465800.5649462,
-    "ast_hash": "3e55beba8895876da8f300f1592e6968",
+    "mtime": 1795466881.5941398,
+    "seen": 1795466894.9016607,
+    "ast_hash": "c6021ac2aca0d11125b2ea6cbfdb0aea",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Blender/rk_build.py": {
+    "mtime": 1795471837.7482157,
+    "seen": 1795472004.449638,
+    "ast_hash": "87b9af53edd2ee449fb1accfcc68b8a2",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_34.png": {
+    "mtime": 1795471950.314873,
+    "seen": 1795472004.450745,
+    "ast_hash": "75e14953eea177d8ffd60986193bebe0",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_back.png": {
+    "mtime": 1795471950.3295548,
+    "seen": 1795472004.4507475,
+    "ast_hash": "087a686fe88a6f0bcafccaad6bfbb029",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Renders/Rock_Medium_close.png": {
+    "mtime": 1795471950.3223572,
+    "seen": 1795472004.4507494,
+    "ast_hash": "7b981e9dca957151ee629c3b405c9cc4",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_BaseColor.png": {
+    "mtime": 1795471911.0411868,
+    "seen": 1795472004.450949,
+    "ast_hash": "7fe1a9f610c0bf4fd61e40714b7374ef",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_MetallicSmoothness.png": {
+    "mtime": 1795471912.0543141,
+    "seen": 1795472004.4509509,
+    "ast_hash": "6bbf130d24fb02cc6ffc9bc835a66fc8",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Rock_Medium/Rock_Medium_Normal.png": {
+    "mtime": 1795471911.7270503,
+    "seen": 1795472004.450953,
+    "ast_hash": "84c5391b59daa82d67771a31e2ea719d",
     "semantic_hash": ""
   }
 }

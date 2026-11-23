@@ -23,6 +23,7 @@ Cet `AssetPostprocessor` s'applique automatiquement à tout ce qui est sous `Ass
   - pour les modèles qui ont une table, celle-ci écrase toujours les réglages manuels.
 - **Animator Controller** : créé automatiquement **seulement s'il n'existe pas** (`<Model>.controller`). Pour le régénérer après un changement de couches, **supprime-le** : il est recréé.
 - Les modèles `Dome_*` sont importés avec `isReadable = true`, pour la découpe du mur au runtime.
+- **Collider livré avec le modèle** : un enfant mesh nommé exactement `Collider` (sans matériau) devient un `MeshCollider` invisible (`OnPostprocessModel` retire son `MeshFilter` et son `MeshRenderer`). Utilisé par les rochers ; le code de placement n'a rien à ajouter.
 - Après toute modification du script, **vérifie qu'il compile** : cherche `error CS` dans `%LOCALAPPDATA%\Unity\Editor\Editor.log`. Une erreur de compilation empêche toute la pipeline de tourner, avec des clips périmés et sans controller.
 
 [[00 - Index Pipeline 3D|Index]] · ← [[11 - Export FBX]] · [[13 - Animations Blender]] →
