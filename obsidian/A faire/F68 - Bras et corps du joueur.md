@@ -8,7 +8,7 @@ statut: à faire
 
 # F68 - Bras et corps du joueur
 
-Donner un corps au joueur pour renforcer la sensation de déplacement (demande issue de [[B07 - Ressenti des déplacements|B07]]).
+Donner un corps au joueur pour renforcer la sensation de déplacement (demande issue de [[Historique - Bugs#^B07|B07]]).
 
 - Bras visibles à la première personne, animés à la marche, au sprint et au saut.
 - Ou corps complet en combinaison spatiale, qui projette son ombre au sol (et éventuellement visible en regardant vers le bas).

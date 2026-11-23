@@ -11,14 +11,10 @@
             "id": "d692f96d9c5d90bf",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "A faire/B26 - Flag identified des objets ramassables.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "B26 - Flag identified des objets ramassables"
+              "title": "Nouvel onglet"
             }
           }
         ]
@@ -187,14 +183,21 @@
   },
   "active": "d692f96d9c5d90bf",
   "lastOpenFiles": [
-    "Fonctionnalités/Bootstrap/Sauvegarde.md.tmp.37752.40122d0ed478",
-    "A faire/F68 - Bras et corps du joueur.md",
-    "A faire/B07 - Ressenti des déplacements.md.tmp.37752.71410b4038c8",
+    "A faire/B07 - Ressenti des déplacements.md",
+    "A faire/Historique/Historique - Bugs.md.tmp.37752.c05e86373a8e",
+    "Fonctionnalités/Monde/Capsule de départ.md.tmp.37752.634397e38b8b",
+    "A faire/B10 - Pivot de ReplaceObject trop haut.md",
     "A faire/B03 - Décollage en haut des pentes.md",
+    "A faire/O03 - Monde infini.md",
+    "A faire/F68 - Bras et corps du joueur.md",
+    "A faire/B21 - Curseur visible après Échap.md",
+    "A faire/F03 - Accroupissement.md",
+    "A faire/B26 - Flag identified des objets ramassables.md",
+    "Fonctionnalités/Bootstrap/Sauvegarde.md.tmp.37752.40122d0ed478",
+    "A faire/B07 - Ressenti des déplacements.md.tmp.37752.71410b4038c8",
     "A faire/R07 - CharacterController.md",
     "A faire/R10 - Ids d'items générés.md",
     "A faire/F50 - Réseau électrique complet.md",
-    "A faire/B07 - Ressenti des déplacements.md",
     "Game Design/Points ouverts du game design.md",
     "Instructions/Pipeline 3D/00 - Index Pipeline 3D.md",
     "Fonctionnalités/00 - Index Fonctionnalités.md",
@@ -206,9 +209,6 @@
     "A faire/R22 - Refonte de la génération du terrain.md",
     "A faire/R22 - Refonte de la génération du terrain.md.tmp.25316.013810f12f7a",
     "Fonctionnalités/Monde/Terrain procédural.md.tmp.25316.53c84d144378",
-    "Fonctionnalités/Monde/Terrain procédural.md.tmp.25316.dab6f74096f5",
-    "Instructions/Pipeline 3D/12 - Import Unity.md.tmp.25316.8c79febc0d26",
-    "Instructions/Pipeline 3D/09 - Textures.md.tmp.25316.33bab14ddb7a",
     "Fonctionnalités/Énergie/Foreuse.md",
     "Game Design/00 - Index Game Design.md",
     "Game Design/Colonie/Base de dômes.md",
@@ -217,11 +217,6 @@
     "Game Design/Colonie/Production de nourriture.md",
     "Instructions/00 - Index Instructions.md",
     "Game Design/Exploration/Véhicules.md",
-    "Game Design/Exploration/Expéditions de récupération.md",
-    "Game Design/Exploration/Outils scientifiques.md",
-    "Game Design/Exploration/Collecte de données scientifiques.md",
-    "Game Design/Colonie/Colons et spécialités.md",
-    "Game Design/Colonie/Ressources vitales.md",
-    "Game Design/Survie/Pannes d'équipement.md"
+    "Game Design/Exploration/Expéditions de récupération.md"
   ]
 }

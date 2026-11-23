@@ -180,11 +180,31 @@ public class ChunkManager : MonoBehaviour
         Vector3 local = body.position - chunkPosition;
         float surface = chunkPosition.y + terrainData.GetInterpolatedHeight(local.x / terrainData.size.x, local.z / terrainData.size.z);
 
-        // Lowest point of the body (its solid colliders), or its position if it has none
-        float bottom = body.position.y;
+        float bottom = body.position.y - PivotHeightAboveBottom(body.transform);
+
+        // Tolerance: a body resting on a slope goes a little under the height sampled at its center
+        if (bottom >= surface - GroundClearance) return;
+
+        Vector3 position = body.position + Vector3.up * (surface - bottom + GroundClearance);
+
+        // An interpolated rigidbody ignores direct transform changes, so it must be moved through the rigidbody.
+        // The body is still kinematic here: it has no velocity to reset
+        body.position = position;
+        body.transform.position = position;
+    }
+
+    // Gap left between the bottom of an object placed on the terrain and the surface (m), so that it does not start
+    // inside the terrain collider
+    private const float GroundClearance = 0.05f;
+
+    // Height of the pivot of an object above the lowest point of its solid colliders (m), 0 without a collider (the
+    // pivot is then its bottom)
+    private static float PivotHeightAboveBottom(Transform target)
+    {
+        float bottom = target.position.y;
         bool hasCollider = false;
 
-        foreach (Collider collider in body.GetComponentsInChildren<Collider>())
+        foreach (Collider collider in target.GetComponentsInChildren<Collider>())
         {
             if (!collider.enabled || collider.isTrigger) continue;
 
@@ -192,15 +212,7 @@ public class ChunkManager : MonoBehaviour
             hasCollider = true;
         }
 
-        // Tolerance: a body resting on a slope goes a little under the height sampled at its center
-        if (bottom >= surface - 0.05f) return;
-
-        Vector3 position = body.position + Vector3.up * (surface - bottom + 0.05f);
-
-        // An interpolated rigidbody ignores direct transform changes, so it must be moved through the rigidbody.
-        // The body is still kinematic here: it has no velocity to reset
-        body.position = position;
-        body.transform.position = position;
+        return target.position.y - bottom;
     }
 
     // Called by TerrainGenerator when the heights of a chunk are generated, before ev_OnTerminateGeneration
@@ -399,7 +411,9 @@ public class ChunkManager : MonoBehaviour
             localPosition.z / terrainData.size.z
         );
 
-        Vector3 position = new Vector3(objectToReplace.position.x, height + 0.7f, objectToReplace.position.z);
+        // The bottom of its colliders on the surface (the feet of the player)
+        float pivotHeight = PivotHeightAboveBottom(objectToReplace) + GroundClearance;
+        Vector3 position = new Vector3(objectToReplace.position.x, height + pivotHeight, objectToReplace.position.z);
 
         // An interpolated rigidbody ignores direct transform changes, so it must be moved through the rigidbody
         Rigidbody rigidbody = objectToReplace.GetComponent<Rigidbody>();

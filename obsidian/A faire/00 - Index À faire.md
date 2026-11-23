@@ -20,8 +20,6 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 ## Bugs
 
 - [[B03 - Décollage en haut des pentes]] · Mouvement
-- [[B07 - Ressenti des déplacements]] · Mouvement · *en cours*
-- [[B10 - Pivot de ReplaceObject trop haut]] · Terrain
 - [[B21 - Curseur visible après Échap]] · Interfaces
 - [[B26 - Flag identified des objets ramassables]] · Interaction
 

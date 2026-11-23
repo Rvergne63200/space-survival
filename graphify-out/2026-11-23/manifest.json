@@ -1758,9 +1758,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/00 - Index \u00c0 faire.md": {
-    "mtime": 1795465787.5207584,
-    "seen": 1795465800.5648975,
-    "ast_hash": "3776a0e926825924ce051413683063fd",
+    "mtime": 1795466835.295122,
+    "seen": 1795466845.0531595,
+    "ast_hash": "1a575e5ca7d65749147a8c4f8eeeccb7",
     "semantic_hash": ""
   },
   "obsidian/A faire/B03 - D\u00e9collage en haut des pentes.md": {
@@ -1770,15 +1770,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/B07 - Ressenti des d\u00e9placements.md": {
-    "mtime": 1795465786.983191,
-    "seen": 1795465800.5649009,
-    "ast_hash": "a0c884772e15f34a92a5025bee9dede0",
-    "semantic_hash": ""
-  },
-  "obsidian/A faire/B10 - Pivot de ReplaceObject trop haut.md": {
-    "mtime": 1795385967.5646994,
-    "seen": 1795386356.8792927,
-    "ast_hash": "d768abd45c92a7438813ecfe15c5416e",
+    "mtime": 1795466778.6660447,
+    "seen": 1795466845.0531626,
+    "ast_hash": "76f1943f9254b910e33bf2701ce97863",
     "semantic_hash": ""
   },
   "obsidian/A faire/B21 - Curseur visible apr\u00e8s \u00c9chap.md": {
@@ -1932,9 +1926,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Bugs.md": {
-    "mtime": 1795386328.9365456,
-    "seen": 1795386356.8793256,
-    "ast_hash": "8e8aba7db738ed0ab910a5deccad0839",
+    "mtime": 1795466835.1665442,
+    "seen": 1795466845.0532064,
+    "ast_hash": "91e4a01ee43385aa78663f127bf5c719",
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Features.md": {
@@ -2130,15 +2124,15 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sauvegarde.md": {
-    "mtime": 1795386328.9396064,
-    "seen": 1795386356.8793745,
-    "ast_hash": "eca544cb73f40f44a4f33b92b56e8734",
+    "mtime": 1795466169.4831655,
+    "seen": 1795466177.6587515,
+    "ast_hash": "95618ba1e0d861fbc4f1b1b6b7cc51dd",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sc\u00e8nes et chargement.md": {
-    "mtime": 1795386035.9806004,
-    "seen": 1795386356.8793762,
-    "ast_hash": "ba4287d097117fa5fee7ff99394da1bf",
+    "mtime": 1795466834.9340148,
+    "seen": 1795466845.0532644,
+    "ast_hash": "c3985d37eb6ebd40cedf7be1650dc1ff",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Construction/Connecteurs de d\u00f4me.md": {
@@ -2352,9 +2346,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Capsule de d\u00e9part.md": {
-    "mtime": 1795386301.9291728,
-    "seen": 1795386356.8794308,
-    "ast_hash": "6573cefbb3734b9b467c291977eb603e",
+    "mtime": 1795466834.7925901,
+    "seen": 1795466845.0533247,
+    "ast_hash": "f2f090d3519962866fccb98911cfa61b",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Cycle jour et nuit.md": {
@@ -2370,9 +2364,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Terrain proc\u00e9dural.md": {
-    "mtime": 1795462580.0629897,
-    "seen": 1795462588.3621068,
-    "ast_hash": "03fe6da63b64db368324b230a47306e9",
+    "mtime": 1795466835.0517964,
+    "seen": 1795466845.0533311,
+    "ast_hash": "ce1e04e54f7f95a8d0c55889fdf8362f",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/\u00c9nergie/Appareils \u00e9lectriques.md": {
@@ -3228,9 +3222,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/ChunkManager.cs": {
-    "mtime": 1795461853.296438,
-    "seen": 1795462083.1928866,
-    "ast_hash": "8e489eced5d30db45bdb66b567632f4e",
+    "mtime": 1795466704.8735886,
+    "seen": 1795466845.0531113,
+    "ast_hash": "82894bd7c733d1a3adf83059918b3beb",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/EnvironmentSpawner.cs": {

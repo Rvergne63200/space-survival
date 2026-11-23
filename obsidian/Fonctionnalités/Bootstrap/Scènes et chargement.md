@@ -8,7 +8,7 @@ tags: [jeu-colonie, fonctionnalite, bootstrap]
 - `Bootstrap` : contient les objets persistants (managers).
 - `0_MainMenu` : menu principal, première scène chargée par le Bootstrapper (`MainMenuUI`, voir [[Menu principal]]).
 - `0_World` : le monde. Il contient la capsule de départ (prefab `SpaceCapsule`, voir [[Capsule de départ]]), le coffre de test et le `PlayerSpawnPoint`.
-  - **Coffre de test** (`TestChest`, une grande caisse (`Crate`) posée à côté de la capsule, surcharges de l'instance dans la scène) : 37 slots, un stack de chaque item du jeu (`0` à `32`) et de chaque item de test (`T001` à `T004`). Posé sur le terrain comme la capsule (`ToReplace`, le coffre est 0,7 m sous sa racine).
+  - **Coffre de test** (`TestChest`, une grande caisse (`Crate`) posée à côté de la capsule, surcharges de l'instance dans la scène) : 37 slots, un stack de chaque item du jeu (`0` à `32`) et de chaque item de test (`T001` à `T004`). Posé sur le terrain comme la capsule (`ToReplace`, le bas de son collider sur la surface).
 - `1_TestScene` : scène de test.
 
 Flux : Menu ⇄ Monde. Les capsules ne sont pas des scènes séparées : chacune est un prefab posé dans le monde, avec son propre intérieur, et on voit l'extérieur depuis l'intérieur.
