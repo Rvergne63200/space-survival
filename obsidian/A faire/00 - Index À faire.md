@@ -15,12 +15,12 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 
 ## Prochains numéros libres
 
-- Bug : **B68** · Feature : **F68** · Optimisation : **O06** · Refonte : **R23**
+- Bug : **B69** · Feature : **F69** · Optimisation : **O06** · Refonte : **R23**
 
 ## Bugs
 
 - [[B03 - Décollage en haut des pentes]] · Mouvement
-- [[B07 - Ressenti des déplacements]] · Mouvement
+- [[B07 - Ressenti des déplacements]] · Mouvement · *en cours*
 - [[B10 - Pivot de ReplaceObject trop haut]] · Terrain
 - [[B21 - Curseur visible après Échap]] · Interfaces
 - [[B26 - Flag identified des objets ramassables]] · Interaction
@@ -28,6 +28,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 ## Features
 
 - [[F03 - Accroupissement]] · Mouvement
+- [[F68 - Bras et corps du joueur]] · Mouvement
 - [[F37 - Oxygène hors des zones respirables]] · Stats
 - [[F38 - Position du sac de mort]] · Stats
 - [[F06 - Vrai glisser-déposer]] · Inventaire

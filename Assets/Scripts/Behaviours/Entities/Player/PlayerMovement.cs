@@ -62,6 +62,19 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    // Horizontal speed of the player, in m/s (camera head bob)
+    public float HorizontalSpeed
+    {
+        get
+        {
+            Vector3 velocity = rigidbody.linearVelocity;
+            return new Vector2(velocity.x, velocity.z).magnitude;
+        }
+    }
+
+    // Ground state of the last physics step (false right after a jump)
+    public bool Grounded { get; private set; }
+
     public void OnUpdateOptions()
     {
         active = !ModeManager.Instance.IsEnabled(OPTION_DISABLED);
@@ -207,6 +220,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Right after a jump the ground is still detected: treat the player as airborne so the jump is not damped
         bool grounded = TryGetGround(out Vector3 groundNormal) && jumpCountdown <= 0f;
+        Grounded = grounded;
 
         ApplyMoveVelocity(targetVelocity, grounded, groundNormal);
 

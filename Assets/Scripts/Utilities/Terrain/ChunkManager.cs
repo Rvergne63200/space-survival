@@ -147,9 +147,11 @@ public class ChunkManager : MonoBehaviour
         body.isKinematic = true;
     }
 
-    private void OnChunkReady(Vector2Int coord)
+    private void OnChunkReady(Vector2Int coord, TerrainData terrainData)
     {
         readyChunks.Add(coord);
+
+        Vector3 chunkPosition = new Vector3(coord.x * chunkSize, 0f, coord.y * chunkSize);
 
         for (int i = heldBodies.Count - 1; i >= 0; i--)
         {
@@ -163,10 +165,42 @@ public class ChunkManager : MonoBehaviour
 
             if (GetChunkPositionFor(body.position) == coord)
             {
+                LiftAboveTerrain(body, terrainData, chunkPosition);
                 body.isKinematic = heldBodies[i].Value;
                 heldBodies.RemoveAt(i);
             }
         }
+    }
+
+    // A held body can be under the generated surface: position saved with another terrain generation, or ground
+    // raised since. It is then moved up onto the surface, else it would fall through the terrain when released. A body
+    // above the surface (capsule floor, building) is not moved
+    private void LiftAboveTerrain(Rigidbody body, TerrainData terrainData, Vector3 chunkPosition)
+    {
+        Vector3 local = body.position - chunkPosition;
+        float surface = chunkPosition.y + terrainData.GetInterpolatedHeight(local.x / terrainData.size.x, local.z / terrainData.size.z);
+
+        // Lowest point of the body (its solid colliders), or its position if it has none
+        float bottom = body.position.y;
+        bool hasCollider = false;
+
+        foreach (Collider collider in body.GetComponentsInChildren<Collider>())
+        {
+            if (!collider.enabled || collider.isTrigger) continue;
+
+            bottom = hasCollider ? Mathf.Min(bottom, collider.bounds.min.y) : collider.bounds.min.y;
+            hasCollider = true;
+        }
+
+        // Tolerance: a body resting on a slope goes a little under the height sampled at its center
+        if (bottom >= surface - 0.05f) return;
+
+        Vector3 position = body.position + Vector3.up * (surface - bottom + 0.05f);
+
+        // An interpolated rigidbody ignores direct transform changes, so it must be moved through the rigidbody.
+        // The body is still kinematic here: it has no velocity to reset
+        body.position = position;
+        body.transform.position = position;
     }
 
     // Called by TerrainGenerator when the heights of a chunk are generated, before ev_OnTerminateGeneration
@@ -457,7 +491,7 @@ public class ChunkManager : MonoBehaviour
         }
 
         // After the objects to replace (listeners are called in order): a held body is released on the final terrain
-        chunkTerrainGenerator.ev_OnTerminateGeneration.AddListener(terrainData => OnChunkReady(coord));
+        chunkTerrainGenerator.ev_OnTerminateGeneration.AddListener(terrainData => OnChunkReady(coord, terrainData));
 
         chunkTerrainGenerator.Initialize(coord, shape, chunkSize);
 

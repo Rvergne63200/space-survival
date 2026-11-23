@@ -498,10 +498,10 @@
     "semantic_hash": "3d495a8c2a253823f5f7ca9eb6f5ca27"
   },
   "Assets/Scripts/Behaviours/Camera/CameraMovement.cs": {
-    "mtime": 1794842912.1482112,
-    "seen": 1795341668.4285328,
-    "ast_hash": "26dcdef4e66ee4e9dcd277957074c68f",
-    "semantic_hash": "26dcdef4e66ee4e9dcd277957074c68f"
+    "mtime": 1795465947.2725632,
+    "seen": 1795465971.406371,
+    "ast_hash": "86efc7a5cb0c238227e0738e6a7f3235",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Camera/InteractableOutline.cs": {
     "mtime": 1794784995.4973977,
@@ -678,10 +678,10 @@
     "semantic_hash": "0cd851bb9719579250bdd7b3c1c19e7c"
   },
   "Assets/Scripts/Behaviours/Entities/Player/PlayerMovement.cs": {
-    "mtime": 1795126151.5529108,
-    "seen": 1795341668.4285684,
-    "ast_hash": "5a2666ba4d29bf3defe1ef97672c39ca",
-    "semantic_hash": "5a2666ba4d29bf3defe1ef97672c39ca"
+    "mtime": 1795465722.9784274,
+    "seen": 1795465800.5647254,
+    "ast_hash": "4e9ee8b501a4e22c3f6181204f88e926",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Entities/Player/PlayerPointer.cs": {
     "mtime": 1794858256.7142794,
@@ -1758,9 +1758,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/00 - Index \u00c0 faire.md": {
-    "mtime": 1795455712.0236697,
-    "seen": 1795455719.6014733,
-    "ast_hash": "78623c04590630581b6ba1125a5c128d",
+    "mtime": 1795466169.7500389,
+    "seen": 1795466177.6586537,
+    "ast_hash": "508123d56b5531d7f11d53007ee99751",
     "semantic_hash": ""
   },
   "obsidian/A faire/B03 - D\u00e9collage en haut des pentes.md": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/B07 - Ressenti des d\u00e9placements.md": {
-    "mtime": 1795385967.563699,
-    "seen": 1795386356.879291,
-    "ast_hash": "d4a77e126cad3dd99d74955614d01216",
+    "mtime": 1795465786.983191,
+    "seen": 1795465800.5649009,
+    "ast_hash": "a0c884772e15f34a92a5025bee9dede0",
     "semantic_hash": ""
   },
   "obsidian/A faire/B10 - Pivot de ReplaceObject trop haut.md": {
@@ -1932,9 +1932,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Bugs.md": {
-    "mtime": 1795386328.9365456,
-    "seen": 1795386356.8793256,
-    "ast_hash": "8e8aba7db738ed0ab910a5deccad0839",
+    "mtime": 1795466169.6480658,
+    "seen": 1795466177.6587021,
+    "ast_hash": "42d69fd8e8398b0d455b6886ef4f5e55",
     "semantic_hash": ""
   },
   "obsidian/A faire/Historique/Historique - Features.md": {
@@ -2130,9 +2130,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sauvegarde.md": {
-    "mtime": 1795386328.9396064,
-    "seen": 1795386356.8793745,
-    "ast_hash": "eca544cb73f40f44a4f33b92b56e8734",
+    "mtime": 1795466169.4831655,
+    "seen": 1795466177.6587515,
+    "ast_hash": "95618ba1e0d861fbc4f1b1b6b7cc51dd",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sc\u00e8nes et chargement.md": {
@@ -2322,9 +2322,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Joueur/Cam\u00e9ra.md": {
-    "mtime": 1795386109.071483,
-    "seen": 1795386356.8794205,
-    "ast_hash": "e8c3f8612ede92fd7aeb371fd44c0056",
+    "mtime": 1795465947.392122,
+    "seen": 1795465971.4067397,
+    "ast_hash": "3cc1c47f6af103cddb3a352f293e8a5d",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Joueur/D\u00e9placement du joueur.md": {
@@ -3228,9 +3228,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/ChunkManager.cs": {
-    "mtime": 1795461853.296438,
-    "seen": 1795462083.1928866,
-    "ast_hash": "8e489eced5d30db45bdb66b567632f4e",
+    "mtime": 1795466146.5556998,
+    "seen": 1795466177.6586056,
+    "ast_hash": "1d0043ad2690cecbbc7b63cff960d3f7",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/EnvironmentSpawner.cs": {
@@ -3261,6 +3261,12 @@
     "mtime": 1795462548.8105545,
     "seen": 1795462588.3622444,
     "ast_hash": "4b6d0826c84f8a5c91310931e9599cf3",
+    "semantic_hash": ""
+  },
+  "obsidian/A faire/F68 - Bras et corps du joueur.md": {
+    "mtime": 1795465787.115634,
+    "seen": 1795465800.5649462,
+    "ast_hash": "3e55beba8895876da8f300f1592e6968",
     "semantic_hash": ""
   }
 }
