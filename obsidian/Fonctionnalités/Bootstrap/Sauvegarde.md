@@ -14,7 +14,7 @@ tags: [jeu-colonie, fonctionnalite, bootstrap, sauvegarde]
 - **Contenu** : la seed du monde, l'heure du monde (`SaveData.time` : jour et heure, une sauvegarde sans heure repart à l'heure de départ), le joueur (position, rotation, vue de la caméra, stats, inventaire, barre d'outils, équipement, slot en main), les objets sauvegardables, les objets retirés et les aplanissements du terrain.
 - **SaveableObject** : un objet sauvegardé (transform et composants `ISaveableComponent`, y compris ceux de ses enfants qui n'ont pas leur propre SaveableObject). Trois sortes d'objets :
   - **posé dans une scène** : id = `scène:chemin dans la hiérarchie` (voir [[R15 - Ids uniques des objets de scène|R15]]) ;
-  - **généré** (`PickupSpawner`) : id déterministe (`env_<x>_<z>_<index>`) ;
+  - **généré** (par la génération du monde) : id déterministe (`env_<x>_<z>_<index>` pour les anciens cailloux ramassables) ;
   - **créé en jeu** (construction, objet jeté) : id unique et clé de prefab (`build:<nom>`, `item:<id>`). Le SaveManager le recrée au chargement.
 - Un objet posé ou généré qui est retiré en jeu (ramassé, détruit) est noté et n'est plus recréé. Les objets des chunks non visités gardent leur dernier état sauvegardé.
 - **Composants sauvegardés** : `ItemStorage` (contenu des coffres : chaque coffre a automatiquement un SaveableObject, chaque capsule garde donc son propre intérieur) et `Pickupable` (item, quantité). Les items sont retrouvés par leur `Id` dans la liste `items` du SaveManager.

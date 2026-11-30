@@ -1,13 +1,13 @@
-# Graph Report - Space Survival  (2026-11-27)
+# Graph Report - Space Survival  (2026-11-30)
 
 ## Corpus Check
-- 510 files · ~230,189 words
+- 510 files · ~230,251 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2138 file(s) not represented in the graph (top: .meta 1376, .mat 294, .asset 98)
 - WARNING: 2138 of 2911 files seen (73%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4388 nodes · 10476 edges · 269 communities (161 shown, 108 thin omitted)
+- 4388 nodes · 10476 edges · 274 communities (166 shown, 108 thin omitted)
 - Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 1439 edges (avg confidence: 0.89)
 - Token cost: 497,038 input · 0 output
 
@@ -87,7 +87,7 @@
 - ws_build.py
 - Terrain procédural.md
 - RelayAntennaAnimator
-- ControlPanelUI
+- UIDocument
 - 07 - Habillage des falaises
 - InteractableOutline
 - packages-lock (2)
@@ -115,7 +115,7 @@
 - TerrainDunes
 - StatBarUI
 - 00 - Index Pipeline 3D.md
-- Déplacement du joueur
+- VertexJitter
 - SubclassPicker
 - PlayerInputActions (4)
 - st_build.py
@@ -163,7 +163,7 @@
 - com.unity.settings-manager
 - InterfaceManager.GetInstance
 - PlayerInventory
-- List
+- SaveData.cs
 - InteractionDistance.To
 - Mode
 - Ressources vitales
@@ -175,6 +175,7 @@
 - Assembly-CSharp
 - Génération du monde
 - com.unity.nuget.newtonsoft-json@3.0.2
+- PlayerSpawnPoint
 - TerrainShapeSettings
 - com.unity.collab-proxy
 - manifest (3)
@@ -195,6 +196,7 @@
 - Direction.cs
 - BiomesSettings
 - manifest (20)
+- CameraManager
 - manifest (22)
 - Fiche du jeu
 - com.unity.modules.audio@1.0.0
@@ -202,6 +204,7 @@
 - Progression de la partie
 - manifest (27)
 - com.unity.modules.cloth@1.0.0
+- DistributionPanelUI
 - manifest (30)
 - manifest (31)
 - manifest (32)
@@ -209,6 +212,7 @@
 - hp_material
 - com.unity.modules.tilemap@1.0.0
 - TerrainPreview.Render3D
+- SceneLoadingManager
 - Game design
 - CLAUDE
 - geodesic.py
@@ -221,9 +225,11 @@
 - com.unity.modules.wind@1.0.0
 - NetworkState
 - Points ouverts du game design
+- VertexZoom
 - WeatherState
 - Benchmark03
-- TMP_ExampleScript_01
+- PlayerManager.Respawn
+- MonoBehaviour
 - com.unity.postprocessing@3.5.4
 - BiomeAtmosphere
 - com.unity.visualscripting@1.9.11
@@ -232,7 +238,6 @@
 - ItemGauge
 - SceneBiome
 - TerrainPoint
-- ChatController
 
 ## God Nodes (most connected - your core abstractions)
 1. `Builder` - 90 edges
@@ -247,21 +252,21 @@
 10. `CoalGeneratorAnimator` - 51 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `01 - Relief de base` --references--> `TerrainShape`  [INFERRED]
-  obsidian/Instructions/Génération du terrain/01 - Relief de base.md → Assets/Scripts/Utilities/Terrain/TerrainShape.cs
-- `Inventaire du joueur` --references--> `PlayerInventory`  [INFERRED]
-  obsidian/Fonctionnalités/Inventaire/Inventaire du joueur.md → Assets/Scripts/Behaviours/Entities/Player/PlayerInventory.cs
 - `Relief - Dunes et étendues de sable` --references--> `TerrainDunes`  [INFERRED]
   obsidian/Game Design/Génération du monde/Reliefs/Relief - Dunes et étendues de sable.md → Assets/Scripts/Utilities/Terrain/Features/TerrainDunes.cs
 - `Grand biome - Escarpements` --references--> `TerrainPlateaus`  [INFERRED]
   obsidian/Game Design/Génération du monde/Grands biomes/Grand biome - Escarpements.md → Assets/Scripts/Utilities/Terrain/Features/TerrainPlateaus.cs
 - `Relief - Canyons` --references--> `TerrainPlateaus`  [INFERRED]
   obsidian/Game Design/Génération du monde/Reliefs/Relief - Canyons.md → Assets/Scripts/Utilities/Terrain/Features/TerrainPlateaus.cs
+- `Relief - Plateaux et escarpements` --references--> `TerrainPlateaus`  [INFERRED]
+  obsidian/Game Design/Génération du monde/Reliefs/Relief - Plateaux et escarpements.md → Assets/Scripts/Utilities/Terrain/Features/TerrainPlateaus.cs
+- `01 - Relief de base` --references--> `TerrainShape`  [INFERRED]
+  obsidian/Instructions/Génération du terrain/01 - Relief de base.md → Assets/Scripts/Utilities/Terrain/TerrainShape.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (269 total, 108 thin omitted)
+## Communities (274 total, 108 thin omitted)
 
 ### Community 0 - "00 - Index À faire.md"
 Cohesion: 0.06
@@ -308,8 +313,8 @@ Cohesion: 0.04
 Nodes (47): DistributionPanel, BatteryChargeSupplied, BatteryThreshold, Building, ChargeRequest, ChargeRoom, ChargeSupplied, ConsumedEnergy (+39 more)
 
 ### Community 12 - "TMP_UiFrameRateCounter"
-Cohesion: 0.12
-Nodes (8): Benchmark01_UGUI, DropdownSample, TMP_UiFrameRateCounter, FpsCounterAnchorPositions, BottomLeft, BottomRight, TopLeft, TopRight
+Cohesion: 0.15
+Nodes (7): Benchmark01_UGUI, TMP_UiFrameRateCounter, FpsCounterAnchorPositions, BottomLeft, BottomRight, TopLeft, TopRight
 
 ### Community 13 - "SaveManager"
 Cohesion: 0.07
@@ -388,16 +393,16 @@ Cohesion: 0.16
 Nodes (4): ChunkManager, Instance, Seed, TerrainEdits
 
 ### Community 38 - "PlayerMovement"
-Cohesion: 0.13
-Nodes (6): PlayerMovement, forwardDirection, Grounded, HorizontalSpeed, IsSprinting, Stats
+Cohesion: 0.10
+Nodes (7): PlayerMovement, forwardDirection, Grounded, HorizontalSpeed, IsSprinting, Stats, Déplacement du joueur
 
 ### Community 39 - "Airlock Animator"
 Cohesion: 0.19
 Nodes (5): AirlockAnimator, InnerOpen, IsBusy, OuterOpen, Pressurized
 
 ### Community 40 - "DistributionPanelSettingsView"
-Cohesion: 0.12
-Nodes (4): DistributionPanelSettingsView, Target, DistributionPanelUI, Instance
+Cohesion: 0.13
+Nodes (4): ControlPanelUI, Instance, DistributionPanelSettingsView, Target
 
 ### Community 41 - "Scripts de référence"
 Cohesion: 0.06
@@ -416,15 +421,15 @@ Cohesion: 0.12
 Nodes (9): CoalGeneratorAnimator, ChimneyHeight, CollarRotation, IsBusy, IsHatchOpen, IsRunning, MinChimneyHeight, SmokePoint (+1 more)
 
 ### Community 45 - "Stat"
-Cohesion: 0.16
-Nodes (6): Stat, MaxValue, Value, StatMarker, Duration, Modifier
+Cohesion: 0.10
+Nodes (14): PlayerStats, StatName, Endurance, Health, Hunger, Oxygen, Thirst, StatSaveData (+6 more)
 
 ### Community 48 - "CraftingStationUI"
 Cohesion: 0.20
 Nodes (4): CraftingStationUI, RecipeSlotUI, Element, Recipe
 
 ### Community 49 - "List"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (4): MapUtility, ContourSegment, MinimapUI, Minimap
 
 ### Community 50 - "cp_build.py"
@@ -452,12 +457,12 @@ Cohesion: 0.16
 Nodes (3): BlueprintMaterial, ModelImportSetup, Export FBX
 
 ### Community 56 - "Label"
-Cohesion: 0.13
-Nodes (6): ClockUI, ItemTooltip, BuildWheelUI, Instance, IsOpen, Horloge
+Cohesion: 0.17
+Nodes (4): ItemTooltip, BuildWheelUI, Instance, IsOpen
 
 ### Community 57 - "TextMeshProFloatingText"
-Cohesion: 0.11
-Nodes (10): Benchmark01, Benchmark02, Benchmark03, Benchmark04, ShaderPropAnimator, SimpleScript, TextMeshProFloatingText, TextMeshSpawner (+2 more)
+Cohesion: 0.15
+Nodes (7): Benchmark01, Benchmark02, Benchmark03, SimpleScript, TextMeshProFloatingText, TextMeshSpawner, ConnectionPoint
 
 ### Community 58 - "DrillAnimator"
 Cohesion: 0.14
@@ -496,8 +501,8 @@ Cohesion: 0.06
 Nodes (20): ObjectSpin, MotionType, Rotation, SearchLight, Translation, FlashlightBeam, DayNightCycle, Day (+12 more)
 
 ### Community 67 - "DeathScreenUI"
-Cohesion: 0.13
-Nodes (5): SceneLoadingManager, DeathScreenUI, Instance, IsOpen, Écran de mort
+Cohesion: 0.23
+Nodes (4): DeathScreenUI, Instance, IsOpen, Écran de mort
 
 ### Community 68 - "00 - Index Fonctionnalités.md"
 Cohesion: 0.09
@@ -517,7 +522,7 @@ Nodes (14): WeatherSystem, AmbientFactor, Instance, IsStorm, IsStormComing, Seed
 
 ### Community 72 - "CameraMovement"
 Cohesion: 0.15
-Nodes (5): CameraMovement, Pitch, Target, Yaw, Caméra
+Nodes (4): CameraMovement, Pitch, Target, Yaw
 
 ### Community 73 - "ws_build.py"
 Cohesion: 0.20
@@ -536,8 +541,8 @@ Cohesion: 0.20
 Nodes (10): 07 - Habillage des falaises, 1. Talus (modifie la heightmap), 2. Pans (Rock_Eroded_04-06), 3. Comblement des gros trous, 4. Éboulis en cônes, 5. Formations (cheminées de fée, aiguilles, buttes), Cartes utilisées, Limites connues (+2 more)
 
 ### Community 78 - "InteractableOutline"
-Cohesion: 0.10
-Nodes (8): CameraManager, Camera, Instance, Target, CameraContext, CameraManager, InteractableOutline, Contour de l'objet pointé
+Cohesion: 0.15
+Nodes (3): InteractableOutline, Contour de l'objet pointé, Caméra
 
 ### Community 79 - "packages-lock (2)"
 Cohesion: 0.11
@@ -556,8 +561,8 @@ Cohesion: 0.13
 Nodes (9): WindTurbineAnimator, IsDeployed, WindStrength, WindTurbine, Generation, Protecting, Wind, F65 - Intégration des modèles 3D (+1 more)
 
 ### Community 85 - "InterfaceManager"
-Cohesion: 0.07
-Nodes (21): Root, SceneContext, InterfaceManager, HasOpenInterface, ModeManager, Instance, Mode, PlayingMode (+13 more)
+Cohesion: 0.09
+Nodes (16): Root, SceneContext, InterfaceManager, HasOpenInterface, ModeManager, Instance, Mode, PlayingMode (+8 more)
 
 ### Community 86 - "cs_anim"
 Cohesion: 0.33
@@ -623,6 +628,10 @@ Nodes (5): PlayerStatsUI, StatBarUI, StatUIData, R05 - Prefab asset modifié au 
 Cohesion: 0.12
 Nodes (13): Construction des modèles, Méthode technique, Pipeline 3D (Blender → Unity), Sommaire, Façon de travailler, Palette des matériaux, Dimensions de référence, Stockage et empilage (+5 more)
 
+### Community 105 - "VertexJitter"
+Cohesion: 0.12
+Nodes (3): VertexJitter, VertexAnim, VertexShakeA
+
 ### Community 109 - "PlayerInputActions (4)"
 Cohesion: 0.26
 Nodes (4): @Camera, CameraActions, enabled, @Rotation
@@ -632,8 +641,8 @@ Cohesion: 0.16
 Nodes (16): belt(), _copy_into(), _bevel_tmp(), build(), cabinet_body(), cabinet_doors(), cham(), clear() (+8 more)
 
 ### Community 111 - "TMP_Text"
-Cohesion: 0.05
-Nodes (10): EnvMapAnimator, TeleType, TextConsoleSimulator, TMP_TextEventCheck, VertexColorCycler, VertexJitter, VertexAnim, VertexShakeA (+2 more)
+Cohesion: 0.08
+Nodes (6): EnvMapAnimator, TeleType, TextConsoleSimulator, TMP_TextEventCheck, VertexColorCycler, VertexShakeB
 
 ### Community 113 - "com.unity.modules.imgui@1.0.0"
 Cohesion: 0.12
@@ -708,8 +717,8 @@ Cohesion: 0.06
 Nodes (32): StructureBlueprint, CostMultiplier, Data, SaveKey, SaveState, ISaveableComponent, SaveKey, AirlockData (+24 more)
 
 ### Community 134 - "PlayerManager"
-Cohesion: 0.09
-Nodes (17): PlayerManager, Instance, Inventory, IsDead, Player, SpawnedFromSave, Stats, ViewSource (+9 more)
+Cohesion: 0.18
+Nodes (8): PlayerManager, Instance, Inventory, IsDead, Player, SpawnedFromSave, Stats, ViewSource
 
 ### Community 135 - "Crafter"
 Cohesion: 0.21
@@ -763,6 +772,10 @@ Nodes (5): Connectors, DomeConnector, MaskMatrix, Owner, Socket
 Cohesion: 0.29
 Nodes (7): PlainsSettings, BaseHeight, HillAreaSize, HillHeight, HillSize, Relief, ReliefSize
 
+### Community 149 - "SkewTextExample"
+Cohesion: 0.20
+Nodes (3): ShaderPropAnimator, SkewTextExample, WarpTextExample
+
 ### Community 150 - "ItemCollectionUI"
 Cohesion: 0.12
 Nodes (8): ItemCollectionUI, SlotsUI, ItemSlotUI, Element, ItemStorageUI, PlayerInventoryContentUI, PlayerToolBarUI, Clics de l'inventaire
@@ -787,9 +800,9 @@ Nodes (4): Blocked, PauseMenuUI, Instance, IsOpen
 Cohesion: 0.08
 Nodes (13): PlayerInventory, HandedIndex, HandedSlot, HasPlayer, IsOpen, ToolBar, EquipmentSlot, Back (+5 more)
 
-### Community 158 - "List"
-Cohesion: 0.15
-Nodes (15): PlayerStats, StatName, Endurance, Health, Hunger, Oxygen, Thirst, ComponentSaveData (+7 more)
+### Community 158 - "SaveData.cs"
+Cohesion: 0.33
+Nodes (7): ComponentSaveData, ItemSlotSaveData, ObjectSaveData, PlayerSaveData, SaveData, WorldTimeSaveData, SaveState
 
 ### Community 160 - "Mode"
 Cohesion: 0.29
@@ -823,6 +836,10 @@ Nodes (5): Ajouter un élément, Catégories, Comment lire, Génération du mond
 Cohesion: 0.29
 Nodes (7): dependencies, depth, source, url, version, com.unity.nuget.newtonsoft-json@3.0.2, com.unity.nuget.newtonsoft-json
 
+### Community 172 - "PlayerSpawnPoint"
+Cohesion: 0.20
+Nodes (8): PlayerSpawnPoint, SceneLoader, Fonctionnement actuel, Scènes, Scènes et chargement, Le joueur, Managers et cycle de vie, Modes
+
 ### Community 173 - "TerrainShapeSettings"
 Cohesion: 0.06
 Nodes (24): CraterScale, CellSize, Chance, CratersSettings, MaxRadius, Scales, DryRiversSettings, AreaSize (+16 more)
@@ -843,6 +860,10 @@ Nodes (3): Direction, In, Out
 Cohesion: 0.11
 Nodes (18): BiomesSettings, CliffSlope, CraterRim, FoothillsBand, HillSlope, PlateauEdge, PlateauTop, Sand (+10 more)
 
+### Community 194 - "CameraManager"
+Cohesion: 0.24
+Nodes (6): CameraManager, Camera, Instance, Target, CameraContext, CameraManager
+
 ### Community 196 - "Fiche du jeu"
 Cohesion: 0.40
 Nodes (5): En bref, Fiche du jeu, Pitch, Production, Ton
@@ -850,6 +871,10 @@ Nodes (5): En bref, Fiche du jeu, Pitch, Production, Ton
 ### Community 199 - "Progression de la partie"
 Cohesion: 0.40
 Nodes (5): Au départ, Développement, Fin de partie, Progression de la partie, Ressenti
+
+### Community 202 - "DistributionPanelUI"
+Cohesion: 0.20
+Nodes (7): DistributionPanelUI, Instance, Créer une interface, Interface du jeu (fenêtre qu'on ouvre), Mise en page, Textes, Éléments du HUD
 
 ### Community 212 - "Game design"
 Cohesion: 0.22
@@ -883,9 +908,9 @@ Nodes (4): WeatherState, Clear, Storm, StormComing
 Cohesion: 0.33
 Nodes (6): BenchmarkType, TEXTMESH_BITMAP, TMP_BITMAP_MOBILE, TMP_SDF, TMP_SDF_MOBILE, TMP_SDF__MOBILE_SSD
 
-### Community 242 - "TMP_ExampleScript_01"
-Cohesion: 0.33
-Nodes (4): TMP_ExampleScript_01, objectType, TextMeshPro, TextMeshProUGUI
+### Community 242 - "MonoBehaviour"
+Cohesion: 0.10
+Nodes (8): Benchmark04, ChatController, DropdownSample, TMP_ExampleScript_01, objectType, TextMeshPro, TextMeshProUGUI, Bootstrapper
 
 ### Community 262 - "BiomeAtmosphere"
 Cohesion: 0.12
@@ -908,24 +933,24 @@ Cohesion: 0.16
 Nodes (4): TerrainCraters, TerrainNoise, TerrainPoint, Relief - Cratères
 
 ## Knowledge Gaps
-- **526 isolated node(s):** `MaxSize`, `Description`, `Id`, `Model`, `Name` (+521 more)
+- **526 isolated node(s):** `HologramScreen`, `IsBusy`, `IsPowered`, `DisplayName`, `IsPowered` (+521 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1347 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **108 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Airlock` connect `Airlock` to `SaveableObject`, `GameObject`, `Builder Placement`, `Airlock Animator`, `Scripts (`Assets/Scripts/`)`, `Pickupable`, `Scripts de référence`, `Vector3`, `ConnectorPreview.Destroy`, `DomeConnector`, `WindTurbineAnimator`, `Corridor`, `TextMeshProFloatingText`, `unityengine`, `List`?**
-  _High betweenness centrality (0.138) - this node is a cross-community bridge._
+- **Why does `Airlock` connect `Airlock` to `SaveableObject`, `GameObject`, `Builder Placement`, `Airlock Animator`, `Scripts (`Assets/Scripts/`)`, `Pickupable`, `Scripts de référence`, `List`, `Vector3`, `ConnectorPreview.Destroy`, `DomeConnector`, `MonoBehaviour`, `WindTurbineAnimator`, `Corridor`, `unityengine`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
 - **Are the 10 inferred relationships involving `Builder` (e.g. with `Historique - Bugs` and `Historique - Optimisations`) actually correct?**
   _`Builder` has 10 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `MaxSize`, `Description`, `Id` to the rest of the system?**
+- **What connects `HologramScreen`, `IsBusy`, `IsPowered` to the rest of the system?**
   _526 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `00 - Index À faire.md` be split into smaller, more focused modules?**
   _Cohesion score 0.0641025641025641 - nodes in this community are weakly interconnected._
 - **Why does `Modélisation Blender` connect `Scripts de référence` to `Airlock`, `00 - Index Pipeline 3D.md`, `cbox`, `SolarPanelAnimator`, `Tunnel Blender Build`, `dome_build.py`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
+  _High betweenness centrality (0.145) - this node is a cross-community bridge._
 - **Should `00 - Index Ressources.md` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
-- **Why does `add_revolve()` connect `dome_build.py` to `bt_build.py`, `st_build.py`, `Scripts de référence`, `cbox`, `Landing Capsule Blender Build`, `math`, `dr_build`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Why does `Scripts (`Assets/Scripts/`)` connect `Scripts (`Assets/Scripts/`)` to `PlayerInventory`, `Historique - Bugs`, `ParentedUI`, `Builder Placement`, `PlayerManager`, `Crafter`, `00 - Index Code.md`, `PlayerModeOptions`, `TerrainShape.TerrainShape`, `IInterractable`, `SaveManager`, `Energy Network Manager`, `Vector3`, `TerrainPoint`, `Corridor`, `SaveData.cs`, `SaveableObject`, `ChunkManager`, `UIManager`, `Stat`, `ModelImportSetup`, `Airlock`, `CameraManager`, `SceneLoadingManager`, `InterfaceManager`, `GameObject`, `MonoBehaviour`, `Terrain`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._

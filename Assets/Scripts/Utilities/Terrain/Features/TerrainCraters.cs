@@ -95,5 +95,6 @@ public class TerrainCraters : ITerrainFeature
         }
         p.height += h;
         p.rock = Mathf.Max(p.rock, Mathf.Exp(-(d - 1f) * (d - 1f) * 18f) * fresh);
+        p.crater = Mathf.Max(p.crater, (1f - TerrainNoise.SmoothStep01(1f, 1.5f, d)) * fresh);
     }
 }

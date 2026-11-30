@@ -1020,9 +1020,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Save/SaveableObject.cs": {
-    "mtime": 1795479785.4432893,
-    "seen": 1795480866.0454214,
-    "ast_hash": "3d03330fa9922725a4516959f7777c54",
+    "mtime": 1796063473.3377929,
+    "seen": 1796063536.7044067,
+    "ast_hash": "4fba710c088ce3ec0a2a22bb0a4bbb73",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Build/AirlockData.cs": {
@@ -1788,9 +1788,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F31 - Structures g\u00e9n\u00e9r\u00e9es.md": {
-    "mtime": 1795520969.2841024,
-    "seen": 1795520978.6314495,
-    "ast_hash": "cd1beeb47613e53830763f1917d3e2fe",
+    "mtime": 1796063517.1132426,
+    "seen": 1796063536.7045245,
+    "ast_hash": "8f5f8e020fc6f1a0447a5f037b909c0d",
     "semantic_hash": ""
   },
   "obsidian/A faire/F32 - Ressources g\u00e9n\u00e9r\u00e9es.md": {
@@ -2076,9 +2076,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sauvegarde.md": {
-    "mtime": 1795541644.9721124,
-    "seen": 1795541666.1855552,
-    "ast_hash": "08c729e251904e45df639cee4dc32069",
+    "mtime": 1796063517.1474226,
+    "seen": 1796063536.7046387,
+    "ast_hash": "d8100dbff663e1c235b3503ecc45c0ad",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sc\u00e8nes et chargement.md": {
@@ -2310,9 +2310,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Objets du d\u00e9cor.md": {
-    "mtime": 1795541644.9721124,
-    "seen": 1795541666.1856225,
-    "ast_hash": "e612fedf6570b9c573b1b648e122d1d9",
+    "mtime": 1796063516.472971,
+    "seen": 1796063536.7047744,
+    "ast_hash": "b2d4c80f4a51cecbfd3e260c0cff74ed",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Terrain proc\u00e9dural.md": {
@@ -2502,9 +2502,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/01 - Organisation des dossiers.md": {
-    "mtime": 1795541644.9751947,
-    "seen": 1795541666.1858044,
-    "ast_hash": "8286d05fece378b45956a139c301fc8d",
+    "mtime": 1796063517.189836,
+    "seen": 1796063536.7049587,
+    "ast_hash": "90b686743f7c0e6a6ecc1ba3ed1e1293",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/02 - Conventions de code.md": {
@@ -2520,9 +2520,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/04 - Rendre un objet sauvegardable.md": {
-    "mtime": 1795480839.2189596,
-    "seen": 1795480866.0457895,
-    "ast_hash": "760bfceb12b59c4849191cb091539ce3",
+    "mtime": 1796063517.2261245,
+    "seen": 1796063536.704963,
+    "ast_hash": "cd42d39fe9e10caa122467170a8320c6",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/05 - Ajouter un item.md": {
@@ -3587,12 +3587,6 @@
     "ast_hash": "860a80c5dc934e523881f60e4ae2c3e8",
     "semantic_hash": ""
   },
-  "Assets/Scripts/Utilities/Terrain/PickupSpawner.cs": {
-    "mtime": 1795479785.3957741,
-    "seen": 1795480866.0454879,
-    "ast_hash": "7dbc44462fb90d811b9525d5040e4fb7",
-    "semantic_hash": ""
-  },
   "obsidian/Fonctionnalit\u00e9s/Monde/Biomes du relief.md": {
     "mtime": 1795697859.943681,
     "seen": 1795697887.9575562,
@@ -3600,9 +3594,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F69 - Habiller le paysage.md": {
-    "mtime": 1795698589.8773606,
-    "seen": 1795698608.0686836,
-    "ast_hash": "cbd786701e3d1e4c7492437baa327d20",
+    "mtime": 1796063527.0127797,
+    "seen": 1796063536.7045698,
+    "ast_hash": "85b9a130351f12975ab4a148019b26be",
     "semantic_hash": ""
   },
   "obsidian/Game Design/G\u00e9n\u00e9ration du monde/00 - Index G\u00e9n\u00e9ration du monde.md": {
@@ -3774,9 +3768,9 @@
     "semantic_hash": ""
   },
   "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Cailloux ramassables.md": {
-    "mtime": 1795520969.224797,
-    "seen": 1795520978.6316812,
-    "ast_hash": "e1c6f0923d206e63a96774fded519869",
+    "mtime": 1796063517.2637312,
+    "seen": 1796063536.704889,
+    "ast_hash": "59df718e92ea5b4b7c3fedc8d8d1e2ed",
     "semantic_hash": ""
   },
   "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - D\u00e9bris.md": {

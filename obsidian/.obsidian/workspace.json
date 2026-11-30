@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "b14348374c37c24a",
+        "id": "ef451c731d7409dc",
         "type": "tabs",
         "children": [
           {
-            "id": "2b290f1f71617b3c",
+            "id": "24ac12ffa674a3ca",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -51,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:#biome",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -75,7 +75,8 @@
               "title": "Signets"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -95,6 +96,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Space Survival.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -163,7 +165,8 @@
               "title": "Plan"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -180,19 +183,24 @@
       "bases:Créer une nouvelle base": false
     }
   },
-  "active": "2b290f1f71617b3c",
+  "active": "2973967b7fb2571d",
   "lastOpenFiles": [
-    "Fonctionnalités/Monde/Météo.md.tmp.69584.39855d9fd74c",
-    "Instructions/Pipeline 3D/16 - Erreurs à ne pas refaire.md.tmp.69584.46c53f894927",
-    "Instructions/Pipeline 3D/17 - Scripts de référence.md.tmp.69584.6e20b9789c08",
-    "Fonctionnalités/Monde/Rendu des rochers.md.tmp.69584.0a8dbf09fc27",
-    "Fonctionnalités/Monde/Rendu des rochers.md.tmp.69584.0a472d5cd147",
-    "Fonctionnalités/Joueur/Caméra.md.tmp.69584.482e8cb22cd2",
-    "Fonctionnalités/Monde/Rendu des rochers.md.tmp.69584.366b38fc3ec3",
-    "Fonctionnalités/Monde/Rendu des rochers.md.tmp.69584.ff2e516170e0",
-    "Instructions/Génération du terrain/05 - Shaders de fusion des rochers.md.tmp.69584.1be886147507",
-    "Fonctionnalités/sedx4qFDV",
-    "A faire/sedOIttro",
+    "Fonctionnalités/Monde/Objets du décor.md.tmp.54360.5b73d1ac88b8",
+    "A faire/F69 - Habiller le paysage.md.tmp.54360.7c28c46c6a4e",
+    "Game Design/Génération du monde/Ressources/sedAL7n2K",
+    "Instructions/Code/sedl484hI",
+    "Instructions/Code/sedCxB88A",
+    "Fonctionnalités/Bootstrap/sedDqpitF",
+    "A faire/sedVqhPUG",
+    "Fonctionnalités/Monde/Objets du décor.md.tmp.54360.b3224c3f809e",
+    "Fonctionnalités/Bootstrap/Scènes et chargement.md",
+    "Space Survival.base",
+    "Game Design/Génération du monde/Grands biomes/Grand biome - Escarpements.md",
+    "Game Design/Génération du monde/Grands biomes/Grand biome - Lacs salés.md",
+    "Game Design/Génération du monde/Grands biomes/Grand biome - Erg.md",
+    "Game Design/Génération du monde/Grands biomes/Grand biome - Canyons.md",
+    "Fonctionnalités/Interaction/Contour de l'objet pointé.md.tmp.55184.33947007481e",
+    "Fonctionnalités/Construction/Rangements.md.tmp.55184.e91024a3b535",
     "A faire/F71 - Fusion des rochers dans le jeu.md",
     "Fonctionnalités/Monde/Rendu des rochers.md",
     "Instructions/Génération du terrain/07 - Habillage des falaises.md",
@@ -212,11 +220,6 @@
     "Game Design/Génération du monde/Grands biomes/Grand biome - Champs volcaniques.md",
     "Game Design/Génération du monde/Grands biomes/Grand biome - Champs de cratères.md",
     "Game Design/Génération du monde/Grands biomes/Grand biome - Badlands.md",
-    "Game Design/Génération du monde/Grands biomes/Grand biome - Lacs salés.md",
-    "Game Design/Génération du monde/Grands biomes/Grand biome - Erg.md",
-    "Game Design/Génération du monde/Grands biomes/Grand biome - Escarpements.md",
-    "Game Design/Génération du monde/Grands biomes/Grand biome - Canyons.md",
-    "Game Design/Génération du monde/Grands biomes/Grand biome - Plaines de rouille.md",
-    "Game Design/Génération du monde/Biomes/Biome - Sols.md"
+    "Game Design/Génération du monde/Grands biomes/Grand biome - Plaines de rouille.md"
   ]
 }

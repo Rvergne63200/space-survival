@@ -46,7 +46,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 - [[F55 - Informations des réseaux]] · Interfaces
 - [[F56 - Horaires du tableau de distribution]] · Énergie · *en cours*
 - [[F27 - Réseau d'oxygène]] · Construction
-- [[F30 - Biomes]] · Terrain
+- [[F30 - Biomes]] · Terrain · *en cours*
 - [[F31 - Structures générées]] · Terrain
 - [[F32 - Ressources générées]] · Terrain
 - [[F67 - Éléments naturels 3D]] · Terrain

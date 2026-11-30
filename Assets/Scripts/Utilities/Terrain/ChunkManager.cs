@@ -331,9 +331,16 @@ public class ChunkManager : MonoBehaviour
     {
         terrainEdits.Add(edit);
 
-        foreach (Terrain terrain in GetChunksInRadius(edit.position, TerrainFlattening.Reach(edit)))
+        float reach = TerrainFlattening.Reach(edit);
+        foreach (Terrain terrain in GetChunksInRadius(edit.position, reach))
         {
             ApplyTerrainEdit(terrain, edit);
+        }
+
+        // The decor rocks of a chunk can stand over its edges, up to a decor cell
+        foreach (Terrain terrain in GetChunksInRadius(edit.position, reach + chunkSize * 0.5f))
+        {
+            if (terrain.TryGetComponent(out DecorSpawner decor)) decor.RemoveAround(edit.position, reach);
         }
     }
 

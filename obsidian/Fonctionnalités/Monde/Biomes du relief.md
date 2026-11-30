@@ -19,6 +19,7 @@ Chaque point du terrain a un biome, **conséquence de la topologie du terrain g�
   - `Foothills` (piémont) : bande de 0,06 de la carte des régions sous la ligne des plateaux ;
   - `Hills` (collines) : pente de 9° ou plus ;
   - `Plains` (plaines) sinon.
+- Masque `crater` (`TerrainCraters`) : la fraîcheur du cratère jusqu'à son rebord, puis décroissant jusqu'à 1,5 rayon (éjectas proches) ; il sert aux sols. `TerrainBiomes.FoothillsDepth` dit où un point est dans la bande du piémont (0 côté plaine, 1 au pied des hautes terres).
 - Mesuré sur un échantillon de 4 km (seed 1234) : plaines 32 %, piémont 22 %, talus 18 %, plateau 10 %, dunes et lits secs 6 % chacun, falaises 2,5 %, collines 2 %, canyon 1,5 %, rebords de cratères 1 %. Piémont et talus paraissent larges : à vérifier en jeu.
 
 Voir aussi : [[Terrain procédural]] · [[00 - Index Biomes]] · [[Minimap]]

@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 1706321306122962928}
   - component: {fileID: 2500445945980001504}
   - component: {fileID: 7020066610921742073}
-  - component: {fileID: 4281701939954999723}
   - component: {fileID: 2178058019312280786}
+  - component: {fileID: 3015637043068668077}
   m_Layer: 3
   m_Name: Chunk
   m_TagString: Untagged
@@ -95,19 +95,6 @@ TerrainCollider:
   serializedVersion: 2
   m_TerrainData: {fileID: 15600000, guid: e6049ceefbfff194ab17303f9c67d1f1, type: 2}
   m_EnableTreeColliders: 1
---- !u!114 &4281701939954999723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353772504049239300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e70a90d366d2d5b49a85753e1bf6266a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prefab: {fileID: 5747709456442282497, guid: b75e095bfc2521d40b2a12cc6136db80, type: 3}
 --- !u!114 &2178058019312280786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,18 +110,6 @@ MonoBehaviour:
   ev_OnTerminateGeneration:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4281701939954999723}
-        m_TargetAssemblyTypeName: PickupSpawner, Assembly-CSharp
-        m_MethodName: Spawn
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: TerrainRepositioner, Assembly-CSharp
         m_MethodName: ReplaceObjects
@@ -147,10 +122,88 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  size: {x: 64, y: 64}
-  height: 80
-  perlinX: 0.7
-  perlinY: 0.7
-  perlinScale: 10
+      - m_Target: {fileID: 3015637043068668077}
+        m_TargetAssemblyTypeName: DecorSpawner, Assembly-CSharp
+        m_MethodName: Spawn
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  size: 64
   maxHeight: 1024
-  perlinOffset: {x: 256.12, y: 546584.4}
+  grounds:
+    _blendRadius: 4
+    _rockWallFrom: 36
+    _rockWallTo: 46
+    _hillDust: {x: 0.1, y: 0.45}
+    _nuanceSize: 90
+  groundResolution: 64
+--- !u!114 &3015637043068668077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353772504049239300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054490e213fed8849a9622f94b13dd5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecorSpawner
+  settings:
+    _cellSize: 32
+    _plains:
+      chance: 0.12
+      mainSize: {x: 0.35, y: 0.5, z: 0.15, w: 0}
+      satellites: {x: 0, y: 2}
+    _plainsPatchSize: 350
+    _craterRim:
+      chance: 0.7
+      mainSize: {x: 0, y: 0.4, z: 0.6, w: 0}
+      satellites: {x: 2, y: 6}
+    _crater:
+      chance: 0.25
+      mainSize: {x: 0.3, y: 0.5, z: 0.2, w: 0}
+      satellites: {x: 0, y: 3}
+    _hillFoot:
+      chance: 0.4
+      mainSize: {x: 0, y: 0.4, z: 0.45, w: 0.15}
+      satellites: {x: 1, y: 4}
+    _hillSlope:
+      chance: 0.12
+      mainSize: {x: 0.4, y: 0.5, z: 0.1, w: 0}
+      satellites: {x: 0, y: 2}
+    _foothills:
+      chance: 0.3
+      mainSize: {x: 0.2, y: 0.45, z: 0.3, w: 0.05}
+      satellites: {x: 1, y: 4}
+    _dryBedEdge:
+      chance: 0.35
+      mainSize: {x: 0.6, y: 0.4, z: 0, w: 0}
+      satellites: {x: 0, y: 3}
+    _scale: {x: 0.7, y: 1.4}
+    _buried: {x: 0.15, y: 0.35}
+    _maxSlope: 30
+  smallRocks:
+  - {fileID: 919132149155446097, guid: edef0a5267b0b9d43933feb054a51dd0, type: 3}
+  - {fileID: 919132149155446097, guid: fc592913a8ce0ff4e9771de5bda27d5b, type: 3}
+  - {fileID: 919132149155446097, guid: 0b21d973855a98244880ca8f58f61410, type: 3}
+  - {fileID: 919132149155446097, guid: 74bae363d8b9bca4d9a81a1faacf6180, type: 3}
+  mediumRocks:
+  - {fileID: 919132149155446097, guid: 1d58db20d2d482b42b8a32c6997cad6d, type: 3}
+  - {fileID: 919132149155446097, guid: fb4c356e7a92b8b4a8ec642019780f5b, type: 3}
+  - {fileID: 919132149155446097, guid: af4a89680d4d8ce46a2fc5f8a3171d89, type: 3}
+  largeRocks:
+  - {fileID: 919132149155446097, guid: 032daf7912580294383048aa6165557d, type: 3}
+  - {fileID: 919132149155446097, guid: 2d0de6d7125a22344a72b7eae844afdb, type: 3}
+  - {fileID: 919132149155446097, guid: d32b71e5ee58ca046a8feb4ce44bb1c4, type: 3}
+  giantRocks:
+  - {fileID: 919132149155446097, guid: 0608c280fff0d564a92f94ec2e420cf4, type: 3}
+  - {fileID: 919132149155446097, guid: d699669f0d78bc844826c8b2e62b6624, type: 3}
+  - {fileID: 919132149155446097, guid: 71db9b22ac4e9d14cb6e4af5fd18f79e, type: 3}
+  smallRockColliders: 0

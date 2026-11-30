@@ -19,6 +19,7 @@ public struct TerrainPoint
     public float sand;      // ground of sand (dunes)
     public float sediment;  // ground of sediment (dry lake floors, river beds)
     public float rock;      // bare rock (cliffs, canyon walls, crater rims)
+    public float crater;    // inside a crater or on its near ejecta (floor, walls, rim)
 
     public TerrainSample ToSample() => new TerrainSample { height = height, sand = sand, sediment = sediment, rock = rock };
 }

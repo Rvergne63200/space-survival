@@ -9,11 +9,15 @@ public class TerrainShape
 {
     private readonly ITerrainFeature[] _features;
 
+    /// <summary>Seed of the world, for the later steps of the generation (grounds, decor).</summary>
+    public uint Seed { get; }
+
     /// <summary>The biomes, read from the relief.</summary>
     public TerrainBiomes Biomes { get; }
 
     public TerrainShape(TerrainShapeSettings settings, uint seed)
     {
+        Seed = seed;
         // The order matters : each feature reads the masks left by the previous ones
         _features = new ITerrainFeature[]
         {

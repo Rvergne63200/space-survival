@@ -65,4 +65,11 @@ public class TerrainBiomes
         if (slope >= _s.HillSlope) return TerrainBiome.Hills;
         return TerrainBiome.Plains;
     }
+
+    /// <summary>How deep a point is in the foothills band: 0 on its plains side, 1 at the foot of the highlands.</summary>
+    public float FoothillsDepth(in TerrainPoint p)
+    {
+        float line = _plateaus.Threshold;
+        return TerrainNoise.SmoothStep01(line - _s.FoothillsBand, line, p.region);
+    }
 }

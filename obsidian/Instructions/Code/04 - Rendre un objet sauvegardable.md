@@ -10,7 +10,7 @@ Le fonctionnement complet est décrit dans [[Sauvegarde]]. Cette note dit quoi f
 - Ajoute un `SaveableObject` sur sa racine. Il sauvegarde le transform et tous les `ISaveableComponent` de l'objet et de ses enfants (sauf ceux sous un autre `SaveableObject`, sauvegardés avec lui).
 - Choisis la sorte d'id :
   - **posé dans une scène** : rien à faire, l'id vient du chemin dans la hiérarchie (fragile, voir [[R15 - Ids uniques des objets de scène|R15]]) ;
-  - **généré** par le monde : `SetGeneratedId(id)` juste après `Instantiate`, avant `Start`, avec un id déterministe (exemple : `env_<x>_<z>_<index>` dans `PickupSpawner`) ;
+  - **généré** par le monde : `SetGeneratedId(id)` juste après `Instantiate`, avant `Start`, avec un id déterministe (exemple : `env_<x>_<z>_<index>`, préfixe, coordonnées du chunk, rang) ;
   - **créé en jeu** : `SetRuntime(clé de prefab)` juste après `Instantiate`, avant `Start`. Le SaveManager le recréera au chargement à partir de cette clé.
 - Clés de prefab existantes (constantes de `SaveManager`) :
   - `item:<id d'item>` : objet jeté au sol (`Pickupable.Spawn`) ;

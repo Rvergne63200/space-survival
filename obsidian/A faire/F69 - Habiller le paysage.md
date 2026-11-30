@@ -11,6 +11,13 @@ statut: à faire
 Le paysage paraît encore un peu vide (retour de l'utilisateur, 2026-11-24, à retravailler plus tard). Une première pose de rochers (chacun venant d'une source : éboulements, éjectas, couches dures, cheminées, rivières) a été retirée le 2026-11-24 à la demande de l'utilisateur, avec les parois générées. L'habillage sera repris avec une méthode reconnue, sans semis au hasard.
 
 - Fait (2026-11-26) : méthode d'habillage des falaises validée sur la scène `Exemple_01` (pans, comblement, cônes d'éboulis, cheminées de fée, aiguilles, buttes), voir [[07 - Habillage des falaises]]. Reste : la coder dans la génération par chunks, avec des LOD.
+- Choix de l'utilisateur (2026-11-30), pour une première passe à reprendre biome par biome :
+  - cailloux ramassables retirés du monde (fait, voir [[Objets du décor]]) ;
+  - calques de sol selon le biome (fait, première passe, voir [[F30 - Biomes|F30]]) : plaines = `Ground_Rust` ; piémont et collines = Rust nuancé de `Ground_Dust` ; rebords et fonds de cratères = Dust (éjectas) ; lits secs = `Ground_Sediment` ; dunes = `Ground_Ochre` ; pentes de 36 à 46° = `Ground_RockWall` ; transitions douces ;
+  - rochers des biomes peu accidentés (fait, première passe, voir [[Objets du décor]] ; reste à vérifier en jeu, puis les dunes, lits secs, plateaux et talus) : seulement `Rock_Small/Medium/Large/Giant`, faible densité, groupés selon une source (couronne d'éjectas, pied des collines, bords des lits secs), aucune formation en plaine ;
+  - canyons : adapter le relief pour se rapprocher d'`Exemple_01` (parois hautes d'un seul tenant, talus), aperçu montré avant l'habillage ; l'habillage de [[07 - Habillage des falaises]] ne s'applique qu'au biome Canyon pour l'instant ;
+  - matériaux `Nature/Rock World Blend`, avec la fusion au sol adaptée aux chunks ([[F71 - Fusion des rochers dans le jeu|F71]]) ;
+  - colliders sur tous les rochers sauf `Rock_Small`.
 - À discuter avec l'utilisateur avant de commencer : ce qui manque (sols, détails au sol, formations, végétation exclue, voir le game design).
 - Pistes *(proposition)* : sols peints selon les biomes ([[F30 - Biomes|F30]]), gravier et pierraille dans la texture du sol au pied des talus et autour des cratères, dômes de grès arrondis et alcôves (référence de Monument Valley), traces de vie ancienne ([[07 - Traces de vie ancienne]]), éléments de [[F67 - Éléments naturels 3D|F67]] encore à modéliser (basalte, météorites, croûtes de sel).
 

@@ -19,7 +19,7 @@ tags: [jeu-colonie, instructions, code]
 | `Behaviours/UI/<Domaine>/` | Interfaces UI Toolkit, un sous-dossier par domaine (`Inventory`, `Crafting`, `Energy`, `Map`, `Menu`, `Stat`, `Interraction`) ; `ParentUI` et `ParentedUI` à la racine |
 | `Manager/` | Singletons C# statiques (pas des MonoBehaviour) : `ModeManager`, `InterfaceManager`, `PlayingMode`, `PlayerModeOptions` |
 | `Save/` | `SaveManager`, `SaveableObject`, `ISaveableComponent`, `SaveData` |
-| `Utilities/<Domaine>/` | Données et logique sans MonoBehaviour de scène : `Item/` (ItemData et ses sous-classes, `ItemSlot`, `ItemCollection`), `Build/` (`StructureData`, `IPlacementPreview`, aplanissement), `Crafting/`, `Effect/` (modifiers), `Stat/`, `Serialization/` (`SubclassPicker`) ; exception : `Terrain/` regroupe tout le terrain, MonoBehaviour compris (`ChunkManager`, `TerrainGenerator`, `PickupSpawner`), avec la forme du relief (`TerrainShape`, `TerrainNoise`, réglages), un paysage par fichier dans `Features/`, les biomes dans `Biomes/` |
+| `Utilities/<Domaine>/` | Données et logique sans MonoBehaviour de scène : `Item/` (ItemData et ses sous-classes, `ItemSlot`, `ItemCollection`), `Build/` (`StructureData`, `IPlacementPreview`, aplanissement), `Crafting/`, `Effect/` (modifiers), `Stat/`, `Serialization/` (`SubclassPicker`) ; exception : `Terrain/` regroupe tout le terrain, MonoBehaviour compris (`ChunkManager`, `TerrainGenerator`), avec la forme du relief (`TerrainShape`, `TerrainNoise`, réglages), un paysage par fichier dans `Features/`, les biomes et les sols dans `Biomes/`, les rochers du décor dans `Decor/` |
 | `Editor/` | Scripts d'éditeur (`ModelImportSetup`) |
 | `Enum/`, `Debug/` | Énumérations partagées, outils de debug |
 
