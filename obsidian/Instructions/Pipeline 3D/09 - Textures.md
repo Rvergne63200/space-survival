@@ -46,6 +46,23 @@ Un rocher n'est pas un relief en grille : la méthode des gisements est adaptée
 - **Marge d'UV** 0,01 (au lieu de 0,004) : une marge étroite laisse des pointes sombres le long des coutures dans les mipmaps.
 - **Taches de couleur** agrandies de √(unit / 1,5) pour `unit` ≥ 2,5 : à l'échelle absolue, les géants ressemblent à une éponge vus de loin.
 
+### Blocs fracturés du kit de falaise (`kind="block"`, 2026-11-24)
+
+- **Forme** : un empilement de 4 à 6 **dalles** d'épaisseurs inégales (lits à peine inclinés), chacune taillée par des plans (`bisect_plane` sur un cube, puis `holes_fill`) : 5 à 7 joints presque verticaux et 3 à 6 fractures obliques ; dalles décalées (±12 %), un peu tournées (±0,15 rad), certaines en retrait (0,7 à 1,08), qui se recouvrent de 0,08 à 0,4 m pour fusionner au remesh. Lissage 1 passe : arêtes nettes.
+- Essais rejetés avant validation : un seul polyèdre de 12 plans (cristal taillé, faces trop grandes), des dalles toutes de la même taille (pile d'assiettes), des éclats en polyèdre retranché (encoche ronde) : les éclats sont des fractures obliques de la dalle.
+- **Sans strates ni poussière cuites** (`strata=0`, `bands=False`, `dust=False`) : le bloc est tourné librement par la génération, les strates viennent d'un shader en coordonnées du monde. Creux d'érosion réduits (`pits=0.25`, sinon des pois sur les grandes faces), faces de fracture creusées de cuvettes larges (bruit 0,7 / unit, 3,5 % de unit).
+- **Origine au centre** (`center=True`). Budget 20 000 triangles visés (~18 000 obtenus) : à 12 600, le bas du bloc fond.
+- Les appels MCP de construction + cuisson + rendus dépassent le délai du MCP : les lancer en deux appels.
+
+### Blocs de craie (`kind="chalk"`, 2026-11-25)
+
+- **Forme** : un bloc taillé par 6 à 8 joints presque verticaux (inclinés de 0,08 au plus), deux lits presque plats et 2 à 3 cassures obliques (`cut_block`, portée 0,75 à 1), plus une masse plus petite (0,5 à 0,65) fusionnée et décalée vers le bas : une marche dans une face. Peu d'éclats : de grandes faces lisses, comme la craie.
+- **Cannelures** (`flutes`) : bruit étiré en Z (facteur 0,12) appliqué sur les faces raides seulement, 3 % de `unit`.
+- Mêmes réglages que les blocs fracturés : `strata=0`, `bands=False`, `dust=False`, `center=True`, lissage 1, `lump=0.25`, `pits=0.12`. 18 000 triangles visés (~16 700 obtenus).
+- La cuisson seule peut dépasser le délai du MCP alors qu'elle aboutit : vérifier les PNG sur le disque avant de relancer.
+- **Faces dessinées** (`variant`) : `fixed` = plans à portée exacte (fraction du support) coupés après les plans aléatoires (`cut_block(..., fixed)`) : une face avant plate, un dessus plat, un surplomb (normale (0, −1, −0,3)). `second` = `any` / `back` (masse secondaire derrière la face) / `none`. `obliques` = nombre de cassures obliques.
+- Construire plusieurs modèles à la suite : `clear_model` supprime tout objet nommé `Body` / `Collider` : renommer les enfants du modèle précédent (`<Model>_Body`) avant de construire le suivant, sinon son modèle de jeu disparaît.
+
 - Le sol orange existe aussi en texture raccordable pour le terrain : `Assets/Terrain/Ground_<Zone>.terrainlayer` (`ground_build.py`, tuile de 16 m), une texture par zone de sol (voir [[Terrain procédural]]).
 
 [[00 - Index Pipeline 3D|Index]] · ← [[08 - Vitres]] · [[10 - Modélisation Blender]] →

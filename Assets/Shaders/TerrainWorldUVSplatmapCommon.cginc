@@ -96,6 +96,213 @@ void ClipTerrainMasks(float3 worldPosition)
     }
 }
 
+// Wind ripples on the sand: crests across the wind, asymmetric (gentle windward side, steep lee side), wavy and broken by
+// noise, on flat ground and dune slopes, on the layers flagged in _RippleLayers. Off while _RippleStrength = 0 (material default).
+float _RippleStrength;      // slope of the ripples (0 = none)
+float _RippleWavelength;    // distance between two crests (m)
+float _RippleAlbedo;        // darkening of the troughs and lee sides
+float4 _RippleWind;         // xy: wind direction on the ground (x, z)
+float4 _RippleLayers;       // weight of the ripples on each of the 4 layers
+
+float RippleHash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+float RippleNoise(float2 p)
+{
+    float2 i = floor(p), f = frac(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return lerp(lerp(RippleHash(i), RippleHash(i + float2(1, 0)), u.x), lerp(RippleHash(i + float2(0, 1)), RippleHash(i + float2(1, 1)), u.x), u.y);
+}
+
+float _RippleHeight;        // height of a ripple from trough to crest (m), for the relief (parallax and shadows)
+float _RippleShadow;        // darkening of the ripples' own shadows (0 = none)
+// (_WorldSpaceLightPos0: the sun, set by Unity in the forward passes)
+
+#define RIPPLE_STEPS 8          // steps of the view ray through the relief
+#define RIPPLE_SHADOW_STEPS 4   // steps toward the sun
+#define RIPPLE_MARCH_NEAR 15.0  // the ray march (parallax and shadows) fades out from here (m from the camera)...
+#define RIPPLE_MARCH_FAR 25.0   // ...to here: it was the most expensive part of the terrain shader (~4.5 ms at eye level)
+
+// Phase of the ripples at (x, z): crests across the wind, bent and shifted by noise at several scales (no long regular
+// lines: the spacing changes, the crests wander and fork)
+float RipplePhase(float2 xz, float2 dir, float2 perp, float wavelength)
+{
+    float along = dot(xz, dir), across = dot(xz, perp);
+    float bend = (RippleNoise(float2(across / (wavelength * 4.0), along / (wavelength * 12.0))) - 0.5) * 2.2
+               + (RippleNoise(xz / (wavelength * 1.8)) - 0.5) * 0.45
+               + (RippleNoise(xz / (wavelength * 0.7) + 4.1) - 0.5) * 0.12;
+    return along / wavelength + bend;
+}
+
+// Profile of a wind ripple, in [-1, 1]: a long gentle back rising into the wind, a thin sharp crest, a short steep lee
+// side, and a wide flat trough between two crests (thin streaks drawn by the wind, not round rolls)
+float RippleProfile(float u)
+{
+    float f = frac(u);
+    float rise = smoothstep(0.3, 0.93, f);
+    rise *= rise;
+    float fall = 1.0 - smoothstep(0.93, 1.0, f);
+    return rise * fall * 2.0 - 1.0;
+}
+
+
+// Height of the ripples at (x, z), in [-1, 1]: many short crests that interrupt each other. Two trains of ripples,
+// shifted by half a wavelength, take turns in patches (a noise stretched along the crests, a few wavelengths long): a
+// crest runs for a while, stops, and the next one goes on beside it, offset, as real sand ripples break and overlap.
+// The crests keep one direction and a regular spacing between two breaks: a logic, without being regular
+float RippleField(float2 xz, float2 dir, float2 perp, float wavelength)
+{
+    float along = dot(xz, dir), across = dot(xz, perp);
+    float u = RipplePhase(xz, dir, perp, wavelength);
+    float turn = RippleNoise(float2(across / (wavelength * 6.0), along / (wavelength * 1.6)) + 13.0) * 0.8
+               + RippleNoise(xz / (wavelength * 1.2) + 29.0) * 0.2;
+    turn = smoothstep(0.45, 0.55, turn);
+    float a = RippleProfile(u);
+    float b = RippleProfile(u + 0.5 + (RippleNoise(xz / (wavelength * 5.0) + 51.0) - 0.5) * 0.2);
+    // where the two trains meet, the crests fade a little (no seam)
+    float meet = 1.0 - 0.45 * (1.0 - abs(turn * 2.0 - 1.0));
+    return lerp(a, b, turn) * meet;
+}
+
+// The ripples at a point of the terrain: perturbation of the normal (world space), shading of the albedo (shade, around
+// 0) and their own shadow (0 lit, 1 in the shadow of the crest upwind of the sun). The relief is not in the mesh (a
+// terrain sample every 2 m): the view ray is marched through the height of the ripples (parallax occlusion), so the
+// crests hide the troughs behind them at grazing angles, then from the point found toward the sun (shadows on the lee
+// sides).
+float3 SandRipples(float3 worldPos, float3 geomNormal, float layerWeight, out float shade, out float shadow)
+{
+    shade = 0; shadow = 0;
+    if (_RippleStrength <= 0.0 || layerWeight <= 0.001) return 0;
+    float2 dir = normalize(_RippleWind.xy + float2(1e-4, 0));
+    float2 perp = float2(-dir.y, dir.x);
+    float wavelength = max(_RippleWavelength, 0.02);
+    float2 xz = worldPos.xz;
+
+    // Amplitude: patches, flat ground and dune slopes only, faded when a ripple gets smaller than a few pixels
+    float u0 = RipplePhase(xz, dir, perp, wavelength);
+    float patches = lerp(0.35, 1.0, smoothstep(0.2, 0.6, RippleNoise(xz / 23.0 + 5.0)));
+    float flat = saturate((geomNormal.y - 0.8) / 0.12);      // flat ground and gentle slopes: the steep dune faces stay grainy
+    float alias = 1.0 - saturate((fwidth(u0) - 0.12) / 0.2);
+    float amp = patches * flat * alias * layerWeight;
+    if (amp <= 0.001) return 0;
+
+    // Parallax occlusion: from the top of the relief, down the view ray until it goes under the ripples
+    float A = 0.5 * _RippleHeight * amp;                     // half height: the relief spans [-A, A] around the surface
+    float3 V = normalize(worldPos - _WorldSpaceCameraPos);
+    float down = max(dot(-V, geomNormal), 0.08);             // how fast the ray sinks into the surface
+    float3 start = worldPos - V * (A / down);
+    float span = min(2.0 * A / down, wavelength * 2.0);
+    float stepT = span / RIPPLE_STEPS;
+    float3 hit = worldPos;
+    float prevDiff = A;                                       // ray height - ripple height at the last step
+    float t = 0;
+    // The march (and the shadow) only near the camera: farther, the ripples keep their slope and shading only
+    float marchFade = 1.0 - smoothstep(RIPPLE_MARCH_NEAR, RIPPLE_MARCH_FAR, distance(worldPos, _WorldSpaceCameraPos));
+    [loop] for (int i = 1; i <= RIPPLE_STEPS && marchFade > 0.01; i++)
+    {
+        t = stepT * i;
+        float3 p = start + V * t;
+        float rayH = A - down * t;
+        float diff = rayH - A * RippleField(p.xz, dir, perp, wavelength);
+        if (diff <= 0.0)
+        {
+            float w = prevDiff / max(prevDiff - diff, 1e-5);   // linear refinement between the two last steps
+            hit = start + V * (t - stepT * (1.0 - w));
+            break;
+        }
+        prevDiff = diff;
+        hit = p;
+    }
+
+    // Height and slope of the relief at the point found (slope by finite differences: the field is not a plain profile)
+    float h = RippleField(hit.xz, dir, perp, wavelength);
+    float e = wavelength * 0.06;
+    float hx = RippleField(hit.xz + float2(e, 0), dir, perp, wavelength);
+    float hz = RippleField(hit.xz + float2(0, e), dir, perp, wavelength);
+    float2 gradient = float2(hx - h, hz - h) / e * A;            // d(height)/dx, d(height)/dz in m/m
+    shade = h * amp;
+
+    // Shadow: from the point found toward the sun, is a crest above the light ray ?
+    float3 L = normalize(_WorldSpaceLightPos0.xyz);
+    float rise = dot(L, geomNormal);
+    [branch] if (_RippleShadow > 0.0 && rise > 0.0 && marchFade > 0.01)
+    {
+        float hHit = A * h;
+        float reach = wavelength * 1.2;
+        [loop] for (int j = 1; j <= RIPPLE_SHADOW_STEPS; j++)
+        {
+            float s = reach * j / RIPPLE_SHADOW_STEPS;
+            float3 q = hit + L * s;
+            float rayH = hHit + rise * s;
+            float ripple = A * RippleField(q.xz, dir, perp, wavelength);
+            shadow = max(shadow, saturate((ripple - rayH) / max(A * 0.25, 1e-4)));
+        }
+        shadow *= amp * marchFade;
+    }
+
+    // _RippleStrength: 1 = the slopes of the real relief
+    return -float3(gradient.x, 0, gradient.y) * _RippleStrength;
+}
+
+// Details of the sand, on the same layers as the ripples (_RippleLayers), each off at 0 (material default):
+// - _SandGrain: the grain, from a detail texture of real grains (_SandDetail: grey 0.5 = neutral, individual grains of
+//   0.4 to 0.9 mm with their tone and shaded gaps; _SandDetailNormal: their relief) placed in world space at two scales
+//   (_SandDetailTile and 3.7 times it, turned), like the detail of the rocks; the mipmaps blend it into a fine mottling
+//   at a distance. Stronger on the steep faces (coarser sand)
+// - _SandSparkle: share of the grains that catch the sun (glints: a tilted, very smooth grain), faded at a distance
+// - _SandMacro: large patches of lighter, yellower or redder sand, darker and redder on the steep faces of the dunes,
+//   crests of the ripples lighter and troughs (coarser grains) darker
+float _SandGrain, _SandSparkle, _SandMacro;
+float _SandDetailTile;      // m covered by one tile of the grain texture
+UNITY_DECLARE_TEX2D(_SandDetail);
+UNITY_DECLARE_TEX2D_NOSAMPLER(_SandDetailNormal);       // sampled with the sampler of _SandDetail (sampler budget)
+
+void SandDetails(float2 xz, float3 geomNormal, float layerWeight, float rippleShade, inout fixed4 diffuse, inout float3 perturbation)
+{
+    if (layerWeight <= 0.001) return;
+
+    // Grain: the detail texture of real grains at two scales (see above)
+    [branch] if (_SandGrain > 0.0)
+    {
+        float steepGrain = 1.0 - saturate((geomNormal.y - 0.75) / 0.2);          // coarser sand on the steep faces
+        float k = _SandGrain * layerWeight * (1.0 + steepGrain * 0.5);
+        float tile = max(_SandDetailTile, 0.01);
+        float2 uv1 = xz / tile;
+        float2 uv2 = mul(float2x2(0.8, -0.6, 0.6, 0.8), xz) / (tile * 3.7) + 0.37;
+        half3 d1 = UNITY_SAMPLE_TEX2D(_SandDetail, uv1).rgb * 2.0;
+        half3 d2 = UNITY_SAMPLE_TEX2D(_SandDetail, uv2).rgb * 2.0;
+        diffuse.rgb *= max(1.0 + (d1 * lerp(1.0, d2, 0.5) - 1.0) * k, 0.0);
+        float3 n1 = UnpackNormal(UNITY_SAMPLE_TEX2D_SAMPLER(_SandDetailNormal, _SandDetail, uv1));
+        float3 n2 = UnpackNormal(UNITY_SAMPLE_TEX2D_SAMPLER(_SandDetailNormal, _SandDetail, uv2));
+        perturbation += (float3(n1.x, 0, n1.y) + 0.5 * float3(n2.x, 0, n2.y)) * 0.6 * k;
+    }
+
+    // Glints: one grain in many, tilted at random and very smooth, so it flashes when it reflects the sun
+    float2 cell = floor(xz / 0.012);
+    float cfw = fwidth(xz.x / 0.012) + fwidth(xz.y / 0.012);
+    float glintFade = 1.0 - saturate((cfw - 0.5) / 0.7);
+    [branch] if (_SandSparkle > 0.0 && glintFade > 0.001)
+    {
+        float h = RippleHash(cell + 17.0);
+        float2 gc = float2(RippleHash(cell + 21.0), RippleHash(cell + 27.0)) * 0.5 + 0.25;
+        float dot2 = 1.0 - saturate(length(frac(xz / 0.012) - gc) / 0.22);       // a round point, not the square cell
+        float glint = step(1.0 - _SandSparkle * 0.02, h) * dot2 * glintFade * layerWeight;
+        float2 tilt = float2(RippleHash(cell + 3.1), RippleHash(cell + 9.7)) - 0.5;
+        perturbation += float3(tilt.x, 0, tilt.y) * 1.2 * glint;
+        diffuse.a = lerp(diffuse.a, 0.97, glint);
+        diffuse.rgb *= 1.0 + 0.4 * glint;
+    }
+
+    [branch] if (_SandMacro > 0.0)
+    {
+        float m = RippleNoise(xz / 38.0 + 11.0) * 0.6 + RippleNoise(xz / 9.0 + 3.0) * 0.4;
+        float3 patchTint = lerp(float3(0.92, 0.88, 0.88), float3(1.07, 1.06, 1.0), m);
+        float steep = 1.0 - saturate((geomNormal.y - 0.72) / 0.25);              // lee faces of the dunes
+        float3 slopeTint = lerp(float3(1, 1, 1), float3(0.9, 0.84, 0.82), steep);
+        float3 rippleTint = lerp(float3(0.93, 0.9, 0.9), float3(1.05, 1.05, 1.02), saturate(rippleShade * 0.5 + 0.5));
+        float3 tint = patchTint * slopeTint * lerp(float3(1, 1, 1), rippleTint, saturate(abs(rippleShade) * 4.0));
+        diffuse.rgb *= lerp(float3(1, 1, 1), tint, _SandMacro * layerWeight);
+    }
+}
+
 #if defined(TERRAIN_BASE_PASS) && defined(UNITY_PASS_META)
     // When we render albedo for GI baking, we actually need to take the ST
     float4 _MainTex_ST;
@@ -394,10 +601,18 @@ void SplatmapMix(Input IN, out half4 splat_control, out half weight, out fixed4 
         mixedDiffuse += splat_control.a * d3;
     #endif
 
+    // Wind ripples (see SandRipples): the troughs and lee sides a bit darker
+    float rippleShade, rippleShadow;
+    float sandWeight = dot(splat_control, _RippleLayers);
+    float3 ripplePerturbation = SandRipples(float3(IN.worldXZ.x, IN.worldY, IN.worldXZ.y), geomNormal, sandWeight, rippleShade, rippleShadow);
+    mixedDiffuse.rgb *= (1.0 + rippleShade * _RippleAlbedo) * (1.0 - rippleShadow * _RippleShadow);
+    // Grain, glints, colour patches (see SandDetails)
+    SandDetails(IN.worldXZ, geomNormal, sandWeight, rippleShade, mixedDiffuse, ripplePerturbation);
+
     #ifdef _NORMALMAP
         // Perturbation in world space, added to the surface normal, then expressed in the tangent frame of the surface
         // (tangent along +X, bitangent along +Z on flat ground : the frame rebuilt below from geomNormal)
-        float3 perturbation = 0;
+        float3 perturbation = ripplePerturbation;
         [branch] if (splat_control.r > 0.001) perturbation += TriplanarNormal(_Normal0, _NormalScale0, t0, Wx0, Wy0, Wz0) * splat_control.r;
         [branch] if (splat_control.g > 0.001) perturbation += TriplanarNormal(_Normal1, _NormalScale1, t1, Wx1, Wy1, Wz1) * splat_control.g;
         [branch] if (splat_control.b > 0.001) perturbation += TriplanarNormal(_Normal2, _NormalScale2, t2, Wx2, Wy2, Wz2) * splat_control.b;

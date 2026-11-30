@@ -16,6 +16,7 @@
             <ui:VisualElement name="clock-icon" picking-mode="Ignore" class="clock-icon" />
             <ui:Label name="clock-label" text="Jour 1  08:00" picking-mode="Ignore" class="clock-label" />
         </ui:VisualElement>
+        <ui:Label name="minimap-biome" text="Plaines" picking-mode="Ignore" class="minimap-biome" />
         <ui:VisualElement name="toolbar" picking-mode="Ignore" class="toolbar">
             <ui:VisualElement name="toolbar-slots" picking-mode="Ignore" class="toolbar-slots" />
             <ui:VisualElement name="handed-cursor" picking-mode="Ignore" class="handed-cursor" />

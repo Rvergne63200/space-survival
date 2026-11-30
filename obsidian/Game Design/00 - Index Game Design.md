@@ -17,6 +17,10 @@ Le concept du jeu : gameplay, systèmes, monde, progression. Ces notes disent **
 - [[Paysages de la planète]]
 - [[Vie ancienne de la planète]]
 
+## Génération du monde
+- [[00 - Index Génération du monde]] : tout ce que la génération procédurale place dans le monde.
+- [[00 - Index Biomes]] · [[00 - Index Reliefs]] · [[00 - Index Roches]] · [[00 - Index Souterrain]] · [[00 - Index Structures]] · [[00 - Index Ressources]]
+
 ## Survie
 - [[Conditions de survie]] : froid, oxygène, faim, soif.
 - [[Catastrophes naturelles]] : tempêtes de sable, météorites.

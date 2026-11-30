@@ -45,8 +45,13 @@ Modèles 3D d'éléments naturels posés sur le terrain généré, pour les form
 
 - [x] Rochers petits, moyens et grands, arches, cheminées, rocher en équilibre, aiguille, éboulis, dalle, affleurement (roche rouille).
 - [x] Géants : pans de falaise, blocs géants, buttes, mesa, corniches ; texture de détail sur tous les rochers.
+- [x] Premier bloc fracturé du kit de falaise (`Rock_Block_01`, 2026-11-24, voir [[03 - Kit de rochers modulaires]]).
+- [x] Méthode du kit validée par un test d'assemblage, premier bloc de craie normande `Rock_Chalk_01` exporté (2026-11-25). `Rock_Massif_01` et `Rock_Face_01` exportés aussi, usage à décider.
+- [x] Kit de craie complété et exporté (`Rock_Chalk_02` grande face, `03` angle, `04` rebord sommital), validé en assemblage (2026-11-25).
+- [ ] Vérifier l'import des FBX `Rock_Chalk`, `Rock_Face`, `Rock_Massif` dans Unity.
+- [ ] Pièces de falaises et de canyons (priorité de l'utilisateur, 2026-11-24) : les rochers dispersés existants conviennent, il manque de quoi remplir les pentes.
 - [ ] Variantes basalte, orgues de basalte, lave figée.
 - [ ] Fragments de météorite, croûtes de sel, polygones de dessiccation.
-- [ ] Placement par la génération du monde (code, avec [[F31 - Structures générées|F31]]) : petits rochers enfoncés de 5 à 50 cm, géants de 1 à 2 m ; pans de falaise et corniches alignés le long des paliers de [[Terrain procédural]].
+- [ ] Placement par la génération du monde (un premier placement, 2026-11-24, a été retiré à la demande de l'utilisateur) (code, avec [[F31 - Structures générées|F31]]) : petits rochers enfoncés de 5 à 50 cm, géants de 1 à 2 m ; pans de falaise et corniches alignés le long des paliers de [[Terrain procédural]].
 
 Voir aussi : [[Objets du décor]] · [[Paysages de la planète]] · [[09 - Textures]] · [[12 - Import Unity]]

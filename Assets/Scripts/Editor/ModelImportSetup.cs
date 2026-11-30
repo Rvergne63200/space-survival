@@ -178,6 +178,9 @@ public class ModelImportSetup : AssetPostprocessor
         if (modelName.StartsWith("Dome_")) mi.isReadable = true;     // Dome_8m / Dome_12m / Dome_16m
         // Tunnel droit et extension : meshes lisibles au runtime (cisaillés en pente, CorridorPieces)
         if (modelName == "Tunnel_Straight" || modelName == "Tunnel_Extension") mi.isReadable = true;
+        // Rochers : niveaux de détail générés à l'import (Mesh LOD d'Unity 6) : de loin, moins de triangles, sans
+        // composant à ajouter sur chaque rocher
+        if (assetPath.StartsWith(RocksDir + "/")) mi.generateMeshLods = true;
         string dir = Path.GetDirectoryName(assetPath).Replace('\\', '/');
         foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { dir }))
         {

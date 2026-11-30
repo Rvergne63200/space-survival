@@ -24,7 +24,7 @@ tags: [jeu-colonie, fonctionnalite, monde, terrain]
 - `ChunkManager.GeneratedHeightAt(x, z)` donne la hauteur générée en une position du monde, chargée ou non (sans les aplanissements). La carte du [[Panneau de contrôle]] et la [[Minimap]] s'en servent pour le relief ; `MapUtility` échantillonne les colonnes en parallèle (environ 50 ms pour une tuile de minimap de 256 × 256, contre 0,4 s sur un seul cœur).
 
 ## Forme du relief (`Assets/Scripts/Utilities/Terrain/`)
-- `TerrainShape` : fonction pure de la position, de la seed et des réglages (déterministe, utilisable depuis plusieurs threads). Elle applique dans l'ordre les paysages (`ITerrainFeature`) à un `TerrainPoint` et rend un `TerrainSample` (hauteur, sable, sédiments, roche). Environ 6 µs par point.
+- `TerrainShape` : fonction pure de la position, de la seed et des réglages (déterministe, utilisable depuis plusieurs threads). Elle applique dans l'ordre les paysages (`ITerrainFeature`) à un `TerrainPoint` et rend un `TerrainSample` (hauteur, sable, sédiments, roche). Environ 6 µs par point. `SampleRelief` rend le point avec ses masques, `BiomeAt(x, z)` son biome ([[Biomes du relief]]).
 - Un fichier par paysage dans `Features/`, avec sa section de réglages :
   - `TerrainRegions` : carte des régions sur environ 3 km (bas = bassins de sable, milieu = plaines, haut = plateaux) et position déformée pour les grandes formes ;
   - `TerrainPlains` : plaines à 120 m, ondulation douce et groupes de collines ;
@@ -34,6 +34,6 @@ tags: [jeu-colonie, fonctionnalite, monde, terrain]
   - `TerrainCraters` : cratères sur 3 échelles de cellules (900, 260, 70 m), cuvette à fond plat, rebord et éjectas.
 - `TerrainNoise` : bruit de gradient avec seed (16 directions tirées par hachage), fBm et bruit en crêtes.
 - Les masques sable / sédiments / roche ne sont pas encore utilisés pour les calques de sol ([[F30 - Biomes|F30]]).
-- Aperçus dans l'éditeur : `Tools > Terrain Preview` (carte de 4 km, rendus 3D d'1 km : vue haute, vue à hauteur d'homme, et vue à 15 m de la pente la plus raide, dans `ArtPipeline/Renders/Terrain_*.png`), avec les réglages de l'asset.
+- Aperçus dans l'éditeur : `Tools > Terrain Preview` (carte de 4 km, rendus 3D d'1 km : vue haute, vue à hauteur d'homme, et vue à 15 m de la pente la plus raide, dans le dossier temporaire `%TEMP%/SpaceSurvival/TerrainPreview`, jamais dans le projet), avec les réglages de l'asset.
 
 Voir aussi : [[Objets du décor]] · [[Sauvegarde]]

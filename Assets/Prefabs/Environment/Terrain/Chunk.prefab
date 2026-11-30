@@ -124,7 +124,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4281701939954999723}
-        m_TargetAssemblyTypeName: EnvironmentSpawner, Assembly-CSharp
+        m_TargetAssemblyTypeName: PickupSpawner, Assembly-CSharp
         m_MethodName: Spawn
         m_Mode: 0
         m_Arguments:

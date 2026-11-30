@@ -4,7 +4,7 @@ tags: [jeu-colonie, fonctionnalite, monde, terrain]
 
 # Objets du décor
 
-`EnvironmentSpawner`, sur le prefab `Chunk`.
+`PickupSpawner` (anciennement `EnvironmentSpawner`), sur le prefab `Chunk`.
 
 - Appelé une fois les hauteurs générées (`ev_OnTerminateGeneration`).
 - Pour chaque m² du chunk, il a 0.1 % de chances de faire apparaître `prefab`, avec une rotation et une taille aléatoires.

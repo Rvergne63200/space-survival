@@ -49,7 +49,10 @@ Ce qui existe dans le jeu aujourd'hui, une note par feature. Ce qui reste à fai
 
 ## Monde
 - [[Terrain procédural]]
+- [[Atmosphère des biomes]]
+- [[Biomes du relief]]
 - [[Objets du décor]]
+- [[Rendu des rochers]]
 - [[Cycle jour et nuit]]
 - [[Météo]]
 - [[Capsule de départ]]

@@ -195,6 +195,20 @@
     -unity-text-align: middle-center;
 }
 
+/* Biome under the player, under the clock (MinimapUI) */
+.minimap-biome {
+    position: absolute;
+    right: 30px;
+    top: 286px;
+    width: 220px;
+    margin: 0;
+    padding: 0;
+    color: rgb(235, 245, 255);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    opacity: 0.85;
+}
+
 /* Tool bar, bottom center. The handed cursor is moved over the selected slot by HandedCursorUI */
 .toolbar {
     position: absolute;

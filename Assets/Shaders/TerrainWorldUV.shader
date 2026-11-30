@@ -8,6 +8,23 @@ Shader "Terrain/World UV Standard"
         [HideInInspector] _MainTex ("BaseMap (RGB)", 2D) = "white" {}
         [HideInInspector] _Color ("Main Color", Color) = (1,1,1,1)
         [HideInInspector] _TerrainHolesTexture("Holes Map (RGB)", 2D) = "white" {}
+
+        // Wind ripples on the sand (TerrainWorldUVSplatmapCommon.cginc, SandRipples); 0 = off
+        _RippleStrength ("Ripple slope (0 = off)", Range(0, 1)) = 0
+        _RippleWavelength ("Ripple wavelength (m)", Float) = 0.35
+        _RippleAlbedo ("Ripple shading", Range(0, 0.3)) = 0.06
+        _RippleHeight ("Ripple height, trough to crest (m)", Range(0, 0.3)) = 0.05
+        _RippleShadow ("Ripple self-shadow darkening", Range(0, 1)) = 0.5
+        _RippleWind ("Wind direction (x, z)", Vector) = (1, 0.3, 0, 0)
+        _RippleLayers ("Ripples per layer (also grain, glints, patches)", Vector) = (1, 1, 0, 0)
+
+        // Details of the sand (SandDetails); 0 = off
+        _SandGrain ("Sand grain", Range(0, 2)) = 0
+        _SandDetail ("Sand grain texture (grey 0.5 = neutral)", 2D) = "grey" {}
+        [Normal] _SandDetailNormal ("Sand grain normal", 2D) = "bump" {}
+        _SandDetailTile ("Sand grain tile size (m)", Float) = 0.25
+        _SandSparkle ("Sand glints", Range(0, 2)) = 0
+        _SandMacro ("Sand colour patches", Range(0, 1)) = 0
     }
 
     SubShader

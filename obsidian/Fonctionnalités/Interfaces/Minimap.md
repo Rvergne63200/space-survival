@@ -10,6 +10,7 @@ tags: [jeu-colonie, fonctionnalite, interfaces, hud]
 - **Rendu** : stylisé comme la carte du [[Panneau de contrôle]] (`MapUtility`, partagé avec `NetworkMapElement`), sans le réseau électrique. Relief en teintes avec ombrage et courbes de niveau tous les 4 m (lignes vectorielles lissées, `MapUtility.DrawContours`), grille tous les 25 m, contours des bâtiments et couloirs (bleu) et des objets posés (orange), vus de dessus.
 - **Tuile** : le relief est calculé depuis la seed sur un carré de `tileFactor` (3) × `radius` de côté, en `topographyResolution` (256) pixels. Il est recalculé quand le joueur s'approche de son bord. L'élément `minimap-image` est déplacé et tourné autour du joueur. Les contours sont recollectés toutes les `refreshInterval` (1 s).
 - Une flèche jaune au centre représente le joueur. Le rayon affiché (`radius`) est fixe et réglable dans l'Inspector (50 m, sur le prefab `UI`). Légèrement transparente (`opacity` 0,8 dans `Game.uss`). Fond plus clair et plus transparent que la carte du panneau de contrôle (`lowColor`, `highColor`, `backgroundAlpha` 0,5, et fond du cercle à 25 %), lignes et contours inchangés.
-- Elle est masquée sans joueur ou à la mort.
+- **Biome** : sous l'horloge, le nom du biome où se trouve le joueur (élément `minimap-biome`, mis à jour toutes les 0,25 s par `BiomeAtmosphere.TryGetBiomeAt` : le monde généré, sinon le `SceneBiome` d'une scène faite à la main ; le même biome que celui de l'[[Atmosphère des biomes]]), pour vérifier l'identification des [[Biomes du relief]].
+- Elle est masquée sans joueur ou à la mort, le nom du biome aussi.
 
 Voir aussi : [[Horloge]] · [[Interfaces UI Toolkit]] · [[Terrain procédural]]

@@ -8,7 +8,9 @@ using UnityEngine;
 //   degrees away from the zenith at noon. Its light fades and turns orange near the horizon
 // - Moon: a second directional light (created at runtime), opposite the sun. Each night has its own brightness,
 //   drawn from the world seed: most nights are very dark (flashlight needed), some are bright
-// - Sky, ambient light and reflections: dimmed from the day values (those of the scene) to the brightness of the night
+// - Sky, ambient light and reflections: dimmed from the day values (those of the scene) to the brightness of the night.
+//   With a BiomeAtmosphere, the ambient light is a gradient set by the biomes: it reads LightLevel to dim it (a gradient
+//   ignores RenderSettings.ambientIntensity)
 // - Weather (WeatherSystem): a sand storm dims the sun, the sky and the ambient light
 public class DayNightCycle : MonoBehaviour
 {

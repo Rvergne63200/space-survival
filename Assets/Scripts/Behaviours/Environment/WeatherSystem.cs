@@ -9,10 +9,13 @@ using UnityEngine;
 // - Storms: each day from day 2 has a "stormChance" chance of a storm, at a random hour, lasting "minStormHours" to
 //   "maxStormHours" game hours (a storm may go on past midnight). It is announced "warningHours" before (message to the
 //   player, the haze thickens and the sky darkens a little), grows in "rampHours", then calms down in "rampHours"
-// - During a storm: the solar panels keep "stormSolar" of their power, the sun, the sky and the ambient light dim, a
-//   thick brown-orange fog cuts the view to a few meters and sand blows around the camera (outside only: inside a
-//   building, the fog is lighter and there is no sand)
-// - Test: "testStorm" in the Inspector (or the context menu) starts a storm now, with its warning. Not saved
+// - During a storm: the solar panels keep "stormSolar" of their power, the sun, the sky and the ambient light dim, sand
+//   blows around the camera (outside only) and the dust clouds (DustCloudWind) thicken ; the thick brown-orange fog
+//   that cut the view to a few meters is off by default ("stormFog")
+// - Clear days: a light dust haze, the one of the biomes around the camera when there is a BiomeAtmosphere
+// - Test: "testStorm" in the Inspector (or the context menu) starts a storm now, with its warning, "testStormNow" without
+//   it ; the box stays checked while the storm lasts, unchecking it stops the storm. "testWindOverride" forces the wind.
+//   Not saved
 public class WeatherSystem : MonoBehaviour
 {
     public static WeatherSystem Instance { get; private set; }
@@ -50,8 +53,12 @@ public class WeatherSystem : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float warningLook = 0.15f;
 
     [Header("Fog (exponential squared)")]
-    // Light dust haze of the clear days, and fog of the storm (0.07: almost nothing seen past 30 m)
+    // Light dust haze of the clear days (used only without BiomeAtmosphere: the haze then follows the biomes), and fog of
+    // the storm (0.07: almost nothing seen past 30 m)
     [SerializeField] private float clearFogDensity = 0.001f;
+    // Dense dark fog of the storms (stormFogDensity, stormColor). Off: the storm keeps the clear haze and its look comes
+    // from the dust clouds (DustCloudWind), which a dark fog over them made flat and dull
+    [SerializeField] private bool stormFog = false;
     [SerializeField] private float stormFogDensity = 0.07f;
     [SerializeField] private Color hazeColor = new Color(0.79f, 0.6f, 0.45f);
     [SerializeField] private Color stormColor = new Color(0.55f, 0.33f, 0.18f);
@@ -70,7 +77,16 @@ public class WeatherSystem : MonoBehaviour
     [SerializeField] private Color dustColor = new Color(0.85f, 0.62f, 0.4f, 0.55f);
 
     [Header("Test")]
+    // Checked: a test storm, announced (warningHours before it starts) ; it stays checked while that storm lasts,
+    // unchecking it stops the storm
     [SerializeField] private bool testStorm;
+    // Same, without the warning: the storm starts now (at the top of its ramp in rampHours)
+    [SerializeField] private bool testStormNow;
+    // Wind forced from the Inspector instead of the noise (a storm still blows over it)
+    [SerializeField] private bool testWindOverride;
+    [Range(0f, 30f)] [SerializeField] private float testWindSpeed = 10f;
+    // Direction the test wind comes from (degrees, 0 = from +Z)
+    [Range(0f, 360f)] [SerializeField] private float testWindFrom;
 
     // Read only, shown in the Inspector during play
     [Header("Now")]
@@ -88,6 +104,11 @@ public class WeatherSystem : MonoBehaviour
 
     // Storm started from the Inspector (absolute game hours)
     private Storm testStormData;
+    // Real seconds per game hour of the clock used without DayNightCycle (about the speed of the game's day)
+    private const float FALLBACK_SECONDS_PER_HOUR = 80f;
+
+    // State of the test boxes at the last frame (a box just checked starts its storm)
+    private bool testBoxWas;
 
     // Warning: 0 (not coming) to 1 (starting now)
     private float warning;
@@ -173,10 +194,15 @@ public class WeatherSystem : MonoBehaviour
     }
 
     [ContextMenu("Start a storm now")]
-    private void StartTestStorm()
+    private void StartTestStorm() => StartTestStorm(true);
+
+    [ContextMenu("Start a storm now, without warning")]
+    private void StartTestStormNow() => StartTestStorm(false);
+
+    private void StartTestStorm(bool withWarning)
     {
         double now = CurrentTime();
-        double start = now + warningHours;
+        double start = withWarning ? now + warningHours : now;
 
         testStormData = new Storm
         {
@@ -187,15 +213,34 @@ public class WeatherSystem : MonoBehaviour
         };
     }
 
-    private void Update()
+    // The test boxes of the Inspector: checking one starts its storm, unchecking it stops the storm, and they are
+    // unchecked when the storm is over
+    private void UpdateTestStorm(double now)
     {
-        if (testStorm)
+        bool box = testStorm || testStormNow;
+
+        if (box && !testBoxWas)
         {
-            testStorm = false;
-            StartTestStorm();
+            StartTestStorm(!testStormNow);
+        }
+        else if (!box && testBoxWas)
+        {
+            testStormData.Exists = false;
+        }
+        else if (box && testStormData.Exists && now > testStormData.End + rampHours)
+        {
+            testStormData.Exists = false;
+            testStorm = testStormNow = false;
+            box = false;
         }
 
+        testBoxWas = box;
+    }
+
+    private void Update()
+    {
         double now = CurrentTime();
+        UpdateTestStorm(now);
 
         // A jump in time (save loaded, hour changed in the Inspector): the new weather, without messages
         bool jumped = double.IsNaN(lastTime) || now < lastTime || now - lastTime > 0.5;
@@ -214,7 +259,8 @@ public class WeatherSystem : MonoBehaviour
     {
         DayNightCycle cycle = DayNightCycle.Instance;
 
-        if (cycle == null) return 8.0;
+        // No day / night cycle (test scene): a clock of its own from 8 h, so that the storms still go on
+        if (cycle == null) return 8.0 + Time.timeSinceLevelLoad / FALLBACK_SECONDS_PER_HOUR;
 
         return (cycle.Day - 1) * 24.0 + cycle.Hour;
     }
@@ -307,10 +353,11 @@ public class WeatherSystem : MonoBehaviour
         float angleNoise = Mathf.PerlinNoise((float)(now / Mathf.Max(directionPeriod, 0.01f) % 10000.0), offset);
 
         float speed = Mathf.Lerp(calmWind, strongWind, Mathf.SmoothStep(0f, 1f, speedNoise));
+        if (testWindOverride) speed = testWindSpeed;
         float stormShare = Mathf.Max(storm, warning * warningWind);
         windSpeed = Mathf.Lerp(speed, stormWind, stormShare);
 
-        float angle = angleNoise * 720f;
+        float angle = testWindOverride ? testWindFrom : angleNoise * 720f;
 
         if (!float.IsNaN(stormFromAngle))
         {
@@ -366,12 +413,19 @@ public class WeatherSystem : MonoBehaviour
         DayNightCycle cycle = DayNightCycle.Instance;
         float light = cycle != null ? cycle.LightLevel : 1f;
         float look = Mathf.Max(storm, warning * warningLook);
+        float fogLook = stormFog ? look : 0f;
 
         indoorBlend = Mathf.MoveTowards(indoorBlend, CameraIndoor(out _) ? 1f : 0f, Time.deltaTime * 2f);
 
+        // Haze of a clear day: the one of the biomes around the camera (BiomeAtmosphere), else the one set here
+        BiomeAtmosphere biome = BiomeAtmosphere.Instance;
+        bool fromBiome = biome != null && biome.HasProfile;
+        float clearDensity = fromBiome ? biome.FogDensity : clearFogDensity;
+        Color clearColor = fromBiome ? biome.FogColor : hazeColor;
+
         float stormDensity = Mathf.Lerp(stormFogDensity, stormFogDensity * indoorFog, indoorBlend);
-        float density = Mathf.Lerp(clearFogDensity, stormDensity, look * look);
-        Color color = Color.Lerp(hazeColor, stormColor, look) * light * Mathf.Lerp(1f, AmbientFactor, look);
+        float density = Mathf.Lerp(clearDensity, stormDensity, fogLook * fogLook);
+        Color color = Color.Lerp(clearColor, stormColor, fogLook) * light * Mathf.Lerp(1f, AmbientFactor, fogLook);
         color.a = 1f;
 
         RenderSettings.fog = density > 0.00001f;

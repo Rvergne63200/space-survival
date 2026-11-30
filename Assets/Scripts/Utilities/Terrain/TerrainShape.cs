@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// <summary>
 /// Shape of the planet surface: the landscape features applied in turn to a point. A pure function of the world
 /// position, the seed and the settings (thread-safe, deterministic), so every chunk, the map and the areas that are
@@ -6,6 +8,9 @@
 public class TerrainShape
 {
     private readonly ITerrainFeature[] _features;
+
+    /// <summary>The biomes, read from the relief.</summary>
+    public TerrainBiomes Biomes { get; }
 
     public TerrainShape(TerrainShapeSettings settings, uint seed)
     {
@@ -20,13 +25,26 @@ public class TerrainShape
             new TerrainDryRivers(settings.DryRivers, seed),
             new TerrainCraters(settings.Craters, seed),
         };
+        Biomes = new TerrainBiomes(settings.Biomes, settings.Plateaus);
     }
 
-    public TerrainSample Sample(float x, float z)
+    public TerrainSample Sample(float x, float z) => SampleRelief(x, z).ToSample();
+
+    /// <summary>The relief at a point, with the masks left by the features.</summary>
+    public TerrainPoint SampleRelief(float x, float z)
     {
         var p = new TerrainPoint { x = x, z = z };
         foreach (ITerrainFeature feature in _features)
             feature.Apply(ref p);
-        return p.ToSample();
+        return p;
+    }
+
+    /// <summary>Biome of a point, from the relief and its slope.</summary>
+    public TerrainBiome BiomeAt(float x, float z)
+    {
+        TerrainPoint p = SampleRelief(x, z);
+        float gx = (SampleRelief(x + 1f, z).height - SampleRelief(x - 1f, z).height) * 0.5f;
+        float gz = (SampleRelief(x, z + 1f).height - SampleRelief(x, z - 1f).height) * 0.5f;
+        return Biomes.Classify(p, Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg);
     }
 }

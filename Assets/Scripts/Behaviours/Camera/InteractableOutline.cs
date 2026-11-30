@@ -146,7 +146,8 @@ public class InteractableOutline : MonoBehaviour
             return;
         }
 
-        commandBuffer.GetTemporaryRT(MaskId, -1, -1, 0, FilterMode.Bilinear, maskFormat);
+        // Linear: a mask, not a colour (in a linear colour space project the default is sRGB, and R8 has no sRGB format)
+        commandBuffer.GetTemporaryRT(MaskId, -1, -1, 0, FilterMode.Bilinear, maskFormat, RenderTextureReadWrite.Linear);
         commandBuffer.SetRenderTarget(MaskId);
         commandBuffer.ClearRenderTarget(false, true, Color.clear);
 

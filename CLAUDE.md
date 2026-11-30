@@ -24,6 +24,7 @@ Le design ne se documente **que** dans Obsidian. Ce fichier ne contient que les 
 |---|---|
 | Modéliser, animer ou intégrer un modèle | La DA (`03 - Formes et silhouettes`, `05 - Matériaux et textures`, `08 - Technologie humaine`) **et** les notes utiles de `Instructions/Pipeline 3D` |
 | Écrire ou modifier du code | `Instructions/Code` (au moins `02 - Conventions de code` et la note du sujet : sauvegarde, item, interaction, interface, construction, énergie), la note `Fonctionnalités` de la feature, la tâche `A faire` concernée et, pour une nouvelle mécanique, la note `Game Design` du thème |
+| Générer ou modifier le terrain, les rochers ou les biomes | `Instructions/Génération du terrain` (procédure inspirée des jeux AAA) et `Principes de la génération du monde` |
 | Toute autre tâche sur le jeu | L'index du dossier Obsidian concerné |
 
 ## Obsidian (`obsidian/`)

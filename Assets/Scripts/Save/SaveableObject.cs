@@ -5,7 +5,7 @@ using UnityEngine;
 // An object whose state is kept in the save: its transform, and the ISaveableComponent on it and its children
 // (except those under a nested SaveableObject, which are saved with it). Three kinds of objects:
 // - scene object (placed in the editor): id built from its scene and its hierarchy path
-// - generated object (procedural, e.g. EnvironmentSpawner): deterministic id given by the generator
+// - generated object (procedural, e.g. PickupSpawner): deterministic id given by the generator
 // - runtime object (built, dropped...): unique id and a prefab key, instantiated again by the SaveManager
 [DisallowMultipleComponent]
 public class SaveableObject : MonoBehaviour

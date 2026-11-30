@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_RockBlend_Butte_01
+  m_Shader: {fileID: 4800000, guid: 287e14e3369b1fd4088ce961a7561c4e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 0d49b75b76c95ee4388595acc211492a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 2800000, guid: 7be88381c2e631e40a47e35831a3e273, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 2800000, guid: f604a7c419c0c79439fa6e2c301c221f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: c2fa561c68df1cf4fa8d1af0766f477c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 74700ca7324ce5e4a913054ff492eed1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TafoniHeight:
+        m_Texture: {fileID: 2800000, guid: b4a9c919789079a4db4e14bf9a314642, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TafoniNormal:
+        m_Texture: {fileID: 2800000, guid: af25d2e5a27594649b925c5dc1c01f4b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BakedFade: 0.6
+    - _BakedFadeScale: 4
+    - _BlendHeight: 2.5
+    - _BlendNoise: 0.5
+    - _BlendStrength: 0.9
+    - _BumpScale: 1
+    - _DetailNormalScale: 1.2
+    - _DetailStrength: 1.5
+    - _DetailTile: 1.5
+    - _DetailTileLarge: 5.3
+    - _DustSmoothness: 0.03
+    - _MicroPits: 0.75
+    - _MicroTile: 2.2
+    - _RimLight: 0.15
+    - _Smoothness: 0.14
+    - _SmoothnessMin: 0.04
+    - _StrataRelief: 0.15
+    - _StrataStrength: 0.1
+    - _StrataThickness: 2.2
+    - _StrataTintStrength: 0.35
+    - _StrataWarp: 1.2
+    - _TafoniCoverage: 0.25
+    - _TafoniDepth: 0.35
+    - _TafoniNormalScale: 2.2
+    - _TafoniTile: 7
+    - _TopDust: 0.3
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _StrataTint: {r: 0.92, g: 0.78, b: 0.66, a: 1}
+    - _TafoniDarkness: {r: 0.62, g: 0.48, b: 0.42, a: 1}
+    - _TopDustColor: {r: 0.86, g: 0.62, b: 0.45, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

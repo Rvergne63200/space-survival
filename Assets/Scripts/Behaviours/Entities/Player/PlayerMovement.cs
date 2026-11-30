@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -32,8 +32,6 @@ public class PlayerMovement : MonoBehaviour
 
     private float speed;
     private bool sprint;
-
-    public Item item;
 
     private Stat endurance;
 

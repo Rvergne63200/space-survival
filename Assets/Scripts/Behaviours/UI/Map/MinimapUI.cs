@@ -43,6 +43,8 @@ public class MinimapUI : MonoBehaviour
     private VisualElement minimap;
     private VisualElement image;
     private VisualElement north;
+    private Label biomeLabel;
+    private float biomeTimer;
 
     private void OnDestroy()
     {
@@ -65,6 +67,7 @@ public class MinimapUI : MonoBehaviour
         minimap = root.Q("minimap");
         image = root.Q("minimap-image");
         north = root.Q("minimap-north");
+        biomeLabel = root.Q<Label>("minimap-biome");
 
         if (image != null)
         {
@@ -112,6 +115,7 @@ public class MinimapUI : MonoBehaviour
         bool shown = player != null && !PlayerManager.Instance.IsDead;
 
         minimap.EnableInClassList("hidden", !shown);
+        biomeLabel?.EnableInClassList("hidden", !shown);
 
         if (!shown) return;
 
@@ -124,6 +128,20 @@ public class MinimapUI : MonoBehaviour
         if (!hasTile || Mathf.Max(Mathf.Abs(offset.x), Mathf.Abs(offset.y)) > half - radius * 1.1f)
         {
             GenerateTile(position);
+        }
+
+        // Biome under the player (to check the classification of the relief)
+        biomeTimer -= Time.deltaTime;
+
+        if (biomeTimer <= 0f && biomeLabel != null)
+        {
+            biomeTimer = 0.25f;
+
+            // Generated world, else the fixed biome of a hand-made scene (SceneBiome)
+            if (BiomeAtmosphere.TryGetBiomeAt(position.x, position.y, out TerrainBiome biome))
+            {
+                biomeLabel.text = biome.DisplayName();
+            }
         }
 
         refreshTimer -= Time.deltaTime;

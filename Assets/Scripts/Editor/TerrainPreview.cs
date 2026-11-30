@@ -11,7 +11,8 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static class TerrainPreview
 {
-    const string OutDir = "ArtPipeline/Renders";
+    // Out of the project: the renders are never stored in it
+    public static readonly string OutDir = Path.Combine(Path.GetTempPath(), "SpaceSurvival", "TerrainPreview");
     public const string SettingsPath = "Assets/Resources/" + TerrainShapeSettings.ResourcePath + ".asset";
 
     [MenuItem("Tools/Terrain Preview/Map 4 km")]
@@ -73,6 +74,7 @@ public static class TerrainPreview
             }
         }
         tex.Apply();
+        Directory.CreateDirectory(OutDir);
         string path = Path.Combine(OutDir, file);
         File.WriteAllBytes(path, tex.EncodeToPNG());
         Object.DestroyImmediate(tex);
@@ -167,6 +169,7 @@ public static class TerrainPreview
                 var tex = new Texture2D(1600, 900, TextureFormat.RGB24, false);
                 tex.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0);
                 tex.Apply();
+                Directory.CreateDirectory(OutDir);
                 string path = Path.Combine(OutDir, $"{prefix}_{v.name}.png");
                 File.WriteAllBytes(path, tex.EncodeToPNG());
                 RenderTexture.active = null; cam.targetTexture = null;

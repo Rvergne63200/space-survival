@@ -14,4 +14,4 @@ La [[Foreuse]] tire ses minerais au hasard, partout : avec des gisements, elle d
 
 - Les modèles de gisement existent (charbon, fer, cuivre, voir [[F65 - Intégration des modèles 3D|F65]]) : il reste les prefabs, leur collider, leur placement dans le monde et le lien avec la foreuse (empty `DrillPoint`, où caler la foreuse). Le terrain n'est pas creusé sous le gisement : le fond des fissures reste au-dessus du sol.
 
-Voir aussi : [[Objets du décor]]
+Voir aussi : [[00 - Index Ressources]] · [[Objets du décor]]

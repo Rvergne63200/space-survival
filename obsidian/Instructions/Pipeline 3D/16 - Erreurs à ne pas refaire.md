@@ -40,5 +40,8 @@ tags: [jeu-colonie, pipeline-3d, methode]
 30. **Facettes retournées après la décimation** (taches noires à la cuisson). → retrianguler un relief en Delaunay 2D ; ajouter des sommets réguliers sinon les grands triangles passent sous le modèle détaillé et la cuisson les manque.
 31. **Frontière de couleur sur une arête** entre le modèle du jeu et le modèle détaillé : les rayons de cuisson touchent tantôt un côté, tantôt l'autre. → ne pas faire changer de matière sur une arête vive ; mettre le changement de matière dans la géométrie (objet séparé).
 32. **Ambient Occlusion du modèle détaillé gêné par le modèle du jeu** (présent au même endroit pendant la cuisson). → `only_local` sur le nœud AO.
+33. **`modifier_apply.poll()` échoue / `select_set` sur `None`** après `bpy.data.objects.remove` en boucle (fichier vide ou nettoyé). → appeler `bpy.context.view_layer.update()` après les suppressions, avant tout opérateur.
+34. **Construction d'un rocher géant (> 1 M sommets) qui dépasse le délai du MCP** : la requête expire mais Blender termine le travail. → relire l'état de la scène avant de relancer, ne pas relancer à l'aveugle.
+35. **Mesh LOD sans effet** : un matériau avec « Enable GPU Instancing » dessine le mesh complet à toute distance (39 M triangles par image dans Exemple_01). → instancing décoché sur les matériaux des modèles qui ont des LOD.
 
 [[00 - Index Pipeline 3D|Index]] · ← [[15 - Scripts d'animation Unity]] · [[17 - Scripts de référence]] →

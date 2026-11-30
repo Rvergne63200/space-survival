@@ -17,6 +17,8 @@ Une planète proche de Mars.
 ## Dans le jeu aujourd'hui
 - [[Terrain procédural]] · [[Cycle jour et nuit]] · [[Météo]] · biomes à faire ([[F30 - Biomes|F30]]).
 
+Génération procédurale : [[00 - Index Génération du monde]].
+
 Traitement visuel : [[06 - Environnement]].
 
 Voir aussi : [[00 - Index Game Design]] · [[Catastrophes naturelles]]

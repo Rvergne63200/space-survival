@@ -15,6 +15,8 @@ tags: [jeu-colonie, game-design, monde]
 ## Dans le jeu aujourd'hui
 - [[Terrain procédural]] · [[Objets du décor]] · à faire : [[F30 - Biomes|F30]], [[F31 - Structures générées|F31]], [[F32 - Ressources générées|F32]].
 
+Catalogue détaillé pour la génération procédurale : [[00 - Index Génération du monde]].
+
 Traitement visuel : [[06 - Environnement]].
 
 Voir aussi : [[Expéditions de récupération]]

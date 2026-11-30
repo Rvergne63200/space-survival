@@ -504,10 +504,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Camera/InteractableOutline.cs": {
-    "mtime": 1794784995.4973977,
-    "seen": 1795341668.428534,
-    "ast_hash": "60928b52e664b93a7cc6d93193f243e9",
-    "semantic_hash": "60928b52e664b93a7cc6d93193f243e9"
+    "mtime": 1795740791.4236217,
+    "seen": 1796062139.4043682,
+    "ast_hash": "f0f7da42b93932c2e309a5a27939608c",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Energy/BuildingOutlet.cs": {
     "mtime": 1795045175.1214592,
@@ -624,8 +624,8 @@
     "semantic_hash": "5f0c730af647a4860024faab51d4dd3a"
   },
   "Assets/Scripts/Behaviours/Entities/Player/Builder.cs": {
-    "mtime": 1795392833.4117866,
-    "seen": 1795393087.901842,
+    "mtime": 1795540973.5023217,
+    "seen": 1795541358.945418,
     "ast_hash": "35d97738515c793fd6c6d6828eef1f7c",
     "semantic_hash": ""
   },
@@ -678,9 +678,9 @@
     "semantic_hash": "0cd851bb9719579250bdd7b3c1c19e7c"
   },
   "Assets/Scripts/Behaviours/Entities/Player/PlayerMovement.cs": {
-    "mtime": 1795465722.9784274,
-    "seen": 1795465800.5647254,
-    "ast_hash": "4e9ee8b501a4e22c3f6181204f88e926",
+    "mtime": 1795726452.5105362,
+    "seen": 1795730650.2711704,
+    "ast_hash": "7616d08c9b19f6ae3247f4347ff689af",
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Entities/Player/PlayerPointer.cs": {
@@ -702,9 +702,9 @@
     "semantic_hash": "f8a1d9e0cdb6045c1a8f12281deebcaf"
   },
   "Assets/Scripts/Behaviours/Environment/DayNightCycle.cs": {
-    "mtime": 1795390925.7489982,
-    "seen": 1795391163.757849,
-    "ast_hash": "56d81bb6ebc23380311a85334c09f7b2",
+    "mtime": 1795697731.878073,
+    "seen": 1795697887.9572463,
+    "ast_hash": "00839c9e6ccfed2ff85c8b6a673ffdd2",
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Environment/Interractable/CraftingStation.cs": {
@@ -882,10 +882,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/UI/Map/MinimapUI.cs": {
-    "mtime": 1795039278.3716862,
-    "seen": 1795341668.4286132,
-    "ast_hash": "141a439a66e063d140eb37592a2e17e3",
-    "semantic_hash": "141a439a66e063d140eb37592a2e17e3"
+    "mtime": 1795697903.6143618,
+    "seen": 1795697954.229082,
+    "ast_hash": "de0d942a007a0be38ebb12f8aa853376",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/UI/Menu/BuildModeUI.cs": {
     "mtime": 1794856330.8061202,
@@ -960,9 +960,9 @@
     "semantic_hash": "1e745353b98c7ce0cdfe4abfab20df42"
   },
   "Assets/Scripts/Editor/ModelImportSetup.cs": {
-    "mtime": 1795477504.9533384,
-    "seen": 1795478326.1650836,
-    "ast_hash": "e44275ac5b0309fee3b02e228523ecaf",
+    "mtime": 1795730512.533517,
+    "seen": 1795730650.2712965,
+    "ast_hash": "2ceff73f50701b67070a1da6a94420e3",
     "semantic_hash": ""
   },
   "Assets/Scripts/Enum/Direction.cs": {
@@ -1014,16 +1014,16 @@
     "semantic_hash": "bf5da33933d91be5e7e013cdb97490af"
   },
   "Assets/Scripts/Save/SaveManager.cs": {
-    "mtime": 1795127275.437157,
-    "seen": 1795341668.4286394,
+    "mtime": 1795540973.504328,
+    "seen": 1795541358.945508,
     "ast_hash": "f1075d19a2442931afca623f15979ce9",
-    "semantic_hash": "f1075d19a2442931afca623f15979ce9"
+    "semantic_hash": ""
   },
   "Assets/Scripts/Save/SaveableObject.cs": {
-    "mtime": 1794846808.2072093,
-    "seen": 1795341668.4286406,
-    "ast_hash": "48f2e31e6dc79ab8c26b07d87dea7033",
-    "semantic_hash": "48f2e31e6dc79ab8c26b07d87dea7033"
+    "mtime": 1795479785.4432893,
+    "seen": 1795480866.0454214,
+    "ast_hash": "3d03330fa9922725a4516959f7777c54",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Build/AirlockData.cs": {
     "mtime": 1795280446.5281456,
@@ -1218,15 +1218,15 @@
     "semantic_hash": "51c717880a2cf69524055dc5cb671cc6"
   },
   "Packages/manifest.json": {
-    "mtime": 1795389101.1939907,
-    "seen": 1795390401.9398887,
-    "ast_hash": "fc73460130e48d0af2648eef48867fb1",
+    "mtime": 1795700314.264341,
+    "seen": 1795700473.140371,
+    "ast_hash": "37bef39ecdd7389b399bdfc6af8f4af0",
     "semantic_hash": ""
   },
   "Packages/packages-lock.json": {
-    "mtime": 1795389101.2072887,
-    "seen": 1795390401.9398909,
-    "ast_hash": "39142a5f9d003db448b7cc792abe17b4",
+    "mtime": 1795700314.2678907,
+    "seen": 1795700473.1403732,
+    "ast_hash": "c4ffdd58c375842b68a53fe69698ee2e",
     "semantic_hash": ""
   },
   "ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json": {
@@ -1673,12 +1673,6 @@
     "ast_hash": "1d836ec4212242497ac9eb41735ea066",
     "semantic_hash": ""
   },
-  "Assets/Resources/Textures/ground_1.png": {
-    "mtime": 1776637301.4816668,
-    "seen": 1795340960.4813812,
-    "ast_hash": "de70d6ec5f80744852bb28e9a36b718d",
-    "semantic_hash": ""
-  },
   "Assets/Resources/UI/IconCursor_1.png": {
     "mtime": 1776637301.5036724,
     "seen": 1795340960.4813821,
@@ -1692,9 +1686,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795478234.6444485,
-    "seen": 1795478326.165266,
-    "ast_hash": "2281f1865ba82eefa4bcdf6e06e9b069",
+    "mtime": 1795544689.0723825,
+    "seen": 1795544707.0570066,
+    "ast_hash": "d068ed981d5f1a3d02811a25c2e9ce8b",
     "semantic_hash": ""
   },
   "ArtPipeline/Blender/cp_build.py": {
@@ -1722,9 +1716,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/00 - Index \u00c0 faire.md": {
-    "mtime": 1795466881.6823988,
-    "seen": 1795466894.9016142,
-    "ast_hash": "c5c53e59e6d83246d8f6a6fcecc3e424",
+    "mtime": 1795699241.9937887,
+    "seen": 1795699273.3913023,
+    "ast_hash": "afebee2ed508c1c5a70e2004039b210e",
     "semantic_hash": ""
   },
   "obsidian/A faire/B03 - D\u00e9collage en haut des pentes.md": {
@@ -1788,21 +1782,21 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F30 - Biomes.md": {
-    "mtime": 1795455298.1212106,
-    "seen": 1795455303.6639855,
-    "ast_hash": "a143a7c2153c895684a16c410773e83c",
+    "mtime": 1795541644.9751947,
+    "seen": 1795541666.185469,
+    "ast_hash": "9d89bec63a65ff107438f42bb3be9270",
     "semantic_hash": ""
   },
   "obsidian/A faire/F31 - Structures g\u00e9n\u00e9r\u00e9es.md": {
-    "mtime": 1795385967.578753,
-    "seen": 1795386356.8793066,
-    "ast_hash": "c30da3b9f4c58659aa9bee43636e2081",
+    "mtime": 1795520969.2841024,
+    "seen": 1795520978.6314495,
+    "ast_hash": "cd1beeb47613e53830763f1917d3e2fe",
     "semantic_hash": ""
   },
   "obsidian/A faire/F32 - Ressources g\u00e9n\u00e9r\u00e9es.md": {
-    "mtime": 1795451806.3077593,
-    "seen": 1795451823.4628851,
-    "ast_hash": "faa2fac20120565e06b2b34d3e07a8f0",
+    "mtime": 1795520969.2841024,
+    "seen": 1795520978.631451,
+    "ast_hash": "fc7bec300555848a16f427ca779855fa",
     "semantic_hash": ""
   },
   "obsidian/A faire/F37 - Oxyg\u00e8ne hors des zones respirables.md": {
@@ -1860,9 +1854,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F54 - Cycle jour nuit et m\u00e9t\u00e9o.md": {
-    "mtime": 1795391144.1848722,
-    "seen": 1795391163.7580318,
-    "ast_hash": "362291b4e7a23c99f8bd5f84ea9efe9d",
+    "mtime": 1795697938.8656256,
+    "seen": 1795697954.2292516,
+    "ast_hash": "b2396ebe88c5348c445afe84c5ca3b42",
     "semantic_hash": ""
   },
   "obsidian/A faire/F55 - Informations des r\u00e9seaux.md": {
@@ -1998,9 +1992,9 @@
     "semantic_hash": ""
   },
   "obsidian/Direction Artistique/03 - Formes et silhouettes.md": {
-    "mtime": 1795387393.7306304,
-    "seen": 1795387728.5599651,
-    "ast_hash": "dd1b65e2965f018de7a2e511bab8edac",
+    "mtime": 1795544683.0347502,
+    "seen": 1795544707.0571513,
+    "ast_hash": "e465f831216901de1ff96bf296bf77ee",
     "semantic_hash": ""
   },
   "obsidian/Direction Artistique/04 - Couleur et lumi\u00e8re.md": {
@@ -2076,15 +2070,15 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/00 - Index Fonctionnalit\u00e9s.md": {
-    "mtime": 1795445495.2372327,
-    "seen": 1795445510.4453967,
-    "ast_hash": "5d0bd6a4a258e06aa70173c63fc7e2be",
+    "mtime": 1795699242.0292897,
+    "seen": 1795699273.3914733,
+    "ast_hash": "eb64e45737540e4959cbb96bb73b3986",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sauvegarde.md": {
-    "mtime": 1795466169.4831655,
-    "seen": 1795466177.6587515,
-    "ast_hash": "95618ba1e0d861fbc4f1b1b6b7cc51dd",
+    "mtime": 1795541644.9721124,
+    "seen": 1795541666.1855552,
+    "ast_hash": "08c729e251904e45df639cee4dc32069",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Bootstrap/Sc\u00e8nes et chargement.md": {
@@ -2136,9 +2130,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Construction/Rangements.md": {
-    "mtime": 1795386200.145888,
-    "seen": 1795386356.879387,
-    "ast_hash": "d2650e57fcf2e511954829d16b346ae8",
+    "mtime": 1795740693.2153883,
+    "seen": 1795740703.1245322,
+    "ast_hash": "5c089520c0cf7bc00be5a4e1d73d6516",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Construction/Roue de construction.md": {
@@ -2172,9 +2166,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interaction/Contour de l'objet point\u00e9.md": {
-    "mtime": 1795386328.9407797,
-    "seen": 1795386356.8793948,
-    "ast_hash": "66f162f182007ac653957e2d6713485a",
+    "mtime": 1795740808.2061596,
+    "seen": 1796062139.4050288,
+    "ast_hash": "9d5ed748f4c1a1f9921ec4704300083d",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interaction/Pointeur et interactables.md": {
@@ -2214,9 +2208,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interfaces/Minimap.md": {
-    "mtime": 1795386036.8021722,
-    "seen": 1795386356.8794043,
-    "ast_hash": "c7eb897816409dbfccac9a57064e707f",
+    "mtime": 1795697943.533784,
+    "seen": 1795697954.2293591,
+    "ast_hash": "ca767ee5d271b107236761010edbe160",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interfaces/Modes de jeu et interfaces.md": {
@@ -2274,9 +2268,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Joueur/Cam\u00e9ra.md": {
-    "mtime": 1795465947.392122,
-    "seen": 1795465971.4067397,
-    "ast_hash": "3cc1c47f6af103cddb3a352f293e8a5d",
+    "mtime": 1795700635.8421926,
+    "seen": 1795700645.1272295,
+    "ast_hash": "4ee98ee8b515edebacf2497cd6553186",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Joueur/D\u00e9placement du joueur.md": {
@@ -2310,21 +2304,21 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Cycle jour et nuit.md": {
-    "mtime": 1795391125.2376812,
-    "seen": 1795391163.7581575,
-    "ast_hash": "d47dc2b84946b2f12fbea07004844a15",
+    "mtime": 1795697859.7799358,
+    "seen": 1795697887.957559,
+    "ast_hash": "58c18ec62dba210239a2d4849e479f6b",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Objets du d\u00e9cor.md": {
-    "mtime": 1795386301.7256792,
-    "seen": 1795386356.8794346,
-    "ast_hash": "aa652374348a7d4722788750a4ebb1eb",
+    "mtime": 1795541644.9721124,
+    "seen": 1795541666.1856225,
+    "ast_hash": "e612fedf6570b9c573b1b648e122d1d9",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Terrain proc\u00e9dural.md": {
-    "mtime": 1795466835.0517964,
-    "seen": 1795466845.0533311,
-    "ast_hash": "ce1e04e54f7f95a8d0c55889fdf8362f",
+    "mtime": 1795541644.9726293,
+    "seen": 1795541666.1856241,
+    "ast_hash": "892c9bfc6fde195ed1649aa87eeb43da",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/\u00c9nergie/Appareils \u00e9lectriques.md": {
@@ -2388,9 +2382,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/00 - Index Instructions.md": {
-    "mtime": 1795432914.5099976,
-    "seen": 1795432941.3556094,
-    "ast_hash": "234146dd518178cbaae4534f98ba5fe3",
+    "mtime": 1795544683.0347502,
+    "seen": 1795544707.0576117,
+    "ast_hash": "de8313e74f11b7e410749e6e5042057d",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/00 - Index Pipeline 3D.md": {
@@ -2448,9 +2442,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/09 - Textures.md": {
-    "mtime": 1795478277.2131138,
-    "seen": 1795478326.1656542,
-    "ast_hash": "7b438dce0dc50c68cee32f4d56aa5d54",
+    "mtime": 1795606858.7154267,
+    "seen": 1795606871.5097046,
+    "ast_hash": "c760581954ace1210755601a7b8c37eb",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/10 - Mod\u00e9lisation Blender.md": {
@@ -2466,9 +2460,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/12 - Import Unity.md": {
-    "mtime": 1795478263.191592,
-    "seen": 1795478326.1656585,
-    "ast_hash": "287db63748ca350cb75dfb18c6248cf7",
+    "mtime": 1795740457.488694,
+    "seen": 1795740703.1251235,
+    "ast_hash": "2742db1b2d60ccc21f981361e7299c3c",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/13 - Animations Blender.md": {
@@ -2490,15 +2484,15 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/16 - Erreurs \u00e0 ne pas refaire.md": {
-    "mtime": 1795451805.881592,
-    "seen": 1795451823.4631114,
-    "ast_hash": "ca151fda5fe3859a08123c99577b8519",
+    "mtime": 1795740457.625878,
+    "seen": 1795740703.1251361,
+    "ast_hash": "f965a9ccfb96645a628d97971757b63d",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Pipeline 3D/17 - Scripts de r\u00e9f\u00e9rence.md": {
-    "mtime": 1795455010.6988602,
-    "seen": 1795455018.2449932,
-    "ast_hash": "227564d831bb604fa19c3e2997a5d6d4",
+    "mtime": 1795718168.2191916,
+    "seen": 1795718180.110143,
+    "ast_hash": "feb22783d94fd9fab55b779853db6e83",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/00 - Index Code.md": {
@@ -2508,9 +2502,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/01 - Organisation des dossiers.md": {
-    "mtime": 1795478234.4683836,
-    "seen": 1795478326.1656268,
-    "ast_hash": "85792af9174ed6756f767e4a91cb0c39",
+    "mtime": 1795541644.9751947,
+    "seen": 1795541666.1858044,
+    "ast_hash": "8286d05fece378b45956a139c301fc8d",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/02 - Conventions de code.md": {
@@ -2526,9 +2520,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/04 - Rendre un objet sauvegardable.md": {
-    "mtime": 1795388571.4442554,
-    "seen": 1795388607.8324656,
-    "ast_hash": "16c6afebb1f252601dec2a0e38023f99",
+    "mtime": 1795480839.2189596,
+    "seen": 1795480866.0457895,
+    "ast_hash": "760bfceb12b59c4849191cb091539ce3",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/05 - Ajouter un item.md": {
@@ -2574,9 +2568,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Environment/WeatherSystem.cs": {
-    "mtime": 1795390912.7172234,
-    "seen": 1795391163.7578647,
-    "ast_hash": "04c00a7f5894a6190ef28d65d9d98e8c",
+    "mtime": 1795718879.006675,
+    "seen": 1795721497.9738772,
+    "ast_hash": "62ad00ceeb0088829ac467a3fbdb3f4a",
     "semantic_hash": ""
   },
   "obsidian/A faire/F66 - Chutes de m\u00e9t\u00e9orites.md": {
@@ -2586,9 +2580,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/M\u00e9t\u00e9o.md": {
-    "mtime": 1795391110.1904824,
-    "seen": 1795391163.758159,
-    "ast_hash": "e24a8f4ab046a535fae1fde518fd3d75",
+    "mtime": 1795730613.740341,
+    "seen": 1795730650.2717838,
+    "ast_hash": "89788df5f64d79e71c2913e280b39909",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/\u00c9nergie/\u00c9olienne.md": {
@@ -2622,9 +2616,9 @@
     "semantic_hash": ""
   },
   "obsidian/Game Design/00 - Index Game Design.md": {
-    "mtime": 1795432883.982575,
-    "seen": 1795432941.3555825,
-    "ast_hash": "c656919377d82e9de2364ef51a8f79bb",
+    "mtime": 1795520969.2830956,
+    "seen": 1795520978.631619,
+    "ast_hash": "041a2e1687d72db8bb9b538aa2d52bf2",
     "semantic_hash": ""
   },
   "obsidian/Game Design/Colonie/Base de d\u00f4mes.md": {
@@ -2706,15 +2700,15 @@
     "semantic_hash": ""
   },
   "obsidian/Game Design/Monde/La plan\u00e8te.md": {
-    "mtime": 1795432858.7373023,
-    "seen": 1795432941.3556006,
-    "ast_hash": "3972cb0ad2cb506e4c0f8f2d9652647c",
+    "mtime": 1795519846.949548,
+    "seen": 1795519859.7003312,
+    "ast_hash": "6ac6d9cf1405c715cc29ff8f86ce7368",
     "semantic_hash": ""
   },
   "obsidian/Game Design/Monde/Paysages de la plan\u00e8te.md": {
-    "mtime": 1795432858.8491735,
-    "seen": 1795432941.355602,
-    "ast_hash": "2608c5b9c12dcb7785f7c640fd47c90a",
+    "mtime": 1795519846.949548,
+    "seen": 1795519859.7003329,
+    "ast_hash": "06c61d93d25a987d863850e24ddd178f",
     "semantic_hash": ""
   },
   "obsidian/Game Design/Monde/Vie ancienne de la plan\u00e8te.md": {
@@ -2748,9 +2742,9 @@
     "semantic_hash": ""
   },
   "obsidian/Projet/00 - Index du projet.md": {
-    "mtime": 1795432884.083514,
-    "seen": 1795432941.3556526,
-    "ast_hash": "b573d18278e9881034fef3c605fd2e73",
+    "mtime": 1795544683.0347502,
+    "seen": 1795544707.0577278,
+    "ast_hash": "1ae88ed6e5699b29254e0427b974ad39",
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/Energy/Drill.cs": {
@@ -2838,9 +2832,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/TerrainPreview.cs": {
-    "mtime": 1795462533.3750117,
-    "seen": 1795462588.361849,
-    "ast_hash": "1d4b86247baf15a8cac30b36bdb6ffb2",
+    "mtime": 1795541593.1806118,
+    "seen": 1795541666.185331,
+    "ast_hash": "aecb2d109e2965b278c22102edaeeb4a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainNoise.cs": {
@@ -2850,26 +2844,26 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainShape.cs": {
-    "mtime": 1795461184.3040917,
-    "seen": 1795461392.1213877,
-    "ast_hash": "e69c71a450891503755c2f71815b5e16",
+    "mtime": 1795541022.1875591,
+    "seen": 1795541358.945575,
+    "ast_hash": "12c2f5867509532755ed969aa4bcd6ca",
     "semantic_hash": ""
   },
   "obsidian/A faire/F67 - \u00c9l\u00e9ments naturels 3D.md": {
-    "mtime": 1795478299.4255753,
-    "seen": 1795478326.1653557,
-    "ast_hash": "02e555711c29548329a0fe34aa649a86",
+    "mtime": 1795606858.594232,
+    "seen": 1795606871.5093505,
+    "ast_hash": "24c4d79b775e3a01aba550ee8883e7ac",
     "semantic_hash": ""
   },
   "obsidian/A faire/R22 - Refonte de la g\u00e9n\u00e9ration du terrain.md": {
-    "mtime": 1795463101.781121,
-    "seen": 1795463109.904619,
-    "ast_hash": "46c9bbfe4cf04eccab19fcd6ffb648b2",
+    "mtime": 1795541644.9767015,
+    "seen": 1795541666.1855283,
+    "ast_hash": "fa4161c36d25e063da7bb6a2942fe8a1",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainCraters.cs": {
-    "mtime": 1795461171.7182877,
-    "seen": 1795461392.121374,
+    "mtime": 1795540973.505328,
+    "seen": 1795541358.9455569,
     "ast_hash": "6b4eed35b19be63681ba744887e88f80",
     "semantic_hash": ""
   },
@@ -2880,8 +2874,8 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainDryRivers.cs": {
-    "mtime": 1795461171.619789,
-    "seen": 1795461392.1213765,
+    "mtime": 1795540973.506328,
+    "seen": 1795541358.9455597,
     "ast_hash": "04f526bdedabdb18492f0690d159f370",
     "semantic_hash": ""
   },
@@ -2898,14 +2892,14 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainPlateaus.cs": {
-    "mtime": 1795463077.9609582,
-    "seen": 1795463109.9045084,
+    "mtime": 1795540973.5075476,
+    "seen": 1795541358.9455638,
     "ast_hash": "69bb99a96031a32d495451f4a77efcfc",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainRegions.cs": {
-    "mtime": 1795461171.115548,
-    "seen": 1795461392.1213813,
+    "mtime": 1795540973.5075476,
+    "seen": 1795541358.9455652,
     "ast_hash": "4c0d7f0bd44e874dc8ccc5a82190e029",
     "semantic_hash": ""
   },
@@ -2916,8 +2910,8 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainPoint.cs": {
-    "mtime": 1795461113.4671705,
-    "seen": 1795461392.1213856,
+    "mtime": 1795540973.5085535,
+    "seen": 1795541358.9455724,
     "ast_hash": "b7291461222e078dc563ef009e6b4835",
     "semantic_hash": ""
   },
@@ -2928,21 +2922,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainShapeSettings.cs": {
-    "mtime": 1795461853.0199258,
-    "seen": 1795461980.1586833,
-    "ast_hash": "6dddeb133c42e767a9c6a2de609d0003",
+    "mtime": 1795541015.617227,
+    "seen": 1795541358.945576,
+    "ast_hash": "817c0525bc865771ca7445c5edec23fd",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/ChunkManager.cs": {
-    "mtime": 1795466704.8735886,
-    "seen": 1795466845.0531113,
-    "ast_hash": "82894bd7c733d1a3adf83059918b3beb",
-    "semantic_hash": ""
-  },
-  "Assets/Scripts/Utilities/Terrain/EnvironmentSpawner.cs": {
-    "mtime": 1794842870.498592,
-    "seen": 1795462083.1928885,
-    "ast_hash": "2948cdbbe88f234653d3aac1dbc9dbec",
+    "mtime": 1795541085.0089772,
+    "seen": 1795541358.9455554,
+    "ast_hash": "858f8fd774d5aaed4a2ee9e57644f768",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainGenerator.cs": {
@@ -2958,9 +2946,9 @@
     "semantic_hash": ""
   },
   "ArtPipeline/Blender/rk_build.py": {
-    "mtime": 1795478191.6738815,
-    "seen": 1795478326.164684,
-    "ast_hash": "a01e983014723403993d1232b81d18b2",
+    "mtime": 1795610679.2693684,
+    "seen": 1795611004.3246415,
+    "ast_hash": "ed77b2056a346b6d4cd685e179d91523",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Deposits/Deposit_Coal/Deposit_Coal_BaseColor.png": {
@@ -3072,147 +3060,147 @@
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_01_BaseColor.png": {
-    "mtime": 1795473486.463313,
-    "seen": 1795478326.1657887,
-    "ast_hash": "38b3342e5fef62aad75a8a14de022df7",
+    "mtime": 1795715565.2577772,
+    "seen": 1795718180.1103568,
+    "ast_hash": "71c59583a3c071c626e24b21707f49dd",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_01_MetallicSmoothness.png": {
-    "mtime": 1795473487.0183299,
-    "seen": 1795478326.1657898,
-    "ast_hash": "5450e7b74df75ef78acd3acca8bec521",
+    "mtime": 1795715565.8464966,
+    "seen": 1795718180.1103585,
+    "ast_hash": "d9c7f1f085b14b006ce3fc45ef0b9f1e",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_01_Normal.png": {
-    "mtime": 1795473486.7876594,
-    "seen": 1795478326.1657913,
-    "ast_hash": "2df46fcd2d064d29740de18852986fb6",
+    "mtime": 1795715565.60524,
+    "seen": 1795718180.11036,
+    "ast_hash": "2fc24d130aaef97d60004fbe559f0d29",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_02_BaseColor.png": {
-    "mtime": 1795473566.6063354,
-    "seen": 1795478326.1657925,
-    "ast_hash": "f9eaf8392557b91bf48911f947f29c49",
+    "mtime": 1795715664.6404538,
+    "seen": 1795718180.110361,
+    "ast_hash": "0cf27aa60d69c84707d4fb224f4a2eb9",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_02_MetallicSmoothness.png": {
-    "mtime": 1795473567.8321404,
-    "seen": 1795478326.1657934,
-    "ast_hash": "2a5f711e361f796be62900bf1a01234b",
+    "mtime": 1795715665.2486215,
+    "seen": 1795718180.1103625,
+    "ast_hash": "87f7498cd285016270975062f76a37f1",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Arch/Rock_Arch_02_Normal.png": {
-    "mtime": 1795473567.4049816,
-    "seen": 1795478326.1657948,
-    "ast_hash": "c638fe7e8386d718efd303007ed85ba5",
+    "mtime": 1795715664.9853096,
+    "seen": 1795718180.110364,
+    "ast_hash": "1a8a2c56f9398321542f5c86586425bc",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Balanced/Rock_Balanced_01_BaseColor.png": {
-    "mtime": 1795473846.9994526,
-    "seen": 1795478326.1657958,
-    "ast_hash": "1b37dbf588cca5bc104da9f408051676",
+    "mtime": 1795715882.9704123,
+    "seen": 1795718180.1103654,
+    "ast_hash": "d99b79488d2f11e0aea09c9805da3e60",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Balanced/Rock_Balanced_01_MetallicSmoothness.png": {
-    "mtime": 1795473847.9608586,
-    "seen": 1795478326.1657972,
-    "ast_hash": "3311c19cccd4ecad77b090bcc630989e",
+    "mtime": 1795715883.655921,
+    "seen": 1795718180.1103668,
+    "ast_hash": "700827d56b8fdc3bceae47e6c0447cc2",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Balanced/Rock_Balanced_01_Normal.png": {
-    "mtime": 1795473847.6274638,
-    "seen": 1795478326.1657984,
-    "ast_hash": "53b99afd0f022cafd4874330b1ba0b9c",
+    "mtime": 1795715883.3889937,
+    "seen": 1795718180.1103683,
+    "ast_hash": "c8db8e006c8066ce1c93fc6708cec12e",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_01_BaseColor.png": {
-    "mtime": 1795476262.1938088,
-    "seen": 1795478326.1657996,
-    "ast_hash": "f15dac792e02f4c93bfc28d0c3141ddc",
+    "mtime": 1795714925.4391983,
+    "seen": 1795715048.367817,
+    "ast_hash": "65a2265cfecefbb09eaf0c01467b6085",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_01_MetallicSmoothness.png": {
-    "mtime": 1795476263.3609247,
-    "seen": 1795478326.1658008,
-    "ast_hash": "2db2245f3dbdaeee5aea8098d8be718b",
+    "mtime": 1795714926.5536857,
+    "seen": 1795715048.3678193,
+    "ast_hash": "88867db475b5207bd73204e5c83282d3",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_01_Normal.png": {
-    "mtime": 1795476262.6976583,
-    "seen": 1795478326.165802,
-    "ast_hash": "7ebfcd44652958788af10ee60a73568b",
+    "mtime": 1795714925.954172,
+    "seen": 1795715048.3678215,
+    "ast_hash": "e16c500ef928f22d608f50a426ea35ac",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_02_BaseColor.png": {
-    "mtime": 1795476359.3649478,
-    "seen": 1795478326.1658032,
-    "ast_hash": "364b3db1fc1c35d30788821a78876b9f",
+    "mtime": 1795714990.332459,
+    "seen": 1795715048.3678238,
+    "ast_hash": "ddcb66af302cb16889370f554045a844",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_02_MetallicSmoothness.png": {
-    "mtime": 1795476360.4935143,
-    "seen": 1795478326.1658046,
-    "ast_hash": "0e0989c593a0689dc25e0f3e5e37f4d6",
+    "mtime": 1795714991.4196272,
+    "seen": 1795715048.3678267,
+    "ast_hash": "7a1ae11847fdb9b1e57da5b477f9c638",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Butte/Rock_Butte_02_Normal.png": {
-    "mtime": 1795476360.0460484,
-    "seen": 1795478326.1658056,
-    "ast_hash": "a75cac7bd8ffd4f61b2e3ebc93b8ca8b",
+    "mtime": 1795714990.9821377,
+    "seen": 1795715048.367829,
+    "ast_hash": "536dce725d5a61114bb0d59f60e674d1",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_01_BaseColor.png": {
-    "mtime": 1795476686.5282302,
-    "seen": 1795478326.1658068,
-    "ast_hash": "840a2a4fcea67deed162c07ff7c9c082",
+    "mtime": 1795714718.5423088,
+    "seen": 1795715048.3678641,
+    "ast_hash": "2942d07bf88e561883a7169aba85328f",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_01_MetallicSmoothness.png": {
-    "mtime": 1795476687.2770636,
-    "seen": 1795478326.1658082,
-    "ast_hash": "946d16f26ce26251dac95d472f34c047",
+    "mtime": 1795714719.1029906,
+    "seen": 1795715048.3678665,
+    "ast_hash": "2447df61522718155a10ecaead841d2e",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_01_Normal.png": {
-    "mtime": 1795476686.9507968,
-    "seen": 1795478326.1658092,
-    "ast_hash": "5efa3f50d25dde4c53a870c8803dcb6d",
+    "mtime": 1795714718.8610625,
+    "seen": 1795715048.367869,
+    "ast_hash": "c36381e5ab33c7887f80533bc6334c73",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_02_BaseColor.png": {
-    "mtime": 1795476816.6489284,
-    "seen": 1795478326.16581,
-    "ast_hash": "447a1d0332ed73bb7d1a1068ac67a53e",
+    "mtime": 1795714786.4138708,
+    "seen": 1795715048.367871,
+    "ast_hash": "5be22a598449394a94bf28a0b3ebf20a",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_02_MetallicSmoothness.png": {
-    "mtime": 1795476817.4712648,
-    "seen": 1795478326.1658115,
-    "ast_hash": "b2fcd99c523db88b47b36fe716ad12ad",
+    "mtime": 1795714787.0135894,
+    "seen": 1795715048.3678732,
+    "ast_hash": "9b4c1d6f325b719091793051f03bec52",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_02_Normal.png": {
-    "mtime": 1795476817.1540797,
-    "seen": 1795478326.1658127,
-    "ast_hash": "3eb5628aaa5fc0b2d5df787688e1a348",
+    "mtime": 1795714786.7640877,
+    "seen": 1795715048.3678756,
+    "ast_hash": "70fc561c4f005748f7d50992ae296aa8",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_03_BaseColor.png": {
-    "mtime": 1795476929.5497005,
-    "seen": 1795478326.165814,
-    "ast_hash": "a3f96ea62a3767bcdbe4bfbc6edb6d0e",
+    "mtime": 1795714861.0790038,
+    "seen": 1795715048.367878,
+    "ast_hash": "cd3689e0d7e49ed056bc14415c5e26a4",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_03_MetallicSmoothness.png": {
-    "mtime": 1795476930.306467,
-    "seen": 1795478326.165815,
-    "ast_hash": "2c26c105a0578aab24d6427db116da70",
+    "mtime": 1795714862.470723,
+    "seen": 1795715048.3678799,
+    "ast_hash": "f1b9b116edac5dc74ecd41e63ad5267b",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Cliff/Rock_Cliff_03_Normal.png": {
-    "mtime": 1795476929.9592443,
-    "seen": 1795478326.1658163,
-    "ast_hash": "d9adeff4c4b1aeee22b6f4dae7b53107",
+    "mtime": 1795714861.7903986,
+    "seen": 1795715048.3678827,
+    "ast_hash": "0b6420a0035a4e7ec2b548625054658f",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Detail/Rock_Detail_Albedo.png": {
@@ -3228,183 +3216,147 @@
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_01_BaseColor.png": {
-    "mtime": 1795477064.5064611,
-    "seen": 1795478326.1658201,
-    "ast_hash": "77e5ec93656cb38956d0a4879b116471",
+    "mtime": 1795714482.2339504,
+    "seen": 1795715048.3679678,
+    "ast_hash": "54849d7561fd10bf2c46b9d5603cabed",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_01_MetallicSmoothness.png": {
-    "mtime": 1795477065.4370677,
-    "seen": 1795478326.1658216,
-    "ast_hash": "4be2c62e826c39cee26a5b50887f01f6",
+    "mtime": 1795714483.0013092,
+    "seen": 1795715048.36797,
+    "ast_hash": "3b1c1310b8454312ca0dfe99118f5b2a",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_01_Normal.png": {
-    "mtime": 1795477064.959125,
-    "seen": 1795478326.1658227,
-    "ast_hash": "dfa6f36ba1e0c0a801fa01ac5a173a85",
+    "mtime": 1795714482.6706002,
+    "seen": 1795715048.3679724,
+    "ast_hash": "e549e8579d760ec2a8f2e5c0ec219703",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_02_BaseColor.png": {
-    "mtime": 1795477172.5787199,
-    "seen": 1795478326.1658237,
-    "ast_hash": "598380d48f11ace8c27c217c62eeb958",
+    "mtime": 1795714565.5591843,
+    "seen": 1795715048.367975,
+    "ast_hash": "b715b90d1ea1d01671e2af1d80b1799f",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_02_MetallicSmoothness.png": {
-    "mtime": 1795477173.2242534,
-    "seen": 1795478326.1658251,
-    "ast_hash": "f4d2fa4f84a67d8ac8158e7db52db726",
+    "mtime": 1795714566.7383645,
+    "seen": 1795715048.3679771,
+    "ast_hash": "99a37414423f6820aabe5421a72fc5cc",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_02_Normal.png": {
-    "mtime": 1795477172.9437392,
-    "seen": 1795478326.165826,
-    "ast_hash": "8d55f72f1a2b55e143ea6a5ad54f2991",
+    "mtime": 1795714566.2035477,
+    "seen": 1795715048.3679798,
+    "ast_hash": "fa8bb1e7f724697d328e5b9062a72701",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_03_BaseColor.png": {
-    "mtime": 1795477284.1469655,
-    "seen": 1795478326.1658273,
-    "ast_hash": "91ba70d0bf07d6416be34ca47c5bd0b8",
+    "mtime": 1795714652.1007597,
+    "seen": 1795715048.3679821,
+    "ast_hash": "4f3020731b73d3be9586aa1623843722",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_03_MetallicSmoothness.png": {
-    "mtime": 1795477285.174945,
-    "seen": 1795478326.165829,
-    "ast_hash": "95ee731cc5894d038455947d6be0f073",
+    "mtime": 1795714652.6709814,
+    "seen": 1795715048.3679843,
+    "ast_hash": "1d8b192e683df0920d5e2028df508018",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Giant/Rock_Giant_03_Normal.png": {
-    "mtime": 1795477284.6035557,
-    "seen": 1795478326.1658309,
-    "ast_hash": "eea8aab07f53f0da7803db56e372d968",
+    "mtime": 1795714652.4263582,
+    "seen": 1795715048.3679867,
+    "ast_hash": "b3fdc041e11ba9ee865c6abd9dcc30f8",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_01_BaseColor.png": {
-    "mtime": 1795473652.9494865,
-    "seen": 1795478326.1658328,
-    "ast_hash": "1474915a4671717c55570036d1632b9d",
+    "mtime": 1795715339.8457513,
+    "seen": 1795718180.1104865,
+    "ast_hash": "6b7f4ab6dd46418e9a83901337f47aac",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_01_MetallicSmoothness.png": {
-    "mtime": 1795473653.8562775,
-    "seen": 1795478326.1658344,
-    "ast_hash": "456edac400d917d40f820dc77f681940",
+    "mtime": 1795715340.5250099,
+    "seen": 1795718180.1104877,
+    "ast_hash": "813136ce424d0ef100505f65654ee4ea",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_01_Normal.png": {
-    "mtime": 1795473653.564281,
-    "seen": 1795478326.1658368,
-    "ast_hash": "6495389580ed2469692b8e048d103990",
+    "mtime": 1795715340.2600014,
+    "seen": 1795718180.1104894,
+    "ast_hash": "4f84d9e7bd7d2af1d6e1c4b8a67f033a",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_02_BaseColor.png": {
-    "mtime": 1795473748.0985658,
-    "seen": 1795478326.1658385,
-    "ast_hash": "fdf2c361ac91de3ddf90f964186b1337",
+    "mtime": 1795715460.09644,
+    "seen": 1795718180.1104908,
+    "ast_hash": "84f1a9a54a8c5498bfdb5ba8ffc7349c",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_02_MetallicSmoothness.png": {
-    "mtime": 1795473749.2704742,
-    "seen": 1795478326.1658401,
-    "ast_hash": "1be5ce27d81ed777169f109e43dbb522",
+    "mtime": 1795715460.7405999,
+    "seen": 1795718180.1104925,
+    "ast_hash": "e3974436a402237c23546fe878936d60",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Hoodoo/Rock_Hoodoo_02_Normal.png": {
-    "mtime": 1795473748.7652278,
-    "seen": 1795478326.1658413,
-    "ast_hash": "875f732cfbee24175cb84071f9f913d3",
+    "mtime": 1795715460.477491,
+    "seen": 1795718180.1104937,
+    "ast_hash": "a6c1f4e2ee55a068f85c066532defbb1",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_01_BaseColor.png": {
-    "mtime": 1795473216.0658064,
-    "seen": 1795478326.1658425,
-    "ast_hash": "58904489c31f1329543724d557b16c3f",
+    "mtime": 1795717936.7730575,
+    "seen": 1795718180.110495,
+    "ast_hash": "3f09115653121f0590a08530939b4a34",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_01_MetallicSmoothness.png": {
-    "mtime": 1795473217.2587943,
-    "seen": 1795478326.1658437,
-    "ast_hash": "2bd18d3167b3eb04f904ecc418ea9bcf",
+    "mtime": 1795717937.3880327,
+    "seen": 1795718180.1104965,
+    "ast_hash": "124b70fc69fc35c09981568f56eda789",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_01_Normal.png": {
-    "mtime": 1795473216.9452138,
-    "seen": 1795478326.165845,
-    "ast_hash": "f6fbd58e048dde4dd7ca08f3a0fc1941",
+    "mtime": 1795717937.1458914,
+    "seen": 1795718180.110498,
+    "ast_hash": "03bade19ec896f64e92a170ce89287cb",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_02_BaseColor.png": {
-    "mtime": 1795473305.034153,
-    "seen": 1795478326.165846,
-    "ast_hash": "2c2edf05db1ae23d6c94c1bede57c147",
+    "mtime": 1795715103.9276338,
+    "seen": 1795718180.1104994,
+    "ast_hash": "7105f983e89d29c112a853706efb3c5d",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_02_MetallicSmoothness.png": {
-    "mtime": 1795473306.340379,
-    "seen": 1795478326.165847,
-    "ast_hash": "77228f50eddd530f864097da7fc787a9",
+    "mtime": 1795715104.902295,
+    "seen": 1795718180.1105006,
+    "ast_hash": "030c08c271814afb8a9b849bb994ed3b",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_02_Normal.png": {
-    "mtime": 1795473305.872661,
-    "seen": 1795478326.1658483,
-    "ast_hash": "4c658d6eda88118cbac76f135b47a33a",
+    "mtime": 1795715104.5780864,
+    "seen": 1795718180.1105022,
+    "ast_hash": "8ab8fe62d7fc8dc3a66943da96e2cf21",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_03_BaseColor.png": {
-    "mtime": 1795473399.9241948,
-    "seen": 1795478326.1658494,
-    "ast_hash": "5119b5bdba42c467898959bf9d82511b",
+    "mtime": 1795715214.0744877,
+    "seen": 1795718180.1105034,
+    "ast_hash": "0e19b650f4483afe68b494b130282c1e",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_03_MetallicSmoothness.png": {
-    "mtime": 1795473400.672827,
-    "seen": 1795478326.1658506,
-    "ast_hash": "bd2fd16146839f0a9e792fc5c80df452",
+    "mtime": 1795715215.2717154,
+    "seen": 1795718180.1105046,
+    "ast_hash": "648bfacc6cb5774095cd12674045768d",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Large/Rock_Large_03_Normal.png": {
-    "mtime": 1795473400.3711839,
-    "seen": 1795478326.1658518,
-    "ast_hash": "071dfb664520a79582ba055c86fb52be",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_01_BaseColor.png": {
-    "mtime": 1795476050.8058665,
-    "seen": 1795478326.165853,
-    "ast_hash": "479e29ba67f577ab48176af33e9479dc",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_01_MetallicSmoothness.png": {
-    "mtime": 1795476051.8435502,
-    "seen": 1795478326.1658542,
-    "ast_hash": "93f85f0d11a6a7a519d323c48ef3101f",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_01_Normal.png": {
-    "mtime": 1795476051.3153389,
-    "seen": 1795478326.1658554,
-    "ast_hash": "b80a082444e32a61058a7e29bfd27242",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_02_BaseColor.png": {
-    "mtime": 1795476166.047152,
-    "seen": 1795478326.1658568,
-    "ast_hash": "8de1306f8008bc10b13e096a85ac50e1",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_02_MetallicSmoothness.png": {
-    "mtime": 1795476167.4533641,
-    "seen": 1795478326.1658578,
-    "ast_hash": "f598ac772efd630305f243b683512f6b",
-    "semantic_hash": ""
-  },
-  "Assets/Resources/Models/Nature/Rock_Ledge/Rock_Ledge_02_Normal.png": {
-    "mtime": 1795476166.8533752,
-    "seen": 1795478326.165859,
-    "ast_hash": "145ded09a7c32b36c86ee35193dee60a",
+    "mtime": 1795715214.9137156,
+    "seen": 1795718180.110506,
+    "ast_hash": "54266a8742aee0335d55144edc5da49c",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Medium/Rock_Medium_01_BaseColor.png": {
@@ -3606,21 +3558,1083 @@
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Spire/Rock_Spire_01_BaseColor.png": {
-    "mtime": 1795473931.4167461,
-    "seen": 1795478326.1658986,
-    "ast_hash": "f05939127d7019f5ff78fb33a8015bd3",
+    "mtime": 1795715767.5688717,
+    "seen": 1795718180.1106038,
+    "ast_hash": "6eef74905e76fb16d65b985a05e9759e",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Spire/Rock_Spire_01_MetallicSmoothness.png": {
-    "mtime": 1795473932.7903032,
-    "seen": 1795478326.1658998,
-    "ast_hash": "87847841ef9580651779a656d499b696",
+    "mtime": 1795715768.1785357,
+    "seen": 1795718180.1106052,
+    "ast_hash": "b0ce2d1ec3546fe8816791f39ce981ba",
     "semantic_hash": ""
   },
   "Assets/Resources/Models/Nature/Rock_Spire/Rock_Spire_01_Normal.png": {
-    "mtime": 1795473932.264122,
-    "seen": 1795478326.1659007,
-    "ast_hash": "0165290cba41c3962eeeb72e4466485d",
+    "mtime": 1795715767.934237,
+    "seen": 1795718180.110607,
+    "ast_hash": "05e0057bf22534229c0e0872efe8cc22",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Biomes/TerrainBiome.cs": {
+    "mtime": 1795541085.0099862,
+    "seen": 1795541358.9455526,
+    "ast_hash": "84a58e294f9e7f9b415c41afe5fcd063",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Biomes/TerrainBiomes.cs": {
+    "mtime": 1795541014.785597,
+    "seen": 1795541358.945554,
+    "ast_hash": "860a80c5dc934e523881f60e4ae2c3e8",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/PickupSpawner.cs": {
+    "mtime": 1795479785.3957741,
+    "seen": 1795480866.0454879,
+    "ast_hash": "7dbc44462fb90d811b9525d5040e4fb7",
+    "semantic_hash": ""
+  },
+  "obsidian/Fonctionnalit\u00e9s/Monde/Biomes du relief.md": {
+    "mtime": 1795697859.943681,
+    "seen": 1795697887.9575562,
+    "ast_hash": "3c888ae13edbda51e7b0fc14238caea2",
+    "semantic_hash": ""
+  },
+  "obsidian/A faire/F69 - Habiller le paysage.md": {
+    "mtime": 1795698589.8773606,
+    "seen": 1795698608.0686836,
+    "ast_hash": "cbd786701e3d1e4c7492437baa327d20",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/00 - Index G\u00e9n\u00e9ration du monde.md": {
+    "mtime": 1795542165.6598425,
+    "seen": 1795542176.3855014,
+    "ast_hash": "7b394976f1f39a59434774eac29248d1",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/00 - Index Biomes.md": {
+    "mtime": 1795541672.983216,
+    "seen": 1795541689.627973,
+    "ast_hash": "fc886e509e22b31fcbaecb13ade80aca",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Basalte et lave.md": {
+    "mtime": 1795520969.2130456,
+    "seen": 1795520978.6316447,
+    "ast_hash": "bb7c1d2987f34d076c76132ae1e2d845",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Canyons.md": {
+    "mtime": 1795540169.6442263,
+    "seen": 1795540188.7265003,
+    "ast_hash": "03b0240498c5e5e7d06721df5a762842",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Collines.md": {
+    "mtime": 1795520969.2115018,
+    "seen": 1795520978.6316476,
+    "ast_hash": "9b1c65f1fbe4dd2f766d6a6c42bfdf21",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Dunes.md": {
+    "mtime": 1795520969.2130456,
+    "seen": 1795520978.6316488,
+    "ast_hash": "e4846858141582f2a74605fdb3bfd301",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Falaises.md": {
+    "mtime": 1795541644.977727,
+    "seen": 1795541666.1856804,
+    "ast_hash": "9277f825f478a03e30a6a80807210058",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Lits secs.md": {
+    "mtime": 1795520969.2130456,
+    "seen": 1795520978.6316516,
+    "ast_hash": "e380cead75ec2ffe4b80cf8ba498e5d2",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Pi\u00e9mont.md": {
+    "mtime": 1795520969.2115018,
+    "seen": 1795520978.631653,
+    "ast_hash": "c1a8788381d20eb3a567271fb254380a",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Plaines.md": {
+    "mtime": 1795544683.0357575,
+    "seen": 1795544707.0574126,
+    "ast_hash": "7b15292ee505a260308e25ad14df7f23",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Plateaux.md": {
+    "mtime": 1795520969.2115018,
+    "seen": 1795520978.6316557,
+    "ast_hash": "b77088962398a88a1a1e73bbeee3011b",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Rebords de crat\u00e8res.md": {
+    "mtime": 1795520969.2130456,
+    "seen": 1795520978.631657,
+    "ast_hash": "29f23cb7e057bbdedcc91fe048527597",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Sols.md": {
+    "mtime": 1795520969.2109444,
+    "seen": 1795520978.6316586,
+    "ast_hash": "dc2df962e840c47a51b62daab1cc6d5b",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Biomes/Biome - Talus.md": {
+    "mtime": 1795520969.2115018,
+    "seen": 1795520978.6316597,
+    "ast_hash": "0d5c4eb777603f798b0dfec61e7541c0",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Principes de la g\u00e9n\u00e9ration du monde.md": {
+    "mtime": 1795544683.0347502,
+    "seen": 1795544707.057456,
+    "ast_hash": "f6aea7395751730df1aa56d67f352072",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/00 - Index Reliefs.md": {
+    "mtime": 1795541644.9808676,
+    "seen": 1795541666.1857116,
+    "ast_hash": "6d808e489d03c278bf5ac10b0f36038f",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Canyons.md": {
+    "mtime": 1795541644.9808676,
+    "seen": 1795541666.185713,
+    "ast_hash": "4e95de5f2656a0b9ce6f440fdb04d9a7",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Coul\u00e9es de basalte.md": {
+    "mtime": 1795520969.2168708,
+    "seen": 1795520978.6316657,
+    "ast_hash": "c498104f4bf48f88b631f3e8d96ccfff",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Crat\u00e8res.md": {
+    "mtime": 1795520969.2168708,
+    "seen": 1795520978.6316671,
+    "ast_hash": "e1cb4dfc1dc16bbb35e7df5f2d72b232",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Dunes et \u00e9tendues de sable.md": {
+    "mtime": 1795520969.2153652,
+    "seen": 1795520978.6316686,
+    "ast_hash": "a926df3f814493fb7cfce54b500841dc",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Grandes r\u00e9gions.md": {
+    "mtime": 1795520969.2143645,
+    "seen": 1795520978.63167,
+    "ast_hash": "e2b1a7aeedb5043e28062324283a7bff",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Lacs secs.md": {
+    "mtime": 1795520969.2153652,
+    "seen": 1795520978.6316712,
+    "ast_hash": "406c6db7320530167028d45348dd691d",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Mesas, buttes et aiguilles.md": {
+    "mtime": 1795540169.6442263,
+    "seen": 1795540188.7265453,
+    "ast_hash": "e6f4c27257805c02caf92610d0394f97",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Plaines et collines.md": {
+    "mtime": 1795520969.2143645,
+    "seen": 1795520978.631674,
+    "ast_hash": "19b4330b5e89fb4c5cc29fb8da728ba0",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Plateaux et escarpements.md": {
+    "mtime": 1795541644.9798465,
+    "seen": 1795541666.1857262,
+    "ast_hash": "22b1ec4616d345bb57fc0a0f33cf30a0",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Rivi\u00e8res s\u00e8ches.md": {
+    "mtime": 1795520969.2163653,
+    "seen": 1795520978.6316772,
+    "ast_hash": "b96a45d825cce544c5031ab446b50414",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Reliefs/Relief - Volcans.md": {
+    "mtime": 1795520969.2168708,
+    "seen": 1795520978.6316788,
+    "ast_hash": "a220ee00b45e449c82186175d656f466",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/00 - Index Ressources.md": {
+    "mtime": 1795520989.286079,
+    "seen": 1795520995.910787,
+    "ast_hash": "5d053928a8243cf1784d118e8a4a92ab",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Cailloux ramassables.md": {
+    "mtime": 1795520969.224797,
+    "seen": 1795520978.6316812,
+    "ast_hash": "e1c6f0923d206e63a96774fded519869",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - D\u00e9bris.md": {
+    "mtime": 1795520969.225808,
+    "seen": 1795520978.6316829,
+    "ast_hash": "7bafa11bed935d05b5fb7751d818f080",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Fossiles.md": {
+    "mtime": 1795520969.226313,
+    "seen": 1795520978.6316843,
+    "ast_hash": "2e7ca32285268fa115d362fa67ae970c",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Gisements de minerais.md": {
+    "mtime": 1795520969.224797,
+    "seen": 1795520978.6316857,
+    "ast_hash": "d9eb7ddee0606578152d50b80b7282ca",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Glace d'eau.md": {
+    "mtime": 1795520969.224797,
+    "seen": 1795520978.6316872,
+    "ast_hash": "954f70d786a101d4c91abafeb8c08901",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Plantes.md": {
+    "mtime": 1795520969.225808,
+    "seen": 1795520978.6316886,
+    "ast_hash": "dd695cf1abdb4cbc7d5642cb1df3df90",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Roches et \u00e9chantillons.md": {
+    "mtime": 1795520969.226313,
+    "seen": 1795520978.63169,
+    "ast_hash": "54cede059f44f0e6211bf1158ac61975",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Ressources/Ressource - Traces de vie ancienne.md": {
+    "mtime": 1795520969.226313,
+    "seen": 1795520978.6316915,
+    "ast_hash": "013c26ab47756deb2a87f2c98179a891",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/00 - Index Roches.md": {
+    "mtime": 1795541644.9808676,
+    "seen": 1795541666.1857476,
+    "ast_hash": "2f229c12a8eb0614d5ffe7d34f11e5f2",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Affleurements et dalles.md": {
+    "mtime": 1795541644.983384,
+    "seen": 1795541666.1857495,
+    "ast_hash": "ca0d711711aa009ac9491c9dfe047781",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Aiguilles.md": {
+    "mtime": 1795541644.9823694,
+    "seen": 1795541666.1857507,
+    "ast_hash": "91c67a856bd784d523b0b68eb072ea35",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Arches.md": {
+    "mtime": 1795541644.9823694,
+    "seen": 1795541666.1857524,
+    "ast_hash": "4149b15a836ca34a6348c55d073dff16",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Chemin\u00e9es de f\u00e9e.md": {
+    "mtime": 1795541644.9823694,
+    "seen": 1795541666.185754,
+    "ast_hash": "0424d3e27b91c893e65d964443c6ac41",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Corniches et surplombs.md": {
+    "mtime": 1795520969.2194066,
+    "seen": 1795520978.6317,
+    "ast_hash": "2bfc29fb0d79c7345fc2ce1f7f03bfdd",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Cro\u00fbtes de sel et dessiccation.md": {
+    "mtime": 1795520969.2210603,
+    "seen": 1795520978.6317012,
+    "ast_hash": "459c8fcf5fd94efaa5f825da69fda745",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Fragments de m\u00e9t\u00e9orite.md": {
+    "mtime": 1795520969.2205338,
+    "seen": 1795520978.631703,
+    "ast_hash": "627dd505d052313969878c81aa6997bb",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Galets de rivi\u00e8re.md": {
+    "mtime": 1795520969.2194066,
+    "seen": 1795520978.6317043,
+    "ast_hash": "90a1367a327194ade38e244a8bdc0110",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Lave fig\u00e9e.md": {
+    "mtime": 1795520969.2205338,
+    "seen": 1795520978.6317058,
+    "ast_hash": "fc229d99815e771d176b4d4771577693",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Orgues de basalte.md": {
+    "mtime": 1795520969.2205338,
+    "seen": 1795520978.6317072,
+    "ast_hash": "82073ed9ce898a1d991967a62decf9fb",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Pistes d'habillage.md": {
+    "mtime": 1795520969.2210603,
+    "seen": 1795520978.6317086,
+    "ast_hash": "e0a9d0fce774f0e4f8d7c8e81ef05cd9",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Rochers de basalte.md": {
+    "mtime": 1795520969.2194066,
+    "seen": 1795520978.6317103,
+    "ast_hash": "43d3bb4d875f4b1bf4dfe90914235e9e",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - Rochers et blocs.md": {
+    "mtime": 1795541644.9818623,
+    "seen": 1795541666.18577,
+    "ast_hash": "60fc57d2151bb0080bc817657e1d2b9d",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Roches/Roche - \u00c9boulis.md": {
+    "mtime": 1795541644.9818623,
+    "seen": 1795541666.1857717,
+    "ast_hash": "1437803aba2e03c876bf3a22d1d1e1fd",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Souterrain/00 - Index Souterrain.md": {
+    "mtime": 1795520989.3058467,
+    "seen": 1795520995.910834,
+    "ast_hash": "9b9d8e742a1f9658fe2a2b4f2b10528a",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Souterrain/Souterrain - Crevasses.md": {
+    "mtime": 1795520969.2210603,
+    "seen": 1795520978.6317163,
+    "ast_hash": "717920d783a344c97d592ed5a7e42861",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Souterrain/Souterrain - Grottes.md": {
+    "mtime": 1795520969.2210603,
+    "seen": 1795520978.631718,
+    "ast_hash": "69964ae7a7726de8723c380820b808ee",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Souterrain/Souterrain - Poches de glace.md": {
+    "mtime": 1795520969.2222855,
+    "seen": 1795520978.6317334,
+    "ast_hash": "dec5d57d6cc426fd4822818da8ee697e",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/00 - Index Structures.md": {
+    "mtime": 1795520989.3129158,
+    "seen": 1795520995.9108417,
+    "ast_hash": "c94572d46dc76a6a3d3291aa0641f99a",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/Structure - Capsule de d\u00e9part.md": {
+    "mtime": 1795520969.2227905,
+    "seen": 1795520978.6317365,
+    "ast_hash": "df82aa0510e09418962a959a74989dfa",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/Structure - Capsules des colons.md": {
+    "mtime": 1795520969.2227905,
+    "seen": 1795520978.6317382,
+    "ast_hash": "004808cb1407fee16278487da5ab6b73",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/Structure - Ruines.md": {
+    "mtime": 1795520969.2237968,
+    "seen": 1795520978.6317394,
+    "ast_hash": "350cd8a884a6479d2d7952b9e871b44d",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/Structure - Sites d'impact r\u00e9cents.md": {
+    "mtime": 1795520969.2237968,
+    "seen": 1795520978.6317406,
+    "ast_hash": "92ee30f7dec1f8d8f00bafabc719d0fa",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Structures/Structure - \u00c9paves.md": {
+    "mtime": 1795520969.2237968,
+    "seen": 1795520978.6317422,
+    "ast_hash": "92e994278be30696cfe62dfc1d6173e4",
+    "semantic_hash": ""
+  },
+  "obsidian/A faire/R23 - G\u00e9n\u00e9ration par grands biomes.md": {
+    "mtime": 1795541652.9966688,
+    "seen": 1795541666.1855304,
+    "ast_hash": "56d37c08c94b60c9c197d67b9ce310a9",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/00 - Index Grands biomes.md": {
+    "mtime": 1795541644.9798465,
+    "seen": 1795541666.1856933,
+    "ast_hash": "f29ba1aafd04d2436890b6c2aed79672",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Badlands.md": {
+    "mtime": 1795538554.1438034,
+    "seen": 1795538605.3211946,
+    "ast_hash": "c87930c0e9da37ff577206b159b7467c",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Canyons.md": {
+    "mtime": 1795541644.9787338,
+    "seen": 1795541666.185697,
+    "ast_hash": "59a3043c71bf8381d663d53f557d2bae",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Champs de crat\u00e8res.md": {
+    "mtime": 1795538554.1438034,
+    "seen": 1795538605.3211997,
+    "ast_hash": "f51628cf73fe76541f6031f8a1c48e05",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Champs volcaniques.md": {
+    "mtime": 1795538554.1438034,
+    "seen": 1795538605.3212023,
+    "ast_hash": "97d84b6aeac6c04fc69166a1d5a4569e",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Erg.md": {
+    "mtime": 1795538554.133598,
+    "seen": 1795538605.3212047,
+    "ast_hash": "cccfc31e33d1c6ede84812acd6cd2714",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Escarpements.md": {
+    "mtime": 1795541644.9798465,
+    "seen": 1795541666.1857045,
+    "ast_hash": "28ce8772e63922804f4f144f56b1087b",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Lacs sal\u00e9s.md": {
+    "mtime": 1795538554.142805,
+    "seen": 1795538605.32121,
+    "ast_hash": "7d9d984371477476b7e9d75ca226dd92",
+    "semantic_hash": ""
+  },
+  "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/Grand biome - Plaines de rouille.md": {
+    "mtime": 1795538554.1325877,
+    "seen": 1795538605.3212125,
+    "ast_hash": "7d4224587f7797267f58a05f9f29f1f5",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/00 - Index G\u00e9n\u00e9ration du terrain.md": {
+    "mtime": 1795698589.2806282,
+    "seen": 1795698608.0689917,
+    "ast_hash": "a1803893189eb1bb5e0be21981a7983d",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/01 - Relief de base.md": {
+    "mtime": 1795544683.0247684,
+    "seen": 1795544707.0576527,
+    "ast_hash": "671688765ed2dd1ae8ede2cced9e3fc6",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/02 - Cartes d'analyse du relief.md": {
+    "mtime": 1795544683.0247684,
+    "seen": 1795544707.0576553,
+    "ast_hash": "35d7b9ae774d30cc1aec399e97cdb02a",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/03 - Kit de rochers modulaires.md": {
+    "mtime": 1795698590.0553682,
+    "seen": 1795698608.0689971,
+    "ast_hash": "3361c649755d15e8b4855db77d78fcd4",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/04 - Placement des rochers.md": {
+    "mtime": 1795698589.4988582,
+    "seen": 1795698608.0689983,
+    "ast_hash": "1767b346b903799fc125828aed6e8cc8",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/05 - Shaders de fusion des rochers.md": {
+    "mtime": 1795699253.5178783,
+    "seen": 1795699273.3918362,
+    "ast_hash": "b99db0f71732c303d35c61822f047ec3",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/06 - Talus et \u00e9boulis.md": {
+    "mtime": 1795698589.6893058,
+    "seen": 1795698608.0690017,
+    "ast_hash": "f74bd34f6c0ae5f5220f5774876e080f",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Block/Rock_Block_01_BaseColor.png": {
+    "mtime": 1795554284.7708752,
+    "seen": 1795554494.680712,
+    "ast_hash": "9921cba0329e20185cd941daeee25fbc",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Block/Rock_Block_01_MetallicSmoothness.png": {
+    "mtime": 1795554285.61544,
+    "seen": 1795554494.6807134,
+    "ast_hash": "49a399dff2b0e103638b5a6f7053ec6a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Block/Rock_Block_01_Normal.png": {
+    "mtime": 1795554285.2373884,
+    "seen": 1795554494.6807148,
+    "ast_hash": "71d034cfcdb3284a7425e179cb5c0fb5",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Blender/rk_assembly.py": {
+    "mtime": 1795610679.6036055,
+    "seen": 1795611004.3246367,
+    "ast_hash": "43d341a5a03173ec80e6384287abfdec",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_01_BaseColor.png": {
+    "mtime": 1795605937.4973843,
+    "seen": 1795606018.6677895,
+    "ast_hash": "6a423d55abc4b9641da0d7987ada21c1",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_01_MetallicSmoothness.png": {
+    "mtime": 1795605938.5268648,
+    "seen": 1795606018.6677911,
+    "ast_hash": "e0cc97dc3164af3d8eb7a5c24d75993b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_01_Normal.png": {
+    "mtime": 1795605937.971128,
+    "seen": 1795606018.667792,
+    "ast_hash": "34ef0ae3df9d867e19e94d2774d65833",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Face/Rock_Face_01_BaseColor.png": {
+    "mtime": 1795605609.8756926,
+    "seen": 1795606018.6678092,
+    "ast_hash": "0ad1289a23c6ec7e24a06728680c67ec",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Face/Rock_Face_01_MetallicSmoothness.png": {
+    "mtime": 1795605610.5399032,
+    "seen": 1795606018.6678107,
+    "ast_hash": "a48b7ba943a90052c6c6df26fd71ff2a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Face/Rock_Face_01_Normal.png": {
+    "mtime": 1795605610.2650945,
+    "seen": 1795606018.6678116,
+    "ast_hash": "dba773dab7179bd718e97cfb6519336d",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Massif/Rock_Massif_01_BaseColor.png": {
+    "mtime": 1795555135.6946707,
+    "seen": 1795606018.667852,
+    "ast_hash": "2155896493ae597cfea7de4f8373ede5",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Massif/Rock_Massif_01_MetallicSmoothness.png": {
+    "mtime": 1795555136.2230058,
+    "seen": 1795606018.6678536,
+    "ast_hash": "2c08acd2673c3a0691a9ea0bfffd9c19",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Massif/Rock_Massif_01_Normal.png": {
+    "mtime": 1795555135.9751706,
+    "seen": 1795606018.6678545,
+    "ast_hash": "ea7e87ad15a0410f928d1d5b3324690b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_02_BaseColor.png": {
+    "mtime": 1795606650.0646808,
+    "seen": 1795606871.5098324,
+    "ast_hash": "1c28abb20b8b2a1065122d8e013a3b4d",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_02_MetallicSmoothness.png": {
+    "mtime": 1795606651.3683188,
+    "seen": 1795606871.509834,
+    "ast_hash": "01792ac0d697513e6300253c90078047",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_02_Normal.png": {
+    "mtime": 1795606650.8106222,
+    "seen": 1795606871.509835,
+    "ast_hash": "e2d9686a136914d0c6203fab82df1497",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_03_BaseColor.png": {
+    "mtime": 1795606747.821093,
+    "seen": 1795606871.509836,
+    "ast_hash": "a78c697c6bb1058a786588f929ccb3b7",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_03_MetallicSmoothness.png": {
+    "mtime": 1795606749.0228014,
+    "seen": 1795606871.509837,
+    "ast_hash": "554261360506bc4bf7abdae7c78937c8",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_03_Normal.png": {
+    "mtime": 1795606748.6091802,
+    "seen": 1795606871.5098379,
+    "ast_hash": "ddec967eafef044b607a766a44e832b2",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_04_BaseColor.png": {
+    "mtime": 1795606843.7964177,
+    "seen": 1795606871.509839,
+    "ast_hash": "3fcf5508c33632f3c45fbad6dba34091",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_04_MetallicSmoothness.png": {
+    "mtime": 1795606845.07904,
+    "seen": 1795606871.50984,
+    "ast_hash": "e82cd4bf37909081e1d1465fa1697930",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Chalk/Rock_Chalk_04_Normal.png": {
+    "mtime": 1795606844.4746485,
+    "seen": 1795606871.5098414,
+    "ast_hash": "9a99cc64e591d81655927ecf0ed64f71",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Blender/rk_batch.py": {
+    "mtime": 1795607660.439288,
+    "seen": 1795609018.736354,
+    "ast_hash": "b24976d0f84843d91e139121a8746410",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_01_BaseColor.png": {
+    "mtime": 1795608142.2645772,
+    "seen": 1795609018.7377667,
+    "ast_hash": "d0229caefddec3ea335769695d52f91b",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_01_MetallicSmoothness.png": {
+    "mtime": 1795608143.8964224,
+    "seen": 1795609018.7377682,
+    "ast_hash": "7cd93f246962d3ee1347cb5cc866832f",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_01_Normal.png": {
+    "mtime": 1795608143.2623708,
+    "seen": 1795609018.7377694,
+    "ast_hash": "c6facbcb6a6d66bd0b0ec90b33af80b6",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_02_BaseColor.png": {
+    "mtime": 1795608194.4547603,
+    "seen": 1795609018.7377708,
+    "ast_hash": "1f7f938daa90b14312eec50307bdd0e4",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_02_MetallicSmoothness.png": {
+    "mtime": 1795608194.9641347,
+    "seen": 1795609018.737772,
+    "ast_hash": "9becc6eedb57c4ace6e757e5d21fd833",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_02_Normal.png": {
+    "mtime": 1795608194.730167,
+    "seen": 1795609018.737773,
+    "ast_hash": "e0778b6886223d73a49317c1a26244eb",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_03_BaseColor.png": {
+    "mtime": 1795608296.9543195,
+    "seen": 1795609018.7377746,
+    "ast_hash": "e584478b668f0b6b3ac9f73e6a035e5a",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_03_MetallicSmoothness.png": {
+    "mtime": 1795608298.7617593,
+    "seen": 1795609018.7377756,
+    "ast_hash": "bdb363a61fddea82bad0dda8921d0b0e",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Column/Rock_Column_03_Normal.png": {
+    "mtime": 1795608298.0371473,
+    "seen": 1795609018.737777,
+    "ast_hash": "de7097e87aa0f21aa683ffa8cf161de2",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_01_BaseColor.png": {
+    "mtime": 1795608622.7495122,
+    "seen": 1795609018.7378256,
+    "ast_hash": "1493b38458f07553d587c77dac18fa71",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_01_MetallicSmoothness.png": {
+    "mtime": 1795608624.169446,
+    "seen": 1795609018.7378268,
+    "ast_hash": "4070866317c030249e9f7d8e1f77fc09",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_01_Normal.png": {
+    "mtime": 1795608623.6100063,
+    "seen": 1795609018.737828,
+    "ast_hash": "ab096ca770afb18c420e89dc304b8ac7",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_02_BaseColor.png": {
+    "mtime": 1795608694.869359,
+    "seen": 1795609018.7378292,
+    "ast_hash": "1baadbdd7cc9bdcaf80a69a7e8d56880",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_02_MetallicSmoothness.png": {
+    "mtime": 1795608696.1392627,
+    "seen": 1795609018.7378302,
+    "ast_hash": "0d8114b43d8a8fbf34cd34a0aa589c36",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Layered/Rock_Layered_02_Normal.png": {
+    "mtime": 1795608695.404617,
+    "seen": 1795609018.7378316,
+    "ast_hash": "37e4098ecdf29a6df5655835ccafc5ad",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_01_BaseColor.png": {
+    "mtime": 1795608378.2721906,
+    "seen": 1795609018.7378411,
+    "ast_hash": "bf49b6eb1c5275c11b33efba03099e75",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_01_MetallicSmoothness.png": {
+    "mtime": 1795608379.439834,
+    "seen": 1795609018.7378423,
+    "ast_hash": "23ff0881b2fcf0932f1336e73f9091c7",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_01_Normal.png": {
+    "mtime": 1795608378.8950272,
+    "seen": 1795609018.7378438,
+    "ast_hash": "f9aaaedea6243b9208f6c8e1ca003606",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_02_BaseColor.png": {
+    "mtime": 1795608478.1994648,
+    "seen": 1795609018.7378447,
+    "ast_hash": "21427fed43074f28ad3d3948e09edac3",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_02_MetallicSmoothness.png": {
+    "mtime": 1795608479.537599,
+    "seen": 1795609018.737846,
+    "ast_hash": "3e981b63cfc8c182377b5c54900a182e",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_02_Normal.png": {
+    "mtime": 1795608479.021775,
+    "seen": 1795609018.7378473,
+    "ast_hash": "859b53dd4e9668060f963bc0a06e3130",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_03_BaseColor.png": {
+    "mtime": 1795608566.6369069,
+    "seen": 1795609018.7378485,
+    "ast_hash": "fa7d5b97d6653f62e4e67444312e2895",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_03_MetallicSmoothness.png": {
+    "mtime": 1795608568.2050817,
+    "seen": 1795609018.7378497,
+    "ast_hash": "492a69cda64c42e6c91cb8ee2dff2a15",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Limestone/Rock_Limestone_03_Normal.png": {
+    "mtime": 1795608567.5051572,
+    "seen": 1795609018.737851,
+    "ast_hash": "361602216de6a101a1e0fb9e01da20c0",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_01_BaseColor.png": {
+    "mtime": 1795607790.736976,
+    "seen": 1795609018.7378776,
+    "ast_hash": "95a79bf533c6f224c2a6b633b1034e43",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_01_MetallicSmoothness.png": {
+    "mtime": 1795607792.2232068,
+    "seen": 1795609018.7378786,
+    "ast_hash": "c8faae30c18c3a2cfe9d56bbbc9d8782",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_01_Normal.png": {
+    "mtime": 1795607791.6671827,
+    "seen": 1795609018.7378798,
+    "ast_hash": "467fa2656cc2cfac59f5c7a9e79d8d33",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_02_BaseColor.png": {
+    "mtime": 1795607929.4803646,
+    "seen": 1795609018.7378812,
+    "ast_hash": "48f7f53975859c50106d57e10b9389c5",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_02_MetallicSmoothness.png": {
+    "mtime": 1795607931.02685,
+    "seen": 1795609018.7378821,
+    "ast_hash": "5a715324d983ff3892ba04ff04cc54ec",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_02_Normal.png": {
+    "mtime": 1795607930.3056633,
+    "seen": 1795609018.7378833,
+    "ast_hash": "2b72dc1e832c4e2c6ef1a319555f4b4c",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_03_BaseColor.png": {
+    "mtime": 1795608056.0377364,
+    "seen": 1795609018.7378848,
+    "ast_hash": "4ab9e59000370323ef3e30201119c392",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_03_MetallicSmoothness.png": {
+    "mtime": 1795608057.2841752,
+    "seen": 1795609018.7378857,
+    "ast_hash": "2125b7233c5f53f4ed8fdb2aaed59480",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Sandstone/Rock_Sandstone_03_Normal.png": {
+    "mtime": 1795608056.8533554,
+    "seen": 1795609018.737887,
+    "ast_hash": "4cfc0c2ab168df6deae2af992157d95d",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_01_BaseColor.png": {
+    "mtime": 1795713910.7251787,
+    "seen": 1795715048.3679144,
+    "ast_hash": "9e697cef2be5c36fe7b75f96a7ce7403",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_01_MetallicSmoothness.png": {
+    "mtime": 1795713911.7168612,
+    "seen": 1795715048.3679173,
+    "ast_hash": "9bb70c5ab267eecdfde00720a68fd6c0",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_01_Normal.png": {
+    "mtime": 1795713911.2641268,
+    "seen": 1795715048.36792,
+    "ast_hash": "fc6eb7f791d570e603f4d60286392a27",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_02_BaseColor.png": {
+    "mtime": 1795713996.01299,
+    "seen": 1795715048.3679225,
+    "ast_hash": "a411b194f206dcd868b8919398dade04",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_02_MetallicSmoothness.png": {
+    "mtime": 1795713997.0986083,
+    "seen": 1795715048.367925,
+    "ast_hash": "975d1aa365c838b60aab06c228bb37ea",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_02_Normal.png": {
+    "mtime": 1795713996.6819067,
+    "seen": 1795715048.3679273,
+    "ast_hash": "2280f482b239dedf7ab1bb6541342dc5",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_03_BaseColor.png": {
+    "mtime": 1795714077.8934617,
+    "seen": 1795715048.36793,
+    "ast_hash": "b1d2ce609020b8ca59427bd5767f82dd",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_03_MetallicSmoothness.png": {
+    "mtime": 1795714079.0139024,
+    "seen": 1795715048.3679318,
+    "ast_hash": "e1e2af08eb6f80ddd8843b1230edcb85",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_03_Normal.png": {
+    "mtime": 1795714078.5010896,
+    "seen": 1795715048.3679342,
+    "ast_hash": "569c48dc58347578e447cddd4c62db4c",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_04_BaseColor.png": {
+    "mtime": 1795714188.5137985,
+    "seen": 1795715048.3679368,
+    "ast_hash": "7e3cccc7512d149c9fec8cc24c3a1280",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_04_MetallicSmoothness.png": {
+    "mtime": 1795714189.442142,
+    "seen": 1795715048.367939,
+    "ast_hash": "34ef62dd3470e5ef7c5f75e0e7d3009e",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_04_Normal.png": {
+    "mtime": 1795714189.0927434,
+    "seen": 1795715048.3679414,
+    "ast_hash": "990fdc7a59fc036276074415ec03ab41",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_05_BaseColor.png": {
+    "mtime": 1795714283.6236336,
+    "seen": 1795715048.3679442,
+    "ast_hash": "6babf98b9f6d78305891f8fd3a1f9697",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_05_MetallicSmoothness.png": {
+    "mtime": 1795714284.6931803,
+    "seen": 1795715048.3679464,
+    "ast_hash": "239c3276eeb3367ac3498b290fca6719",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_05_Normal.png": {
+    "mtime": 1795714284.122217,
+    "seen": 1795715048.3679488,
+    "ast_hash": "ec69189022c1a96a6aafcecce685f5b8",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_06_BaseColor.png": {
+    "mtime": 1795714385.4893734,
+    "seen": 1795715048.3679514,
+    "ast_hash": "0c01468a60d15bbd8308b269a712aa45",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_06_MetallicSmoothness.png": {
+    "mtime": 1795714386.1684668,
+    "seen": 1795715048.367954,
+    "ast_hash": "6295c3aba1300ef0e3269f488e0f8c54",
+    "semantic_hash": ""
+  },
+  "Assets/Resources/Models/Nature/Rock_Eroded/Rock_Eroded_06_Normal.png": {
+    "mtime": 1795714385.8774874,
+    "seen": 1795715048.3679564,
+    "ast_hash": "7d891c2fa04b826125f95efaf83abb2f",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Behaviours/Environment/BiomeAtmosphere.cs": {
+    "mtime": 1795697904.558207,
+    "seen": 1795697954.229028,
+    "ast_hash": "b704101456ec60cd3d3d68ee61b9e5c2",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Behaviours/Environment/SceneBiome.cs": {
+    "mtime": 1795697680.5566003,
+    "seen": 1795697887.9572575,
+    "ast_hash": "dd3a266e6a702c650d48916b3d8ad7e9",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Biomes/BiomeAtmosphereSettings.cs": {
+    "mtime": 1795697716.9668798,
+    "seen": 1795697887.9573586,
+    "ast_hash": "0eb5c50f4267cd14774c807107119d2c",
+    "semantic_hash": ""
+  },
+  "obsidian/Fonctionnalit\u00e9s/Monde/Atmosph\u00e8re des biomes.md": {
+    "mtime": 1795697859.119746,
+    "seen": 1795697887.9575546,
+    "ast_hash": "41c9ad8bfb4b7f71f477d111f4c0ddeb",
+    "semantic_hash": ""
+  },
+  "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/07 - Habillage des falaises.md": {
+    "mtime": 1795698577.1669712,
+    "seen": 1795698608.0690038,
+    "ast_hash": "26985a807b234e7d26821a159a579a7d",
+    "semantic_hash": ""
+  },
+  "Assets/Terrain/Ground_RockWall_Albedo.png": {
+    "mtime": 1795698201.3434298,
+    "seen": 1795698608.0693521,
+    "ast_hash": "010a39cc79436f32b9c123b2cda3f7f8",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/RockGroundBlend.cs": {
+    "mtime": 1795699768.1498015,
+    "seen": 1795700209.0716593,
+    "ast_hash": "b8252b922c6fa32fadb2f3c6e0f40173",
+    "semantic_hash": ""
+  },
+  "obsidian/A faire/F71 - Fusion des rochers dans le jeu.md": {
+    "mtime": 1795739340.58255,
+    "seen": 1795739488.3359282,
+    "ast_hash": "5b416bd3b89cd8cc3ba2444ccdd771fe",
+    "semantic_hash": ""
+  },
+  "obsidian/Fonctionnalit\u00e9s/Monde/Rendu des rochers.md": {
+    "mtime": 1795740439.6379442,
+    "seen": 1795740449.1025314,
+    "ast_hash": "3b61eea981d6034c70e2ace5645013b0",
+    "semantic_hash": ""
+  },
+  "Assets/Materials/Tests/RockWorldBlend/Dust_Puff.png": {
+    "mtime": 1795699923.4438317,
+    "seen": 1795700209.0720901,
+    "ast_hash": "af5a526f351916ad48f87471b121b50d",
+    "semantic_hash": ""
+  },
+  "Assets/Materials/Tests/RockWorldBlend/Rock_Tafoni_Height.png": {
+    "mtime": 1795699504.1565502,
+    "seen": 1795700209.0720918,
+    "ast_hash": "6c8a2348e28474d7be2732edc36b15bc",
+    "semantic_hash": ""
+  },
+  "Assets/Materials/Tests/RockWorldBlend/Rock_Tafoni_Normal.png": {
+    "mtime": 1795699504.1718128,
+    "seen": 1795700209.072093,
+    "ast_hash": "297199dcfe822d545a7eac3417250ed4",
+    "semantic_hash": ""
+  },
+  "ArtPipeline/Blender/rk_tafoni.py": {
+    "mtime": 1795713792.3667364,
+    "seen": 1795715048.3661075,
+    "ast_hash": "c3f5b00794f277e6c2f4314b7b4629f7",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/GlobalDepthAuto.cs": {
+    "mtime": 1795711160.4108548,
+    "seen": 1795712907.9169755,
+    "ast_hash": "2b07358dec26b50e1b33ef780e3239d0",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Behaviours/Environment/DustCloudWind.cs": {
+    "mtime": 1795724431.190139,
+    "seen": 1795730650.2711854,
+    "ast_hash": "74de3f5fe54812294d2e08fced7e84d3",
+    "semantic_hash": ""
+  },
+  "Assets/Particles/DustCloud_Sheet.png": {
+    "mtime": 1795714314.6752782,
+    "seen": 1795715048.3677347,
+    "ast_hash": "a3e80e0002fe97fda07633b9a56df6a3",
+    "semantic_hash": ""
+  },
+  "Assets/Materials/Tests/RockWorldBlend/Sand_Grain_Albedo.png": {
+    "mtime": 1795723012.8728757,
+    "seen": 1795723616.25531,
+    "ast_hash": "3b945fb6ec1a645c4026c7f11d351980",
+    "semantic_hash": ""
+  },
+  "Assets/Materials/Tests/RockWorldBlend/Sand_Grain_Normal.png": {
+    "mtime": 1795723013.0257914,
+    "seen": 1795723616.2553117,
+    "ast_hash": "9d97fb5cc4afbeadf70fc9d78fe6653c",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Debug/FPSCounter.cs": {
+    "mtime": 1795726935.533953,
+    "seen": 1795730650.2712917,
+    "ast_hash": "bf5e5089c8293c1ed540638921c63808",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Debug/TestSupplyChest.cs": {
+    "mtime": 1795740643.4527292,
+    "seen": 1795740703.1240454,
+    "ast_hash": "155ffa03677042d8d053c420a55d3b72",
     "semantic_hash": ""
   }
 }

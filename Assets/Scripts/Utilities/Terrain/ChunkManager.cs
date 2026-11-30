@@ -307,6 +307,15 @@ public class ChunkManager : MonoBehaviour
         return shape != null ? shape.Sample(x, z).height : 0f;
     }
 
+    // Biome of the generated relief at a world position (false before Start). The flattenings are not included
+    public bool TryGetBiomeAt(float x, float z, out TerrainBiome biome)
+    {
+        biome = TerrainBiome.Plains;
+        if (shape == null) return false;
+        biome = shape.BiomeAt(x, z);
+        return true;
+    }
+
     public Vector2Int GetChunkPositionFor(Vector3 position)
     {
         return new Vector2Int(

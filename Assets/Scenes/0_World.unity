@@ -156,6 +156,7 @@ MonoBehaviour:
   toReplaceConfig:
   - {fileID: 4657979389139924249}
   - {fileID: 1910000002}
+  shapeSettings: {fileID: 0}
 --- !u!4 &564563550
 Transform:
   m_ObjectHideFlags: 0
@@ -310,6 +311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1144709284}
   - component: {fileID: 1144709283}
+  - component: {fileID: 1144709285}
   m_Layer: 0
   m_Name: Weather
   m_TagString: Untagged
@@ -374,6 +376,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1144709285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144709282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b98a34ac08d264989861be9b7a3da6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeAtmosphere
+  settings: {fileID: 11400000, guid: 8768a42cd224eca4484c393eea6b354b, type: 2}
+  sampleInterval: 0.5
+  biomeHere: 0
 --- !u!1 &1863405063
 GameObject:
   m_ObjectHideFlags: 0

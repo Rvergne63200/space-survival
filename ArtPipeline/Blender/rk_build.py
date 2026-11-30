@@ -80,6 +80,93 @@ MODELS = {
     # overhangs : a hard top layer sticking out over a hollow carved under it (rock shelter)
     "Rock_Ledge_01":  dict(GIANT, kind="ledge", seed=1301, unit=2.5, strata=0.35, sink=1.0, tris=16000,
                            width=14, height=7, depth=6, cap=1.6, over=3.0, hollow=2.5, smooth=5, lump=1.2),
+    # ---- cliff kit (Instructions/Génération du terrain, 2026-11-24) : large fractured blocks, interesting from every
+    # side ("6-sided"), rotated on the 3 axes and half sunk into the slopes by the generation. No strata in the model
+    # (bands=False : the strata come from a world-space shader), no baked dust (rotation), origin at the centre.
+    "Rock_Block_01":  dict(GIANT, kind="block", seed=1404, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, size=(12.0, 9.0, 8.0), layers=(4, 6), chips=0, smooth=1, lump=0.35, pits=0.25),
+    # cliff massif : pillars that stand out and gullies that recede, several metres deep, on a back mass that goes into
+    # the slope ; shared beds (the same layers in every pillar), ledges sticking out. Origin = ground at the front of the
+    # back mass, front = -Y (Unity +Z), buried by "sink". Never a flat wall.
+    "Rock_Massif_01": dict(GIANT, kind="massif", seed=1501, unit=3.5, strata=0.0, bands=False, sink=2.0, tris=24000,
+                           width=24.0, height=20.0, depth=12.0, pillars=3, smooth=1, lump=0.35, pits=0.25),
+    # cliff face : one tall near-vertical face (no steps), columns between vertical joints standing out or receding,
+    # deep clefts, shared beds with ledge lines, slight batter, uneven skyline. Origin = ground at the foot, front = -Y.
+    "Rock_Face_01":   dict(GIANT, kind="face", seed=1701, unit=3.5, strata=0.0, bands=False, sink=2.0, tris=30000,
+                           hp_verts=800000, width=30.0, height=26.0, depth=9.0, batter=0.06, smooth=1, lump=0.35, pits=0.25),
+    # chalk cliff chunk (Normandy) : mega-asset of the cliff kit, assembled by the generation (rotated, scaled 0.5-3,
+    # overlapping, half sunk in the heightmap cliff). Large flat fracture faces, vertical flutes, origin at the centre.
+    "Rock_Chalk_01":  dict(GIANT, kind="chalk", seed=1801, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=18000, size=(12.0, 9.0, 15.0), smooth=1, lump=0.25, pits=0.12, flutes=0.03),
+    # large face : one tall flat front (-Y) over the whole piece, the step mass behind it, few oblique breaks
+    "Rock_Chalk_02":  dict(GIANT, kind="chalk", seed=1802, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, size=(16.0, 8.0, 20.0), smooth=1, lump=0.25, pits=0.12, flutes=0.03,
+                           variant=dict(fixed=[((0, -1, 0.03), 0.85)], obliques=(1, 3), second="back")),
+    # corner : two flat faces (-Y and -X) meeting on a vertical edge, the edge points to (-1, -1)
+    "Rock_Chalk_03":  dict(GIANT, kind="chalk", seed=1803, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=18000, size=(12.0, 12.0, 18.0), smooth=1, lump=0.25, pits=0.12, flutes=0.03,
+                           variant=dict(fixed=[((0, -1, 0.03), 0.8), ((-1, 0, 0.03), 0.8)], obliques=(1, 3), second="back")),
+    # top rim : wide and low, flat top, the front leaning out over its foot (overhang), no step mass
+    "Rock_Chalk_04":  dict(GIANT, kind="chalk", seed=1804, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=16000, size=(18.0, 11.0, 7.0), smooth=1, lump=0.25, pits=0.12, flutes=0.03,
+                           variant=dict(fixed=[((0, 0, 1), 0.95), ((0, -1, -0.3), 0.88)], obliques=(1, 3), second="none")),
+    # ---- other cliff kits (2026-11-25), same method as the chalk : mega-blocks assembled by the generation
+    # massive sandstone (Zion) : rounded monoliths, smooth bulging faces, few far-apart joints
+    "Rock_Sandstone_01": dict(GIANT, kind="chalk", seed=1901, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=18000, size=(14.0, 12.0, 18.0), smooth=2, lump=0.6, pits=0.2, round=0.9,
+                           variant=dict(obliques=(1, 3))),
+    "Rock_Sandstone_02": dict(GIANT, kind="chalk", seed=1902, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, size=(18.0, 10.0, 22.0), smooth=2, lump=0.6, pits=0.2, round=0.9,
+                           variant=dict(fixed=[((0, -1, 0.05), 0.9)], obliques=(1, 2), second="back")),
+    "Rock_Sandstone_03": dict(GIANT, kind="chalk", seed=1903, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=16000, size=(20.0, 14.0, 10.0), smooth=2, lump=0.6, pits=0.2, round=1.4,
+                           variant=dict(obliques=(0, 2), second="none")),
+    # castellated columns (Charyn) : clusters of pillars, a face of pillars on a back mass, a lone tower
+    "Rock_Column_01": dict(GIANT, kind="columns", seed=2001, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, width=12.0, height=20.0, depth=7.0, count=(4, 5), smooth=1, lump=0.3, pits=0.15),
+    "Rock_Column_02": dict(GIANT, kind="columns", seed=2002, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=22000, width=18.0, height=22.0, depth=8.0, count=(5, 7), back=True, smooth=1, lump=0.3, pits=0.15),
+    "Rock_Column_03": dict(GIANT, kind="columns", seed=2003, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=14000, width=5.0, height=18.0, depth=5.0, count=(1, 2), smooth=1, lump=0.3, pits=0.15),
+    # bedded limestone (Grand Canyon rim) : thick hard beds, few chips, a top bed overhanging
+    "Rock_Limestone_01": dict(GIANT, kind="block", seed=2101, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=18000, size=(14.0, 11.0, 12.0), layers=(2, 3), chips=0, smooth=1, lump=0.3, pits=0.2),
+    "Rock_Limestone_02": dict(GIANT, kind="block", seed=2102, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, size=(16.0, 9.0, 16.0), layers=(3, 4), chips=0, smooth=1, lump=0.3, pits=0.2),
+    "Rock_Limestone_03": dict(GIANT, kind="block", seed=2103, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=16000, size=(18.0, 12.0, 7.0), layers=(2, 2), chips=0, top_jut=(1.12, 1.22),
+                           smooth=1, lump=0.3, pits=0.2),
+    # thin-bedded flaking sandstone (with Rock_Block_01) : many thin slabs, a tall face, a low rim
+    "Rock_Layered_01": dict(GIANT, kind="block", seed=2201, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=20000, size=(15.0, 9.0, 18.0), layers=(8, 11), chips=0, smooth=1, lump=0.35, pits=0.25),
+    "Rock_Layered_02": dict(GIANT, kind="block", seed=2202, unit=3.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=16000, size=(16.0, 11.0, 6.0), layers=(4, 5), chips=0, top_jut=(1.05, 1.15),
+                           smooth=1, lump=0.35, pits=0.25),
+    # ---- wind-eroded mega-blocks (2026-11-25) : 3-5 of them make a whole cliff ; rounded, alcoves (tafoni), a notch
+    # at the foot, horizontal grooves. Front = -Y, origin at the centre, placed upright (the grooves stay horizontal).
+    "Rock_Eroded_01": dict(GIANT, kind="eroded", seed=2301, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=30000, hp_verts=900000, size=(36.0, 18.0, 30.0), masses=(2, 4), tafoni=(6, 10),
+                           round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3, notch=1.8, grooves=1.1, groove_step=3.5),
+    "Rock_Eroded_02": dict(GIANT, kind="eroded", seed=2302, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=30000, hp_verts=900000, size=(28.0, 22.0, 26.0), masses=(2, 4), tafoni=(4, 7),
+                           round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3, notch=1.5, grooves=0.6, groove_step=4.0),
+    "Rock_Eroded_03": dict(GIANT, kind="eroded", seed=2303, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=26000, hp_verts=900000, size=(42.0, 20.0, 18.0), masses=(1, 2), tafoni=(3, 6),
+                           round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3, notch=2.2, grooves=0.5, groove_step=3.0),
+    # full-height eroded walls : wide, the lumps all reaching near the top, a back mass over the whole width and ends
+    # that overlap the neighbours : no gap showing the terrain behind ; smaller alcoves, a shallow notch
+    "Rock_Eroded_04": dict(GIANT, kind="eroded", seed=2304, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=32000, hp_verts=900000, size=(48.0, 22.0, 34.0), masses=(1, 3), tafoni=(5, 9),
+                           lump_h=(0.82, 1.0), backfill=0.9, round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3,
+                           notch=0.9, grooves=1.0, groove_step=3.5, taf_k=0.6),
+    "Rock_Eroded_05": dict(GIANT, kind="eroded", seed=2305, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=32000, hp_verts=900000, size=(40.0, 24.0, 32.0), masses=(1, 3), tafoni=(4, 8),
+                           lump_h=(0.82, 1.0), backfill=0.9, round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3,
+                           notch=0.8, grooves=0.9, groove_step=4.0, taf_k=0.6),
+    "Rock_Eroded_06": dict(GIANT, kind="eroded", seed=2306, unit=5.0, strata=0.0, bands=False, dust=False, center=True,
+                           sink=0.0, tris=32000, hp_verts=900000, size=(56.0, 22.0, 30.0), masses=(1, 2), tafoni=(5, 9),
+                           lump_h=(0.85, 1.0), backfill=0.92, round=1.2, round_it=8, smooth=1, lump=0.5, pits=0.3,
+                           notch=0.8, grooves=1.0, groove_step=3.0, taf_k=0.6),
     "Rock_Ledge_02":  dict(GIANT, kind="ledge", seed=1302, unit=2.5, strata=0.35, sink=1.0, tris=16000,
                            width=20, height=10, depth=7, cap=2.2, over=4.5, hollow=3.5, smooth=5, lump=1.2),
 }
@@ -372,7 +459,257 @@ def k_ledge(bm, rng, r):
         for y in (-P - 1.0, A * 0.4): pts.append((x, y, -1.5))
     return [np.array(pts)]
 
-KINDS = dict(boulder=k_boulder, cliff=k_cliff, butte=k_butte, ledge=k_ledge, arch=k_arch, hoodoo=k_hoodoo, balanced=k_balanced, spire=k_spire,
+def polyhedron(rng, radii, nplanes, tilt=0.45):
+    """Vertices of a convex block cut by nplanes planes : normals near the 6 axes (tilted up to tilt rad) plus a few
+    oblique ones, each plane at 0.8..1.0 of the extent along its normal. Large planar faces, sharp edges."""
+    R = np.array(radii, dtype=float)
+    axes = [np.array(v, dtype=float) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+    normals = []
+    for a in axes:
+        n = a + rng.normal(size=3) * tilt * 0.5; normals.append(n / np.linalg.norm(n))
+    while len(normals) < nplanes:                                    # oblique fractures across the corners and edges
+        n = rng.choice([-1, 1], 3) * rng.uniform(0.3, 1.0, 3); normals.append(n / np.linalg.norm(n))
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    for v in bm.verts: v.co = Vector(np.array(v.co) * R * 1.6)
+    for n in normals:
+        ext = float(np.sqrt(np.sum((n * R) ** 2)))                    # support of the ellipsoid along n
+        d = ext * rng.uniform(0.8, 1.0)
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector(n * d), plane_no=Vector(n), clear_outer=True)
+        edges = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+        if edges: bmesh.ops.holes_fill(bm, edges=edges)
+    pts = np.array([v.co[:] for v in bm.verts]); bm.free()
+    return pts
+
+def k_block(bm, rng, r):
+    """Large block of fractured sandstone, as at the foot of the stratified cliffs : a stack of slabs of uneven
+    thickness (flat beds), each one broken by near-vertical joints and a few oblique fractures, some slabs sticking out
+    or set back ; chips knocked off the edges as wedges (cutters returned)."""
+    sx, sy, sz = r["size"]
+    n = int(rng.integers(r["layers"][0], r["layers"][1] + 1))
+    cuts = np.sort(rng.uniform(0.15, 0.85, n - 1)); cuts = np.concatenate(([0.0], cuts, [1.0]))
+    cutters = []
+    for i in range(n):
+        z0, z1 = (cuts[i] - 0.5) * sz, (cuts[i + 1] - 0.5) * sz
+        th = z1 - z0
+        k = rng.uniform(0.7, 1.08)                                    # some slabs stick out, some are set back
+        if i == n - 1 and r.get("top_jut"): k = rng.uniform(*r["top_jut"])   # a hard top bed overhanging
+        R = (sx / 2 * k * rng.uniform(0.8, 1.05), sy / 2 * k * rng.uniform(0.8, 1.05), th / 2 + rng.uniform(0.08, 0.4))
+        slab = slab_polyhedron(rng, R)
+        a = rng.normal() * 0.15                                       # each slab turned a little : joints not stacked
+        slab = slab @ np.array(((math.cos(a), -math.sin(a), 0), (math.sin(a), math.cos(a), 0), (0, 0, 1))).T
+        c = np.array((rng.uniform(-0.12, 0.12) * sx, rng.uniform(-0.12, 0.12) * sy, (z0 + z1) / 2))
+        hull(bm, slab + c)
+    for _ in range(r.get("chips", 3)):                               # wedge chips on the edges and corners
+        e = np.array((rng.choice([-1, 1]) * sx / 2, rng.choice([-1, 1]) * sy / 2, rng.uniform(-0.5, 0.5) * sz))
+        k = rng.uniform(0.12, 0.22)
+        cutters.append(polyhedron(rng, (sx * k, sy * k, sz * k * 0.7), 6, tilt=1.2) + e * 0.95)
+    return cutters
+
+def slab_polyhedron(rng, R, chips=(3, 7)):
+    """A slab : flat bed above and below (barely tilted), sides cut by near-vertical joints and a few oblique fractures."""
+    planes = [np.array((0, 0, 1.0)) + rng.normal(size=3) * (0.06, 0.06, 0), np.array((0, 0, -1.0)) + rng.normal(size=3) * (0.06, 0.06, 0)]
+    nside = int(rng.integers(5, 8))
+    a0 = rng.uniform(0, 2 * math.pi)
+    for j in range(nside):                                          # joints : near-vertical, uneven directions
+        a = a0 + 2 * math.pi * j / nside + rng.normal() * 0.25
+        planes.append(np.array((math.cos(a), math.sin(a), rng.normal() * 0.12)))
+    for _ in range(int(rng.integers(*chips))):                      # oblique fractures across the edges (the chips)
+        a = rng.uniform(0, 2 * math.pi)
+        planes.append(np.array((math.cos(a), math.sin(a), rng.choice([-1, 1]) * rng.uniform(0.5, 1.2))))
+    return cut_block(rng, R, [p / np.linalg.norm(p) for p in planes], (0.78, 1.0))
+
+def cut_block(rng, R, normals, reach, fixed=()):
+    """Vertices of a box (1.6 R) cut by planes : random reach for normals, exact reach (fraction of the support) for
+    the (normal, fraction) pairs of fixed (a designed face : front, top, overhang)."""
+    R = np.array(R, dtype=float)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    for v in bm.verts: v.co = Vector(np.array(v.co) * R * 1.6)
+    for n in normals:
+        ext = float(np.sqrt(np.sum((n * R) ** 2)))
+        d = ext * rng.uniform(*reach)
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector(n * d), plane_no=Vector(n), clear_outer=True)
+        edges = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+        if edges: bmesh.ops.holes_fill(bm, edges=edges)
+    for n, fr in fixed:
+        n = np.array(n, dtype=float); n /= np.linalg.norm(n)
+        d = float(np.sqrt(np.sum((n * R) ** 2))) * fr
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector(n * d), plane_no=Vector(n), clear_outer=True)
+        edges = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+        if edges: bmesh.ops.holes_fill(bm, edges=edges)
+    pts = np.array([v.co[:] for v in bm.verts]); bm.free()
+    return pts
+
+def k_massif(bm, rng, r):
+    """Cliff massif : a back mass and 2-3 pillars standing out of it by different depths, separated by gullies, all made
+    of the same beds (slabs of uneven thickness), some beds sticking out as ledges, some pillars stopping lower."""
+    W, H, D = r["width"], r["height"], r["depth"]
+    beds = [0.0]                                                    # shared bed boundaries : the same layers everywhere
+    while beds[-1] < H:
+        beds.append(beds[-1] + rng.uniform(1.2, 4.0))
+    beds[-1] = H + rng.uniform(0.0, 0.8)
+    hard = [rng.random() < 0.3 for _ in beds]                        # hard beds stick out (ledges)
+    def stack(x0, x1, y_front, y_back, top, ledge):
+        for i in range(len(beds) - 1):
+            z0, z1 = beds[i], beds[i + 1]
+            if z0 >= top: break
+            z1 = min(z1, top); th = z1 - z0
+            if th < 0.6: continue
+            k = rng.uniform(0.86, 1.04) + (ledge if hard[i] else 0.0)
+            wx, dy = (x1 - x0) / 2 * k, (y_back - y_front) / 2
+            fy = rng.uniform(-0.6, 0.6) - (ledge * 6.0 if hard[i] else 0.0)  # a hard bed juts out in front
+            R = (wx, dy + abs(fy) * 0.5, th / 2 + rng.uniform(0.08, 0.35))
+            slab = slab_polyhedron(rng, R)
+            c = np.array(((x0 + x1) / 2 + rng.uniform(-0.4, 0.4), (y_front + y_back) / 2 + fy * 0.5, (z0 + z1) / 2))
+            hull(bm, slab + c)
+    # back mass : the plateau behind, set back, reaching into the slope (its top a little lower than the pillars)
+    stack(-W / 2, W / 2, rng.uniform(0.5, 2.5), D, H * rng.uniform(0.9, 1.0), 0.05)
+    # pillars : widths, advances and heights all different, gullies between them
+    n = int(r.get("pillars", 3))
+    widths = rng.uniform(0.6, 1.4, n); gaps = rng.uniform(0.25, 0.6, n - 1)
+    scale = W * 0.92 / (widths.sum() + gaps.sum())
+    x = -W * 0.46
+    for i in range(n):
+        w = widths[i] * scale
+        adv = rng.uniform(0.25, 0.85) * D                            # how far it stands out of the back mass
+        top = H * rng.uniform(0.7, 1.05)
+        stack(x, x + w, -adv, D * 0.6, top, rng.uniform(0.08, 0.18))
+        x += w + (gaps[i] * scale if i < n - 1 else 0.0)
+
+def k_face(bm, rng, r):
+    """Cliff face (Etretat, Zion, Charyn, Grand Canyon rim) : one tall, near-vertical face over the whole height, no
+    steps. Vertical joints split it into columns of uneven width that stand out or recede by different amounts (some
+    joints opened into deep narrow clefts) ; the beds are shared by every column, hard beds jut out as continuous ledge
+    lines ; the face leans back slightly with height, the skyline is uneven. Each bed of a column is a fractured slab
+    (the style of the massif). Origin = ground at the foot, front = -Y."""
+    W, H, D = r["width"], r["height"], r["depth"]
+    beds = [0.0]                                                    # shared bed boundaries
+    while beds[-1] < H: beds.append(beds[-1] + rng.uniform(1.2, 4.0))
+    beds[-1] = H + rng.uniform(0.0, 0.8)
+    hard = [rng.random() < 0.3 for _ in beds]                        # hard beds : a ledge line across the face
+    out = [rng.uniform(0.4, 0.9) for _ in beds]
+    sd = int(rng.integers(0, 1000))
+    x = -W / 2
+    while x < W / 2:
+        cleft = rng.random() < 0.2
+        w = rng.uniform(1.2, 2.0) if cleft else rng.uniform(2.5, 7.0)
+        w = min(w, W / 2 - x + 0.5)
+        xc = x + w / 2
+        front = noise1(xc, sd, 0.07) * 2.5 + rng.uniform(-1.0, 1.0) + (rng.uniform(2.0, 4.0) if cleft else 0.0)
+        top = H * (0.9 + 0.1 * noise1(xc, sd + 3, 0.15)) - (rng.uniform(1.5, 4.0) if rng.random() < 0.2 else 0.0)
+        for i in range(len(beds) - 1):
+            z0, z1 = beds[i], min(beds[i + 1], top)
+            if z1 - z0 < 0.6: break
+            f = front + z0 * r.get("batter", 0.06) + rng.uniform(-0.3, 0.3) - (out[i] if hard[i] else 0.0)
+            R = (w / 2 * rng.uniform(0.95, 1.08), (D - f) / 2 * 1.1, (z1 - z0) / 2 + rng.uniform(0.08, 0.35))
+            hull(bm, slab_polyhedron(rng, R, (2, 5)) + np.array((xc + rng.uniform(-0.2, 0.2), (f + D) / 2, (z0 + z1) / 2)))
+        x += w
+
+def k_chalk(bm, rng, r):
+    """Chalk cliff chunk (Normandy), a mega-asset of the kit : a massive block with a few large flat faces, near-vertical
+    fracture faces along the joints and nearly flat beds, two or three oblique breaks across the corners, a smaller
+    fused mass making a step in one face. Interesting on every side : the generation rotates, scales and overlaps the
+    chunks half sunk in the heightmap cliff, the flint bands come from a world-space shader."""
+    sx, sy, sz = r["size"]
+    v = r.get("variant", {})
+    def chunk(R, njoint, fixed=()):
+        planes = [np.array((0, 0, 1.0)) + rng.normal(size=3) * (0.05, 0.05, 0), np.array((0, 0, -1.0)) + rng.normal(size=3) * (0.05, 0.05, 0)]
+        a0 = rng.uniform(0, 2 * math.pi)
+        for j in range(njoint):                                      # joints : near-vertical, uneven directions
+            a = a0 + 2 * math.pi * j / njoint + rng.normal() * 0.3
+            planes.append(np.array((math.cos(a), math.sin(a), rng.normal() * 0.08)))
+        for _ in range(int(rng.integers(*v.get("obliques", (2, 4))))):   # oblique breaks across the corners
+            a = rng.uniform(0, 2 * math.pi)
+            planes.append(np.array((math.cos(a), math.sin(a), rng.choice([-1, 1]) * rng.uniform(0.6, 1.3))))
+        return cut_block(rng, R, [p / np.linalg.norm(p) for p in planes], (0.75, 1.0), fixed)
+    hull(bm, chunk((sx / 2, sy / 2, sz / 2), int(rng.integers(6, 9)), v.get("fixed", ())))
+    if v.get("second", "any") == "none": return
+    k = rng.uniform(0.5, 0.65)                                       # a fused smaller mass : a step in one face
+    a = rng.uniform(0, 2 * math.pi) if v.get("second", "any") == "any" else rng.uniform(0.25, 0.75) * math.pi   # behind
+    c = np.array((math.cos(a) * sx * 0.3, math.sin(a) * sy * 0.3, -sz * rng.uniform(0.1, 0.25)))
+    hull(bm, chunk((sx / 2 * k, sy / 2 * k, sz / 2 * k * 1.2), int(rng.integers(5, 8))) + c)
+
+def k_columns(bm, rng, r):
+    """Castellated columns (Charyn) : tall pillars between deep vertical joints, side by side with different heights and
+    advances, each a stack of 2-4 prisms narrowing a little upward, the top cut by upward oblique breaks (crenels) ; a
+    plinth joins their feet ; with 'back', a mass behind that they stand out of."""
+    W, H, D = r["width"], r["height"], r["depth"]
+    def prism(R, nobl, up):
+        planes = [np.array((0, 0, 1.0)) + rng.normal(size=3) * (0.05, 0.05, 0), np.array((0, 0, -1.0))]
+        nj = int(rng.integers(5, 8)); a0 = rng.uniform(0, 2 * math.pi)
+        for j in range(nj):
+            a = a0 + 2 * math.pi * j / nj + rng.normal() * 0.25
+            planes.append(np.array((math.cos(a), math.sin(a), rng.normal() * 0.06)))
+        for _ in range(nobl):
+            a = rng.uniform(0, 2 * math.pi)
+            planes.append(np.array((math.cos(a), math.sin(a), (1 if up else rng.choice([-1, 1])) * rng.uniform(0.6, 1.4))))
+        return cut_block(rng, R, [p / np.linalg.norm(p) for p in planes], (0.8, 1.0))
+    n = int(rng.integers(r["count"][0], r["count"][1] + 1))
+    widths = rng.uniform(0.7, 1.3, n); scale = W / widths.sum()
+    x = -W / 2
+    for i in range(n):
+        w = widths[i] * scale; xc = x + w / 2; x += w
+        top = H * rng.uniform(0.6, 1.0)
+        yc = rng.uniform(-0.25, 0.25) * D; d = D * rng.uniform(0.5, 0.85)
+        nt = int(rng.integers(2, 5))
+        zs = np.concatenate(([0.0], np.sort(rng.uniform(0.15, 0.9, nt - 1)) * top, [top]))
+        for j in range(nt):
+            k = 1.0 - 0.06 * j
+            R = (w / 2 * 0.8 * k, d / 2 * k, (zs[j + 1] - zs[j]) / 2 + 0.3)
+            last = j == nt - 1
+            pts = prism(R, int(rng.integers(2, 4)) if last else int(rng.integers(0, 2)), last)
+            hull(bm, pts + np.array((xc + rng.uniform(-0.2, 0.2), yc, (zs[j] + zs[j + 1]) / 2)))
+    pl = H * 0.12                                                    # plinth : the feet joined
+    hull(bm, prism((W / 2 * 0.95, D / 2 * 0.8, pl / 2 + 0.3), 2, False) + np.array((0, 0, pl / 2)))
+    if r.get("back"):
+        hb = H * rng.uniform(0.45, 0.65)
+        hull(bm, prism((W / 2 * 0.95, D * 0.45, hb / 2), 2, True) + np.array((0, D * 0.55, hb / 2)))
+
+def k_eroded(bm, rng, r):
+    """Wind-eroded mega-block : a huge mass (a few of them make a whole cliff), no square edge : a cut block and 1-3
+    smaller masses fused, all rounded by a coarse remesh and a strong smoothing ('round') ; alcoves (tafoni) carved in
+    the sides by flattened ellipsoids (cutters returned), a notch at the foot and horizontal grooves ('notch',
+    'grooves', in shape)."""
+    sx, sy, sz = r["size"]
+    def mass(R, nobl):
+        planes = [np.array((0, 0, 1.0)) + rng.normal(size=3) * (0.1, 0.1, 0), np.array((0, 0, -1.0))]
+        nj = int(rng.integers(6, 9)); a0 = rng.uniform(0, 2 * math.pi)
+        for j in range(nj):
+            a = a0 + 2 * math.pi * j / nj + rng.normal() * 0.3
+            planes.append(np.array((math.cos(a), math.sin(a), rng.normal() * 0.15)))
+        for _ in range(nobl):
+            a = rng.uniform(0, 2 * math.pi)
+            planes.append(np.array((math.cos(a), math.sin(a), rng.choice([-1, 1]) * rng.uniform(0.5, 1.2))))
+        return cut_block(rng, R, [p / np.linalg.norm(p) for p in planes], (0.7, 1.0), r.get("fixed", ()))
+    nb = int(rng.integers(3, 6))                                     # the core : tall lumps side by side, uneven heights
+    xs = np.linspace(-sx / 2, sx / 2, nb + 1)
+    for i in range(nb):
+        w = (xs[i + 1] - xs[i]) * rng.uniform(0.75, 0.95); hh = sz * rng.uniform(*r.get("lump_h", (0.7, 1.0)))
+        c = (rng.uniform(-0.1, 0.1) * w + (xs[i] + xs[i + 1]) / 2, rng.uniform(-0.12, 0.12) * sy, -sz / 2 + hh / 2)
+        hull(bm, mass((w * 0.65, sy / 2 * rng.uniform(0.8, 1.0), hh / 2), int(rng.integers(1, 4))) + np.array(c))
+        blob(bm, rng, (c[0], c[1] + sy * 0.05, c[2] + hh * 0.1), (w * 0.6, sy / 2 * 0.85, hh / 2 * 0.95), n=22, squash=1.0)
+    if r.get("backfill"):                                            # a mass behind the whole width : no gap through
+        bh = sz * r["backfill"]
+        hull(bm, mass((sx / 2 * 1.02, sy * 0.3, bh / 2), 1) + np.array((0, sy * 0.25, -sz / 2 + bh / 2)))
+    for _ in range(int(rng.integers(*r.get("masses", (1, 3))))):     # smaller masses : a broken silhouette
+        k = rng.uniform(0.4, 0.65); a = rng.uniform(0, 2 * math.pi)
+        c = np.array((math.cos(a) * sx * 0.38, abs(math.sin(a)) * sy * 0.3, rng.uniform(-0.25, 0.45) * sz))   # uneven skyline
+        hull(bm, mass((sx / 2 * k, sy / 2 * k, sz / 2 * k), int(rng.integers(1, 4))) + c)
+    cutters = []
+    for _ in range(int(rng.integers(*r.get("tafoni", (4, 8))))):      # alcoves on the sides, mostly the front (-Y)
+        a = -math.pi / 2 + rng.normal() * 0.9
+        z = rng.uniform(-0.3, 0.35) * sz
+        w = rng.uniform(0.09, 0.2) * sx * r.get("taf_k", 1.0); h = w * rng.uniform(0.45, 0.8); d = w * rng.uniform(0.7, 1.1)
+        c = np.array((math.cos(a) * sx / 2 * 0.98, math.sin(a) * sy / 2 * 0.98, z))
+        u = rng.normal(size=(40, 3)); u /= np.linalg.norm(u, axis=1)[:, None]
+        cutters.append(u * np.array((w, d, h)) @ np.array(rot_z(a + math.pi / 2)).T + c)
+    return cutters
+
+KINDS = dict(eroded=k_eroded, columns=k_columns, chalk=k_chalk, face=k_face, massif=k_massif, block=k_block, boulder=k_boulder, cliff=k_cliff, butte=k_butte, ledge=k_ledge, arch=k_arch, hoodoo=k_hoodoo, balanced=k_balanced, spire=k_spire,
              scree=k_scree, slab=k_slab, outcrop=k_outcrop)
 
 # ------------------------------------------------------------------ shape
@@ -391,18 +728,36 @@ def shape(r, col):
         apply_mod(ob, "BOOLEAN", operation="DIFFERENCE", object=co_, solver="EXACT")
         bpy.data.objects.remove(co_); bpy.data.meshes.remove(cm); bpy.context.view_layer.update()
         remesh(ob, 0.03 * u)
+    if r.get("round"):                                   # massive sandstone : coarse remesh + strong smoothing = domes
+        remesh(ob, r["round"]); apply_mod(ob, "SMOOTH", factor=1.0, iterations=r.get("round_it", 20)); remesh(ob, 0.03 * u)
     apply_mod(ob, "SMOOTH", factor=1.0, iterations=r.get("smooth", 4))   # rounded edges, the planes stay readable
     # large lumps along the normal
     co, nr = verts_normals(ob.data)
     off = Vector(rng.uniform(-100, 100, 3))
     k = r.get("lump", 1.0)
     lump = fbm(co, off, 1.1 / u, 4) * 0.07 * u * k + fbm(co, off + Vector((7, 3, 1)), 3.0 / u, 3) * 0.02 * u * k
-    set_co(ob.data, co + nr * lump[:, None])
+    co = co + nr * lump[:, None]
+    if r.get("notch") or r.get("grooves"):               # wind erosion : sand abrasion at the foot, softer beds hollowed
+        hz = np.linalg.norm(nr[:, :2], axis=1); hd = nr[:, :2] / np.maximum(hz, 1e-6)[:, None]
+        zmin, zmax = co[:, 2].min(), co[:, 2].max(); t = (co[:, 2] - zmin) / (zmax - zmin)
+        inward = np.zeros(len(co))
+        if r.get("notch"):
+            inward += r["notch"] * np.exp(-((t - 0.09) / 0.06) ** 2) * (0.6 + 0.8 * sstep(-0.3, 0.4, fbm(co, off + Vector((9, 1, 4)), 0.04, 2)))
+        if r.get("grooves"):
+            wob = fbm(co * np.array((0.3, 0.3, 0.0)), off + Vector((2, 6, 3)), 0.05, 2) * 4.0
+            ph = (co[:, 2] + wob) / r.get("groove_step", 3.5)
+            band = np.sin(ph * 2 * math.pi + np.sin(ph * 1.7) * 1.5)
+            mask = sstep(-0.35, 0.2, fbm(co * np.array((1.0, 1.0, 0.25)), off + Vector((6, 2, 5)), 0.035, 2))   # grooves fade in and out
+            inward += r["grooves"] * sstep(0.3, 1.0, band) * mask * (np.sin(np.floor(ph) * 12.9898) ** 2)
+        co[:, :2] -= hd * (inward * sstep(0.3, 0.8, hz))[:, None]
+    set_co(ob.data, co)
     remesh(ob, 0.02 * u)
     apply_mod(ob, "SMOOTH", factor=0.6, iterations=3)
-    # sit on the ground : bottom at -sink
     co, _ = verts_normals(ob.data)
-    co[:, 2] -= co[:, 2].min() + r["sink"]
+    if r.get("center"):                                  # rotated freely by the generation : origin at the centre
+        co -= (co.min(axis=0) + co.max(axis=0)) / 2
+    else:                                                # sit on the ground : bottom at -sink
+        co[:, 2] -= co[:, 2].min() + r["sink"]
     set_co(ob.data, co)
     return ob
 
@@ -412,7 +767,7 @@ def strata_z(co, r):
     return co[:, 2] * math.cos(a) - co[:, 0] * math.sin(a), np.array((-math.sin(a), 0, math.cos(a)))
 
 def high_poly(r, base, col):
-    u = r["unit"]; S = r["strata"]; ks = S / 0.11
+    u = r["unit"]; S = r["strata"]; ks = max(S, 0.11) / 0.11
     ob = copy_ob(base, "_HP_Body", col)
     hv = r.get("hp_voxel") or float(np.clip(math.sqrt(area(base.data) / r.get("hp_verts", 220000)), 0.004, 0.08))
     remesh(ob, hv)
@@ -421,6 +776,7 @@ def high_poly(r, base, col):
     off = Vector(rng.uniform(-100, 100, 3))
     zz, ln = strata_z(co, r)
     side = sstep(0.85, 0.45, np.abs(nr @ ln))                       # strata on the steep sides only, never on the top
+    if S <= 0: side = np.ones(len(co)); S = 0.11                     # no strata (world-space shader) : pits everywhere
     # strata : warped layers of uneven thickness, a groove at each boundary (some boundaries faint),
     # each layer recessed by its own amount
     warp = fbm(co, off, 0.9 / max(u, 1), 3) * 0.10 * max(u, 1) * min(ks, 1.5) + co[:, 0] * 0.04
@@ -432,10 +788,15 @@ def high_poly(r, base, col):
     h2 = np.sin(k * 78.233) * 12543.873; h2 = h2 - np.floor(h2)
     groove = (1 - sstep(0.0, 0.24, dist)) * (0.25 + 0.75 * (h2 > 0.4))
     recess = (h - 0.5) * 0.04 * ks
-    disp = side * (recess * sstep(0.0, 0.3, dist) - 0.018 * ks * groove)
+    disp = side * (recess * sstep(0.0, 0.3, dist) - 0.018 * ks * groove) if r["strata"] > 0 else np.zeros(len(co))
+    if r["strata"] <= 0:                                             # weathered fracture faces : broad shallow dishes
+        disp += fbm(co, off + Vector((5, 2, 7)), 0.7 / u, 3) * 0.035 * u
+    if r.get("flutes"):                                              # vertical flutes on the steep faces (chalk)
+        vert = sstep(0.6, 0.2, np.abs(nr[:, 2]))
+        disp += vert * fbm(co * np.array((1.0, 1.0, 0.12)), off + Vector((4, 8, 1)), 0.9 / u, 3) * r["flutes"] * u
     # pits (wind erosion) and grain
     pit = np.array([mn.voronoi(Vector(q) * 7.0 / u + off)[0][0] for q in co])
-    disp += -0.012 * u * sstep(0.22, 0.05, pit) * (0.4 + 0.6 * side)
+    disp += -0.012 * u * r.get("pits", 1.0) * sstep(0.22, 0.05, pit) * (0.4 + 0.6 * side)
     g = min(u, 1.5)
     disp += fbm(co, off + Vector((3, 9, 2)), 9.0 / g, 3) * 0.006 * g + fbm(co, off + Vector((1, 1, 8)), 40.0, 2) * 0.0015
     set_co(ob.data, co + nr * disp[:, None])
@@ -521,13 +882,14 @@ def hp_material(r):
     mp = N("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, math.radians(r.get("dip", 0.0)), 0)
     L(tc.outputs["Object"], mp.inputs["Vector"])
     wave = N("ShaderNodeTexWave"); wave.wave_type = "BANDS"; wave.bands_direction = "Z"; wave.wave_profile = "SIN"
-    wave.inputs["Scale"].default_value = 1.0 / (r["strata"] * 2) / 2.0
+    wave.inputs["Scale"].default_value = 1.0 / (max(r["strata"], 0.11) * 2) / 2.0
     wave.inputs["Distortion"].default_value = 3.0; wave.inputs["Detail"].default_value = 3.0
     wave.inputs["Detail Scale"].default_value = 1.5
     L(mp.outputs["Vector"], wave.inputs["Vector"])
     # rock : big soft patches, a layer tint, ochre blotches, grain, dirt in the cavities, lighter worn edges
     rock = ramp(noise(0.9 / cs, 6, 0.55, 0.3), [(0.30, rgb(ROCK_D)), (0.52, rgb(ROCK)), (0.74, rgb(ROCK_L))])
-    rock = mix(rock, ramp(wave.outputs["Fac"], [(0.0, (0.88, 0.86, 0.85, 1)), (1.0, (1.08, 1.06, 1.04, 1))]), 1.0, "MULTIPLY")
+    if r.get("bands", True):
+        rock = mix(rock, ramp(wave.outputs["Fac"], [(0.0, (0.88, 0.86, 0.85, 1)), (1.0, (1.08, 1.06, 1.04, 1))]), 1.0, "MULTIPLY")
     rock = mix(rock, rgb(ROCK_L), mth("MULTIPLY", ramp(noise(3.0 / cs, 5, 0.6), [(0.56, B), (0.76, W)]), 0.4))
     rock = mix(rock, rgb(ROCK_D * 0.9), mth("MULTIPLY", ramp(noise(5.0 / cs, 4, 0.6, 0.5), [(0.60, B), (0.72, W)]), 0.35))
     rock = mix(rock, ramp(noise(60.0, 3, 0.7), [(0.2, (0.86, 0.86, 0.86, 1)), (0.8, (1.10, 1.10, 1.10, 1))]), 1.0, "MULTIPLY")
@@ -540,7 +902,8 @@ def hp_material(r):
     foot = ramp(mth("ADD", sep.outputs["Z"], mth("MULTIPLY", mth("SUBTRACT", noise(3.0, 3, 0.6), 0.5), 0.12 * u)),
                 [(0.02 * u, W), (0.16 * u, B)])
     dust = mth("MULTIPLY", mth("MAXIMUM", mth("MULTIPLY", up, ao.outputs["AO"]), foot), 0.32)
-    col = mix(rock, rgb(DUST), dust)
+    # a block rotated freely gets its dust from the terrain blending shader, not from the bake
+    col = mix(rock, rgb(DUST), dust) if r.get("dust", True) else rock
     bs = N("ShaderNodeBsdfPrincipled"); out = N("ShaderNodeOutputMaterial")
     L(col, bs.inputs["Base Color"])
     rough = mth("ADD", mth("MULTIPLY", mth("SUBTRACT", noise(6.0, 3, 0.5), 0.5), 0.12), 0.9)

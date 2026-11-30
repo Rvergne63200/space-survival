@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Settings of the shape of the planet surface (TerrainShape), one section per landscape feature.
+/// Settings of the shape of the planet surface (TerrainShape), one section per landscape feature, then the biomes.
 /// Distances and heights in metres. Tune them with the previews of Tools > Terrain Preview.
 /// The settings of the game are the asset Resources/Terrain/TerrainShape (loaded by ChunkManager).
 /// </summary>
@@ -28,6 +28,7 @@ public class TerrainShapeSettings : ScriptableObject
     [SerializeField] private DryLakesSettings _dryLakes = new DryLakesSettings();
     [SerializeField] private DryRiversSettings _dryRivers = new DryRiversSettings();
     [SerializeField] private CratersSettings _craters = new CratersSettings();
+    [SerializeField] private BiomesSettings _biomes = new BiomesSettings();
 
     public RegionsSettings Regions => _regions;
     public PlainsSettings Plains => _plains;
@@ -36,4 +37,5 @@ public class TerrainShapeSettings : ScriptableObject
     public DryLakesSettings DryLakes => _dryLakes;
     public DryRiversSettings DryRivers => _dryRivers;
     public CratersSettings Craters => _craters;
+    public BiomesSettings Biomes => _biomes;
 }

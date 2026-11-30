@@ -15,7 +15,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 
 ## Prochains numéros libres
 
-- Bug : **B69** · Feature : **F69** · Optimisation : **O06** · Refonte : **R23**
+- Bug : **B69** · Feature : **F72** · Optimisation : **O08** · Refonte : **R24**
 
 ## Bugs
 
@@ -50,6 +50,8 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 - [[F31 - Structures générées]] · Terrain
 - [[F32 - Ressources générées]] · Terrain
 - [[F67 - Éléments naturels 3D]] · Terrain
+- [[F69 - Habiller le paysage]] · Terrain
+- [[F71 - Fusion des rochers dans le jeu]] · Terrain
 - [[F65 - Intégration des modèles 3D]] · Modèles · *en cours*
 
 ## Optimisations
@@ -71,6 +73,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 - [[R13 - Snapping entre points de connexion]] · Construction
 - [[R15 - Ids uniques des objets de scène]] · Global
 - [[R22 - Refonte de la génération du terrain]] · Terrain · *en cours*
+- [[R23 - Génération par grands biomes]] · Terrain · *en cours*
 
 ## Historique
 
