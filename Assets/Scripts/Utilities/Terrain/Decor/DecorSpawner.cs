@@ -4,18 +4,28 @@ using UnityEngine;
 
 /// <summary>
 /// Places the decor rocks of a chunk (on the Chunk prefab), once its terrain is generated: planned in the background
-/// by TerrainDecor from the relief, then instantiated as children of the chunk. Nothing is saved: the same rocks come
+/// from the relief (TerrainDecor for the biomes with little relief, TerrainCanyonDecor for the canyons), then
+/// instantiated as children of the chunk. Nothing is saved: the same rocks come
 /// back at every generation. Rocks under a construction are not placed, and are removed when one is built.
 /// </summary>
 public class DecorSpawner : MonoBehaviour
 {
     [SerializeField] private DecorSettings settings = new DecorSettings();
+    [SerializeField] private CanyonDecorSettings canyonSettings = new CanyonDecorSettings();
 
     [Header("Models")]
     [SerializeField] private GameObject[] smallRocks;
     [SerializeField] private GameObject[] mediumRocks;
     [SerializeField] private GameObject[] largeRocks;
     [SerializeField] private GameObject[] giantRocks;
+    [Tooltip("Rock_Eroded_01-06, in order: pans (04-06) and blocks of the canyon walls")]
+    [SerializeField] private GameObject[] erodedRocks;
+    [SerializeField] private GameObject[] hoodooRocks;
+    [SerializeField] private GameObject[] balancedRocks;
+    [SerializeField] private GameObject[] spireRocks;
+    [Tooltip("Rock_Column_01-03, in order (the canyons use Rock_Column_03)")]
+    [SerializeField] private GameObject[] columnRocks;
+    [SerializeField] private GameObject[] butteRocks;
     [Tooltip("Keep the colliders of the small rocks (off: the player walks through them, cheaper)")]
     [SerializeField] private bool smallRockColliders = false;
 
@@ -23,6 +33,10 @@ public class DecorSpawner : MonoBehaviour
     private const string ColliderChild = "Collider";
 
     private readonly List<GameObject> spawned = new List<GameObject>();
+
+    // The canyon dressing of the world, shared by the chunks (it memoizes the cells it computed)
+    private static TerrainCanyonDecor canyonDecor;
+    private static readonly object canyonLock = new object();
 
     public DecorSettings Settings => settings;
 
@@ -41,17 +55,26 @@ public class DecorSpawner : MonoBehaviour
             ? new List<TerrainEditSaveData>(ChunkManager.Instance.TerrainEdits)
             : new List<TerrainEditSaveData>();
 
-        List<DecorRock> rocks = await Task.Run(() => TerrainDecor.Plan(shape, settings, shapes, origin, size, edits));
+        TerrainCanyonDecor canyon = CanyonDecor(shape, shapes);
+
+        List<DecorRock> rocks = await Task.Run(() =>
+        {
+            List<DecorRock> list = TerrainDecor.Plan(shape, settings, shapes, origin, size, edits);
+            foreach (DecorRock rock in canyon.ItemsIn(origin, size))
+                if (!TerrainDecor.NearEdit(rock, shapes, edits)) list.Add(rock);
+            return list;
+        });
         if (this == null) return;
 
         foreach (DecorRock rock in rocks)
         {
-            GameObject rockObject = Instantiate(models[(int)rock.size][rock.variant], rock.position, rock.rotation, transform);
-            rockObject.transform.localScale = Vector3.one * rock.scale;
-            if (rock.size == RockSize.Small && !smallRockColliders)
+            GameObject rockObject = Instantiate(models[(int)rock.group][rock.variant], rock.position, rock.rotation, transform);
+            rockObject.transform.localScale = rock.scale;
+            if (rock.group == RockGroup.Small && !smallRockColliders)
             {
-                Transform collider = rockObject.transform.Find(ColliderChild);
-                if (collider != null) Destroy(collider.gameObject);
+                // the collider child is under the rotated child of the imported model, not under its root
+                foreach (Transform child in rockObject.GetComponentsInChildren<Transform>())
+                    if (child.name == ColliderChild) Destroy(child.gameObject);
             }
             spawned.Add(rockObject);
         }
@@ -80,7 +103,21 @@ public class DecorSpawner : MonoBehaviour
         return new Vector2(e.x, e.z).magnitude;
     }
 
-    private GameObject[][] Models() => new[] { smallRocks, mediumRocks, largeRocks, giantRocks };
+    // One array per RockGroup, in its order
+    private GameObject[][] Models() => new[]
+    {
+        smallRocks, mediumRocks, largeRocks, giantRocks, erodedRocks, hoodooRocks, balancedRocks, spireRocks, columnRocks, butteRocks,
+    };
+
+    private TerrainCanyonDecor CanyonDecor(TerrainShape shape, RockShape[][] shapes)
+    {
+        lock (canyonLock)
+        {
+            if (canyonDecor == null || canyonDecor.Shape != shape)
+                canyonDecor = new TerrainCanyonDecor(shape, canyonSettings, shapes);
+            return canyonDecor;
+        }
+    }
 
     // Bounds of each model in its root space, from its visible meshes (not its collider)
     private static RockShape[][] Shapes(GameObject[][] models)

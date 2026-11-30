@@ -20,6 +20,13 @@ public struct TerrainPoint
     public float sediment;  // ground of sediment (dry lake floors, river beds)
     public float rock;      // bare rock (cliffs, canyon walls, crater rims)
     public float crater;    // inside a crater or on its near ejecta (floor, walls, rim)
+    public float canyon;    // in a canyon cut in a plateau (floor, talus, walls)
+
+    // Geometry of the canyon at the point (where canyon > 0), for its dressing
+    public float canyonFloor;   // height of the canyon floor (metres)
+    public float canyonTop;     // height of the plateau above it (metres)
+    public float canyonOffset;  // distance from the foot of the talus: negative on the floor, then talus, then wall (metres)
+    public float canyonTalus;   // length of the talus (metres): the wall starts at this offset
 
     public TerrainSample ToSample() => new TerrainSample { height = height, sand = sand, sediment = sediment, rock = rock };
 }

@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Size class of a decor rock (Rock_Small, Rock_Medium, Rock_Large, Rock_Giant).</summary>
-public enum RockSize { Small = 0, Medium = 1, Large = 2, Giant = 3 }
+/// <summary>Group of rock models (Rock_Small, Rock_Medium... Rock_Butte): the first four are the sizes of the scattered rocks.</summary>
+public enum RockGroup { Small = 0, Medium = 1, Large = 2, Giant = 3, Eroded = 4, Hoodoo = 5, Balanced = 6, Spire = 7, Column = 8, Butte = 9 }
 
 /// <summary>A rock to place: model, transform. Planned in the background, instantiated by DecorSpawner.</summary>
 public struct DecorRock
 {
-    public RockSize size;
+    public RockGroup group;
     public int variant;
     public Vector3 position;
     public Quaternion rotation;
-    public float scale;
+    public Vector3 scale;
 }
 
 /// <summary>Bounds of a rock model in its root space (read on the main thread, used by the planner).</summary>
@@ -140,12 +140,12 @@ public static class TerrainDecor
 
                 group.Clear();
                 uint rng = TerrainNoise.Hash(ci, cj, seed + 3) | 1u;
-                RockSize main = PickSize(source.mainSize, Next(ref rng));
+                RockGroup main = PickSize(source.mainSize, Next(ref rng));
                 // a main rock too large for its place in the cell is tried one size smaller
                 while (true)
                 {
                     TryPlace(shape, s, models, main, x, z, minX, minZ, cell, edits, group, rocks, ref rng);
-                    if (group.Count > 0 || main == RockSize.Small) break;
+                    if (group.Count > 0 || main == RockGroup.Small) break;
                     main--;
                 }
                 if (group.Count == 0) continue;
@@ -154,7 +154,7 @@ public static class TerrainDecor
                 for (int k = 0; k < count; k++)
                 {
                     // smaller rocks around the main one, one or two sizes below
-                    RockSize size = (RockSize)Mathf.Max(0, (int)main - 1 - (Next(ref rng) < 0.4f ? 1 : 0));
+                    RockGroup size = (RockGroup)Mathf.Max(0, (int)main - 1 - (Next(ref rng) < 0.4f ? 1 : 0));
                     float angle = Next(ref rng) * Mathf.PI * 2f;
                     float dist = group[0].radius * (1.2f + 1.6f * Next(ref rng)) + 0.5f;
                     float sx = x + Mathf.Cos(angle) * dist, sz = z + Mathf.Sin(angle) * dist;
@@ -204,7 +204,7 @@ public static class TerrainDecor
     }
 
     // Places one rock if it stays inside its cell, does not overlap the rocks of its group, and is away from the constructions
-    private static void TryPlace(TerrainShape shape, DecorSettings s, RockShape[][] models, RockSize size, float x, float z,
+    private static void TryPlace(TerrainShape shape, DecorSettings s, RockShape[][] models, RockGroup size, float x, float z,
         float minX, float minZ, float cell, IReadOnlyList<TerrainEditSaveData> edits,
         List<(Vector2 xz, float radius)> group, List<DecorRock> rocks, ref uint rng)
     {
@@ -244,22 +244,35 @@ public static class TerrainDecor
         group.Add((xz, radius));
         rocks.Add(new DecorRock
         {
-            size = size,
+            group = size,
             variant = variant,
             position = new Vector3(x, ground - bury - bottom, z),
             rotation = rotation,
-            scale = scale,
+            scale = Vector3.one * scale,
         });
     }
 
-    private static RockSize PickSize(Vector4 weights, float r)
+    /// <summary>Is the rock within reach of a construction (a saved terrain flattening)?</summary>
+    public static bool NearEdit(in DecorRock rock, RockShape[][] models, IReadOnlyList<TerrainEditSaveData> edits)
+    {
+        if (edits == null || edits.Count == 0) return false;
+        RockShape m = models[(int)rock.group][rock.variant];
+        float radius = new Vector2(m.extents.x * rock.scale.x, m.extents.z * rock.scale.z).magnitude;
+        var xz = new Vector2(rock.position.x, rock.position.z);
+        foreach (TerrainEditSaveData edit in edits)
+            if (edit.shape != TerrainEditSaveData.Legacy &&
+                Vector2.Distance(xz, new Vector2(edit.position.x, edit.position.z)) < TerrainFlattening.Reach(edit) + radius) return true;
+        return false;
+    }
+
+    private static RockGroup PickSize(Vector4 weights, float r)
     {
         float total = weights.x + weights.y + weights.z + weights.w;
         r *= total;
-        if ((r -= weights.x) < 0f) return RockSize.Small;
-        if ((r -= weights.y) < 0f) return RockSize.Medium;
-        if ((r -= weights.z) < 0f) return RockSize.Large;
-        return RockSize.Giant;
+        if ((r -= weights.x) < 0f) return RockGroup.Small;
+        if ((r -= weights.y) < 0f) return RockGroup.Medium;
+        if ((r -= weights.z) < 0f) return RockGroup.Large;
+        return RockGroup.Giant;
     }
 
     private static float SlopeAt(TerrainShape shape, float x, float z)

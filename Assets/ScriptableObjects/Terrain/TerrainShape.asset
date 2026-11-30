@@ -25,11 +25,13 @@ MonoBehaviour:
     _hillAreaSize: 1100
   _plateaus:
     _threshold: 0.1
-    _height: 60
+    _height: 100
     _strata: 4
     _edgeWidth: 0.15
     _canyonSize: 1200
-    _canyonWidth: 0.08
+    _canyonFloor: {x: 45, y: 110}
+    _canyonWallSlope: 65
+    _talusHeight: {x: 8, y: 14}
   _dunes:
     _basinThreshold: -0.12
     _basinDepth: 16
@@ -54,3 +56,12 @@ MonoBehaviour:
     - _cellSize: 70
       _chance: 0.15
     _maxRadius: 0.16
+  _biomes:
+    _cliffSlope: 35
+    _hillSlope: 9
+    _plateauTop: 0.85
+    _plateauEdge: 0.05
+    _foothillsBand: 0.06
+    _craterRim: 0.35
+    _sand: 0.5
+    _sediment: 0.5

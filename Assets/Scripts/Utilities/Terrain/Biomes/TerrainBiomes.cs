@@ -53,6 +53,7 @@ public class TerrainBiomes
     {
         if (p.sand > _s.Sand) return TerrainBiome.Dunes;
         if (p.sediment > _s.Sediment) return TerrainBiome.DryBed;
+        if (p.canyon > 0.5f) return TerrainBiome.Canyon;
         if (slope >= _s.CliffSlope) return TerrainBiome.Cliff;
         if (p.plateau >= _s.PlateauTop) return TerrainBiome.Plateau;
         if (p.plateau > _s.PlateauEdge) return TerrainBiome.Talus;

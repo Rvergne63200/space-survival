@@ -189,6 +189,29 @@ MonoBehaviour:
     _scale: {x: 0.7, y: 1.4}
     _buried: {x: 0.15, y: 0.35}
     _maxSlope: 30
+  canyonSettings:
+    _sampleStep: 8
+    _boxShrink: 0.85
+    _panPerCell: 3
+    _panHeight: 1.25
+    _panMinWall: 12
+    _panWidth: {x: 0.9, y: 1}
+    _panDepth: {x: 0.5, y: 0.95}
+    _panYaw: 20
+    _panLean: {x: 3, y: 16}
+    _panTop: {x: -1, y: 1.5}
+    _panFront: 40
+    _panFrontShare: 0.3
+    _coverDistance: 70
+    _holeMinPoints: 5
+    _fillPerCell: 6
+    _coneSpacing: 60
+    _coneRocks: {x: 8, y: 18}
+    _coneLength: {x: 12, y: 26}
+    _coneSpread: 35
+    _footChance: 0.3
+    _formationChance: 0.35
+    _formationSpacing: 110
   smallRocks:
   - {fileID: 919132149155446097, guid: edef0a5267b0b9d43933feb054a51dd0, type: 3}
   - {fileID: 919132149155446097, guid: fc592913a8ce0ff4e9771de5bda27d5b, type: 3}
@@ -206,4 +229,25 @@ MonoBehaviour:
   - {fileID: 919132149155446097, guid: 0608c280fff0d564a92f94ec2e420cf4, type: 3}
   - {fileID: 919132149155446097, guid: d699669f0d78bc844826c8b2e62b6624, type: 3}
   - {fileID: 919132149155446097, guid: 71db9b22ac4e9d14cb6e4af5fd18f79e, type: 3}
+  erodedRocks:
+  - {fileID: 919132149155446097, guid: 4aeca40ba4a5a624aa0f735c7f3e242b, type: 3}
+  - {fileID: 919132149155446097, guid: 792ce318a1844f84ab2d70aeac8b6ab7, type: 3}
+  - {fileID: 919132149155446097, guid: d9f2274eb2ee66d4382b9997508ea2d6, type: 3}
+  - {fileID: 919132149155446097, guid: 5cb2ed2bb5e75b54592b14a92bfbe2e1, type: 3}
+  - {fileID: 919132149155446097, guid: fadf536c432df234593084d6e826f534, type: 3}
+  - {fileID: 919132149155446097, guid: 9186d8f7e743dd645a418abe2d88aede, type: 3}
+  hoodooRocks:
+  - {fileID: 919132149155446097, guid: 0d1236b13f1ceb84184490563b57ddb2, type: 3}
+  - {fileID: 919132149155446097, guid: f21afd4fabc773643b8c7b9a6e59730c, type: 3}
+  balancedRocks:
+  - {fileID: 919132149155446097, guid: c6015ebd650d8024593f62d61fbb0bc1, type: 3}
+  spireRocks:
+  - {fileID: 919132149155446097, guid: 9f17cde1473e3f04aa150145291a2ccc, type: 3}
+  columnRocks:
+  - {fileID: 919132149155446097, guid: 5ef4b0f598b642a4f8a282f0409af36e, type: 3}
+  - {fileID: 919132149155446097, guid: 5e781d46484be5e4ab01c48ff27fded8, type: 3}
+  - {fileID: 919132149155446097, guid: 1157ada2de229784b8847ef65ef71f45, type: 3}
+  butteRocks:
+  - {fileID: 919132149155446097, guid: f771f38603e6b714fb190497c0c1a3d4, type: 3}
+  - {fileID: 919132149155446097, guid: 00ba086083710fe49b5824cf6b63263a, type: 3}
   smallRockColliders: 0

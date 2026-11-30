@@ -51,6 +51,9 @@ Méthode validée par l'utilisateur le 2026-11-26 sur la scène de référence `
 - Brume et lumière ambiante par biome : [[Atmosphère des biomes]].
 - Roches mates (brillance ~0,12) ; shader de roche triplanaire, strates et fondu au sol : [[05 - Shaders de fusion des rochers]] (en cours).
 
+## Dans le jeu
+- Codé le 2026-11-30 dans `TerrainCanyonDecor` (biome Canyon), avec les adaptations notées dans [[Objets du décor]] : géométrie des canyons lue sur le relief au lieu des cartes, ensemble indépendant maximal par cellules de 256 m au lieu d'un parcours dans l'ordre de la seed (sinon le résultat dépendrait de l'ordre de génération des chunks), boîtes orientées réduites au lieu du test des sommets.
+
 ## Limites connues
 - Les pans agrandis jusqu'à 4× ont une texture floue (4 à 10 px/m) et des sillons qui ne se raccordent pas d'un pan à l'autre : réglé par le shader de la note 05.
 - ~8 M de triangles sur 1 km² : LOD et instanciation obligatoires en procédural.

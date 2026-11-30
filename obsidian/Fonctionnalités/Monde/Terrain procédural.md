@@ -34,7 +34,12 @@ tags: [jeu-colonie, fonctionnalite, monde, terrain]
 - Un fichier par paysage dans `Features/`, avec sa section de réglages :
   - `TerrainRegions` : carte des régions sur environ 3 km (bas = bassins de sable, milieu = plaines, haut = plateaux) et position déformée pour les grandes formes ;
   - `TerrainPlains` : plaines à 120 m, ondulation douce et groupes de collines ;
-  - `TerrainPlateaus` : plateaux de 60 m, falaises en 4 paliers, coupés par des canyons ;
+  - `TerrainPlateaus` : plateaux de 100 m (60 m avant le 2026-11-30), falaises extérieures en 4 paliers, coupés par des canyons au profil de la scène `Exemple_01` (2026-11-30) :
+    - réseau : lignes de zéro d'un bruit de 1 200 m déformé (comme avant) ; distance à la ligne estimée par valeur / gradient dans l'espace déformé ;
+    - profil en mètres depuis la ligne : fond plat de 45 à 110 m de demi-largeur (bruit de 700 m) au niveau des plaines, talus de 8 à 14 m (méthode de [[07 - Habillage des falaises]] : ~37° en haut, plat au pied, bruit de 150 m), puis une seule paroi de 65° (55° jusqu'au 2026-11-30 : trop douce pour les pans de rochers presque droits) jusqu'au sommet, arrondie sur 6 m ;
+    - masque `canyon` (fond, talus et parois), roche sur les parois, et géométrie du canyon pour son habillage : `canyonFloor`, `canyonTop` (hauteurs du fond et du plateau), `canyonOffset` (distance au pied du talus, négative sur le fond), `canyonTalus` (longueur du talus) ([[Objets du décor]]) ;
+    - les parois dépassent 70° sur environ 3 % des canyons (l'estimation de distance se comprime par endroits ; `Exemple_01` a des parois aussi raides) ; essais écartés : gradient dans l'espace du monde (22 % au-dessus de 70°), projection sur la ligne par pas de Newton (sauts entre deux lignes près des embranchements, marches dans les parois) ;
+    - coût : ~11 µs par point sur les plateaux, ~7 µs ailleurs ;
   - `TerrainDunes` : bassins de sable 16 m plus bas, dunes dans le sens du vent (face douce au vent, face raide sous le vent) ;
   - `TerrainDryLakes` : fonds de lacs plats ; `TerrainDryRivers` : lits de rivières sinueux dans certaines zones de plaine ;
   - `TerrainCraters` : cratères sur 3 échelles de cellules (900, 260, 70 m), cuvette à fond plat, rebord et éjectas.
