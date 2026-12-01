@@ -22,8 +22,18 @@ public class TerrainGenerator : MonoBehaviour
     [Tooltip("Texels per side of the ground map of a chunk (power of two)")]
     [SerializeField] private int groundResolution = 64;
 
+    // Wind ripples of the terrain shader, by biome (TerrainRipples): mostly on the flat ground of the canyons
+    [Header("Sand ripples")]
+    [SerializeField] private RipplesSettings ripples = new RipplesSettings();
+
     private Terrain terrain;
     private TerrainShape shape;
+    private Texture2D rippleTexture;
+
+    private void OnDestroy()
+    {
+        if (rippleTexture != null) Destroy(rippleTexture);
+    }
     // World position (X, Z) of the south-west corner of the chunk
     private Vector2 origin;
 
@@ -68,8 +78,10 @@ public class TerrainGenerator : MonoBehaviour
         Task<float[,,]> groundsTask = layerCount > 1
             ? Task.Run(() => TerrainGrounds.Generate(shape, grounds, groundLayers, layerCount, origin, size, groundRes))
             : Task.FromResult<float[,,]>(null);
+        Task<float[]> ripplesTask = Task.Run(() => TerrainRipples.Generate(shape, ripples, origin, size));
         float[,] heights = await heightsTask;
         float[,,] groundMap = await groundsTask;
+        float[] rippleMask = await ripplesTask;
 
         if (this == null) return;
 
@@ -77,6 +89,11 @@ public class TerrainGenerator : MonoBehaviour
         if (groundMap != null)
         {
             data.SetAlphamaps(0, 0, groundMap);
+        }
+        if (rippleMask != null)
+        {
+            if (rippleTexture != null) Destroy(rippleTexture);
+            rippleTexture = TerrainRipples.Apply(terrain, ripples, rippleMask, origin, size);
         }
 
         // Saved terrain flattenings (constructions), before the objects are placed on the terrain

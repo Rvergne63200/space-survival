@@ -22,6 +22,12 @@ public class PlateausSettings
     [SerializeField] private float _canyonWallSlope = 65f;
     [Tooltip("Height of the talus at the foot of the walls, metres: min, max")]
     [SerializeField] private Vector2 _talusHeight = new Vector2(8f, 14f);
+    [Tooltip("Height of the bench between the lower wall and the upper step, as a part of the plateau height: min, max (~80 m for 100 m in Exemple_01)")]
+    [SerializeField] private Vector2 _benchHeight = new Vector2(0.75f, 0.85f);
+    [Tooltip("Width of the bench, metres: min, max (varied along the canyon; at or under 0 there is no bench, the upper step follows the wall)")]
+    [SerializeField] private Vector2 _benchWidth = new Vector2(-15f, 50f);
+    [Tooltip("Slope of the upper step, from the bench to the top of the plateau, degrees (30 to 45 in Exemple_01)")]
+    [SerializeField] private float _upperSlope = 40f;
 
     public float Threshold => _threshold;
     public float Height => _height;
@@ -31,18 +37,24 @@ public class PlateausSettings
     public Vector2 CanyonFloor => _canyonFloor;
     public float CanyonWallSlope => Mathf.Clamp(_canyonWallSlope, 20f, 70f);
     public Vector2 TalusHeight => _talusHeight;
+    public Vector2 BenchHeight => _benchHeight;
+    public Vector2 BenchWidth => _benchWidth;
+    public float UpperSlope => Mathf.Clamp(_upperSlope, 15f, 70f);
 }
 
 /// <summary>
 /// Plateaus in the high regions, cut by canyons down to the plains. The outer cliffs are stratified in terraces;
 /// the canyons follow the profile of the reference scene Exemple_01: a flat floor, a talus at the foot of the walls
-/// (steep at the top, flat at the foot), then a single wall up to the top of the plateau. Leaves the plateau and
+/// (steep at the top, flat at the foot), a steep lower wall up to a bench (~80 % of the height, 0 to 50 m wide), then
+/// a gentler upper step up to the top of the plateau. Leaves the plateau and
 /// canyon masks, and marks the cliffs and walls as rock.
 /// </summary>
 public class TerrainPlateaus : ITerrainFeature
 {
     private const float DistanceStep = 4f;     // step of the finite differences of the canyon distance, metres
     private const float TopRounding = 6f;      // the top edge of the walls is rounded over this height, metres
+    private const float BenchRounding = 3f;    // the edge of the bench is rounded over this height, metres
+    private const float BenchRise = 2f;        // the bench rises this much across its width, metres
 
     private readonly PlateausSettings _s;
     private readonly uint _seed;
@@ -68,8 +80,8 @@ public class TerrainPlateaus : ITerrainFeature
 
         float height = _s.Height * (1f + 0.15f * TerrainNoise.Fbm(p.x / 400f, p.z / 400f, _seed + 12, 2));
         // the canyons only exist in the plateaus (their distance is the costly part of the relief)
-        float cut = 1f, inCanyon = 0f, wall = 0f, offset = 0f, talus = 0f;
-        if (outer > 0f) cut = CanyonCut(p, height, out inCanyon, out wall, out offset, out talus);
+        float cut = 1f, inCanyon = 0f, wall = 0f, offset = 0f, talus = 0f, bench = 0f;
+        if (outer > 0f) cut = CanyonCut(p, height, out inCanyon, out wall, out offset, out talus, out bench);
         float floorHeight = p.height;
         p.height += height * terrace * cut;
 
@@ -87,14 +99,17 @@ public class TerrainPlateaus : ITerrainFeature
             p.canyonTop = floorHeight + height * terrace;
             p.canyonOffset = offset;
             p.canyonTalus = talus;
+            p.canyonBench = floorHeight + bench * terrace;
         }
         p.canyon = Mathf.Max(p.canyon, canyon);
     }
 
     // Fraction of the plateau height left by the canyons (0 on their floor, 1 outside), from the distance to the
     // nearest canyon line. inCanyon: 1 on the floor, the talus and the walls; wall: 1 on the walls; offset: distance
-    // from the foot of the talus (negative on the floor, metres); talus: length of the talus (metres)
-    private float CanyonCut(in TerrainPoint p, float height, out float inCanyon, out float wall, out float offset, out float talus)
+    // from the foot of the talus (negative on the floor, metres); talus: length of the talus (metres); bench: height of
+    // the bench above the floor (metres)
+    private float CanyonCut(in TerrainPoint p, float height, out float inCanyon, out float wall, out float offset, out float talus,
+        out float bench)
     {
         float d = CanyonDistance(p);
 
@@ -105,7 +120,16 @@ public class TerrainPlateaus : ITerrainFeature
             0.5f + 0.5f * TerrainNoise.Gradient(p.x / 150f, p.z / 150f, _seed + 22));   // 40 m in Exemple_01: too fast here, it moves the foot of the wall and steepens it
         float talusLength = talusHeight / 0.62f * 1.3f;
         float wallRise = Mathf.Tan(_s.CanyonWallSlope * Mathf.Deg2Rad);
-        float wallLength = Mathf.Max(0f, height - talusHeight) / wallRise;
+        float upperRise = Mathf.Tan(_s.UpperSlope * Mathf.Deg2Rad);
+
+        // Two levels (Exemple_01): the lower wall up to the bench, the bench, the upper step
+        bench = height * Mathf.Lerp(_s.BenchHeight.x, _s.BenchHeight.y,
+            0.5f + 0.5f * TerrainNoise.Fbm(p.x / 500f, p.z / 500f, _seed + 23, 2));
+        float benchWidth = Mathf.Max(0f, Mathf.Lerp(_s.BenchWidth.x, _s.BenchWidth.y,
+            0.5f + 0.5f * TerrainNoise.Fbm(p.x / 400f, p.z / 400f, _seed + 24, 2)));
+        float benchStart = talusLength + Mathf.Max(0f, bench - talusHeight) / wallRise;
+        float benchEnd = benchStart + benchWidth;
+        float upperLength = Mathf.Max(0f, height - bench - BenchRise) / upperRise;
 
         float s = d - floor;
         offset = s;
@@ -113,11 +137,20 @@ public class TerrainPlateaus : ITerrainFeature
         float h;
         if (s <= 0f) h = 0f;
         else if (s < talusLength) h = talusHeight * Mathf.Pow(s / talusLength, 1.6f);
-        else h = SmoothMin(talusHeight + (s - talusLength) * wallRise, height, TopRounding);
+        else
+        {
+            float lower = talusHeight + (s - talusLength) * wallRise;
+            float benchLine = bench + BenchRise * Mathf.Clamp01((s - benchStart) / Mathf.Max(1f, benchWidth));
+            float upper = bench + BenchRise + (s - benchEnd) * upperRise;
+            h = SmoothMin(lower, Mathf.Max(benchLine, upper), BenchRounding);
+            h = SmoothMin(h, height, TopRounding);
+        }
 
-        float end = floor + talusLength + wallLength;
+        float end = floor + benchEnd + upperLength;
         inCanyon = 1f - TerrainNoise.SmoothStep01(end, end + 20f, d);
-        wall = s > talusLength && h < height - 1f ? 1f : 0f;
+        bool onLower = s > talusLength && s < benchStart;
+        bool onUpper = s > benchEnd && h < height - 1f;
+        wall = onLower || onUpper ? 1f : 0f;
         return Mathf.Clamp01(h / Mathf.Max(1f, height));
     }
 

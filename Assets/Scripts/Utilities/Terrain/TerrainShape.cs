@@ -28,6 +28,7 @@ public class TerrainShape
             new TerrainDryLakes(settings.DryLakes, settings.Plains.BaseHeight, seed),
             new TerrainDryRivers(settings.DryRivers, seed),
             new TerrainCraters(settings.Craters, seed),
+            new TerrainGroundDetail(settings.GroundDetail, seed),
         };
         Biomes = new TerrainBiomes(settings.Biomes, settings.Plateaus);
     }

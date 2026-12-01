@@ -27,6 +27,7 @@ public struct TerrainPoint
     public float canyonTop;     // height of the plateau above it (metres)
     public float canyonOffset;  // distance from the foot of the talus: negative on the floor, then talus, then wall (metres)
     public float canyonTalus;   // length of the talus (metres): the wall starts at this offset
+    public float canyonBench;   // height of the bench between the lower wall and the upper step (metres)
 
     public TerrainSample ToSample() => new TerrainSample { height = height, sand = sand, sediment = sediment, rock = rock };
 }

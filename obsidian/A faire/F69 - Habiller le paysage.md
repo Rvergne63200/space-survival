@@ -18,6 +18,7 @@ Le paysage paraît encore un peu vide (retour de l'utilisateur, 2026-11-24, à r
   - canyons : adapter le relief pour se rapprocher d'`Exemple_01` (parois hautes d'un seul tenant, talus) (fait, première passe, voir [[R23 - Génération par grands biomes|R23]] ; à valider avant l'habillage) ; l'habillage de [[07 - Habillage des falaises]] ne s'applique qu'au biome Canyon pour l'instant (fait, première passe) ;
   - matériaux `Nature/Rock World Blend`, avec la fusion au sol adaptée aux chunks ([[F71 - Fusion des rochers dans le jeu|F71]]) ;
   - colliders sur tous les rochers sauf `Rock_Small`.
+- Retour de l'utilisateur (2026-12-01) : canyons validés en jeu pour l'instant. Reprendre **biome par biome** le type de rochers, les nuages de sable (`dustByBiome`, aujourd'hui partout) et les vagues de sable (`TerrainRipples`, aujourd'hui canyons et un peu les dunes) : chaque biome aura sa propre génération. Les falaises extérieures des plateaux n'ont plus de pans (réservés aux canyons) : à habiller avec les plateaux.
 - À discuter avec l'utilisateur avant de commencer : ce qui manque (sols, détails au sol, formations, végétation exclue, voir le game design).
 - Pistes *(proposition)* : sols peints selon les biomes ([[F30 - Biomes|F30]]), gravier et pierraille dans la texture du sol au pied des talus et autour des cratères, dômes de grès arrondis et alcôves (référence de Monument Valley), traces de vie ancienne ([[07 - Traces de vie ancienne]]), éléments de [[F67 - Éléments naturels 3D|F67]] encore à modéliser (basalte, météorites, croûtes de sel).
 

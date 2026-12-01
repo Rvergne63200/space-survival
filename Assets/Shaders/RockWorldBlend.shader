@@ -192,7 +192,8 @@ Shader "Nature/Rock World Blend"
         half3 GroundColor(float2 uv, float2 xz, float lod)
         {
             half4 c = tex2Dlod(_RockGroundControl, float4(uv, 0, 0));
-            float2 local = xz - _RockGroundRect.xy;
+            // world position, like the terrain shader Terrain/World UV Standard (the layers match between the chunks)
+            float2 local = xz;
             half3 col = c.r * tex2Dlod(_RockGroundSplat0, float4(local * _RockGroundST0.xy + _RockGroundST0.zw, 0, lod)).rgb
                       + c.g * tex2Dlod(_RockGroundSplat1, float4(local * _RockGroundST1.xy + _RockGroundST1.zw, 0, lod)).rgb
                       + c.b * tex2Dlod(_RockGroundSplat2, float4(local * _RockGroundST2.xy + _RockGroundST2.zw, 0, lod)).rgb
@@ -292,8 +293,11 @@ Shader "Nature/Rock World Blend"
             [branch] if (_RockGroundParams.z > 0.5)
             {
                 float2 uv = (p.xz - _RockGroundRect.xy) / _RockGroundRect.zw;
-                if (all(uv >= 0.0) && all(uv <= 1.0))
+                // a rock crossing the edge of its chunk (generated world) takes the heights of the edge, up to half a
+                // chunk away; farther, no blend
+                if (all(uv >= -0.5) && all(uv <= 1.5))
                 {
+                    uv = saturate(uv);
                     float groundY = _RockGroundParams.x + tex2Dlod(_RockGroundHeight, float4(uv, 0, 0)).r * _RockGroundParams.y;
                     float h = (p.y - groundY) / max(_BlendHeight, 0.01);
                     float edge = (Noise2(p.xz * 0.9 + p.y * 0.7) - 0.5) * _BlendNoise + (Noise2(p.xz * 0.15) - 0.5) * _BlendNoise;

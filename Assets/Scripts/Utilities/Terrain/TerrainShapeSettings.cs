@@ -28,6 +28,7 @@ public class TerrainShapeSettings : ScriptableObject
     [SerializeField] private DryLakesSettings _dryLakes = new DryLakesSettings();
     [SerializeField] private DryRiversSettings _dryRivers = new DryRiversSettings();
     [SerializeField] private CratersSettings _craters = new CratersSettings();
+    [SerializeField] private GroundDetailSettings _groundDetail = new GroundDetailSettings();
     [SerializeField] private BiomesSettings _biomes = new BiomesSettings();
 
     public RegionsSettings Regions => _regions;
@@ -37,5 +38,6 @@ public class TerrainShapeSettings : ScriptableObject
     public DryLakesSettings DryLakes => _dryLakes;
     public DryRiversSettings DryRivers => _dryRivers;
     public CratersSettings Craters => _craters;
+    public GroundDetailSettings GroundDetail => _groundDetail;
     public BiomesSettings Biomes => _biomes;
 }

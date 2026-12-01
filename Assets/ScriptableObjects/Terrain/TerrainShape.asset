@@ -32,6 +32,9 @@ MonoBehaviour:
     _canyonFloor: {x: 45, y: 110}
     _canyonWallSlope: 65
     _talusHeight: {x: 8, y: 14}
+    _benchHeight: {x: 0.75, y: 0.85}
+    _benchWidth: {x: -15, y: 50}
+    _upperSlope: 40
   _dunes:
     _basinThreshold: -0.12
     _basinDepth: 16
@@ -56,6 +59,13 @@ MonoBehaviour:
     - _cellSize: 70
       _chance: 0.15
     _maxRadius: 0.16
+  _groundDetail:
+    _amplitude: 1
+    _size: 18
+    _octaves: 2
+    _smoothGrounds: 0.25
+    _canyonFactor: 2
+    _plateauFactor: 2
   _biomes:
     _cliffSlope: 35
     _hillSlope: 9

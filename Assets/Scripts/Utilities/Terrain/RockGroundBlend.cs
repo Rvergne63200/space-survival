@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -81,7 +82,12 @@ public class RockGroundBlend : MonoBehaviour
         Shader.SetGlobalVector(ID_RECT, new Vector4(corner.x, corner.z, data.size.x, data.size.z));
         Shader.SetGlobalVector(ID_PARAMS, new Vector4(corner.y, data.size.y / HEIGHTMAP_MAX, 1f, 0f));
 
-        TerrainLayer[] layers = data.terrainLayers;
+        SetLayers(data.terrainLayers);
+    }
+
+    // The 4 first ground layers, as global values (the same for every chunk of the generated world)
+    public static void SetLayers(TerrainLayer[] layers)
+    {
         for (int i = 0; i < ID_SPLATS.Length; i++)
         {
             TerrainLayer layer = i < layers.Length ? layers[i] : null;
@@ -89,8 +95,29 @@ public class RockGroundBlend : MonoBehaviour
             Vector2 tile = layer != null ? layer.tileSize : Vector2.one;
             Vector2 offset = layer != null ? layer.tileOffset : Vector2.zero;
             Shader.SetGlobalTexture(ID_SPLATS[i], texture);
-            // Same placement as the terrain shader: uv = (position - corner) / tile size + offset / tile size
+            // Same placement as the terrain shader (World UV): uv = world position / tile size + offset / tile size
             Shader.SetGlobalVector(ID_SPLAT_ST[i], new Vector4(1f / tile.x, 1f / tile.y, offset.x / tile.x, offset.y / tile.y));
+        }
+    }
+
+    /// <summary>
+    /// Generated world (chunks): gives the terrain of a chunk to the rocks placed on it, in a property block of each
+    /// renderer (heightmap, splatmap, rectangle), instead of the global values of a single terrain. A rock that crosses
+    /// the edge of the chunk takes the heights of the edge on the other side (the shader clamps).
+    /// </summary>
+    public static void ApplyTo(Terrain terrain, IEnumerable<Renderer> renderers)
+    {
+        TerrainData data = terrain.terrainData;
+        Vector3 corner = terrain.transform.position;
+        var block = new MaterialPropertyBlock();
+        foreach (Renderer renderer in renderers)
+        {
+            renderer.GetPropertyBlock(block);
+            block.SetTexture(ID_HEIGHT, data.heightmapTexture);
+            block.SetTexture(ID_CONTROL, data.alphamapTextureCount > 0 ? data.GetAlphamapTexture(0) : Texture2D.blackTexture);
+            block.SetVector(ID_RECT, new Vector4(corner.x, corner.z, data.size.x, data.size.z));
+            block.SetVector(ID_PARAMS, new Vector4(corner.y, data.size.y / HEIGHTMAP_MAX, 1f, 0f));
+            renderer.SetPropertyBlock(block);
         }
     }
 }

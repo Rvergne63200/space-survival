@@ -17,6 +17,8 @@ Shader "Terrain/World UV Standard"
         _RippleShadow ("Ripple self-shadow darkening", Range(0, 1)) = 0.5
         _RippleWind ("Wind direction (x, z)", Vector) = (1, 0.3, 0, 0)
         _RippleLayers ("Ripples per layer (also grain, glints, patches)", Vector) = (1, 1, 0, 0)
+        [HideInInspector] _RippleMask ("Ripple mask by biome (set by code on the generated chunks)", 2D) = "white" {}
+        [HideInInspector] _RippleMaskRect ("Ripple mask rectangle (set by code)", Vector) = (0, 0, 0, 0)
 
         // Details of the sand (SandDetails); 0 = off
         _SandGrain ("Sand grain", Range(0, 2)) = 0

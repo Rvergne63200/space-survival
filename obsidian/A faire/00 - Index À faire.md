@@ -51,7 +51,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 - [[F32 - Ressources générées]] · Terrain
 - [[F67 - Éléments naturels 3D]] · Terrain
 - [[F69 - Habiller le paysage]] · Terrain
-- [[F71 - Fusion des rochers dans le jeu]] · Terrain
+- [[F71 - Fusion des rochers dans le jeu]] · Terrain · *en cours*
 - [[F65 - Intégration des modèles 3D]] · Modèles · *en cours*
 
 ## Optimisations

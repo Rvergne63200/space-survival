@@ -26,6 +26,25 @@ public class DecorSpawner : MonoBehaviour
     [Tooltip("Rock_Column_01-03, in order (the canyons use Rock_Column_03)")]
     [SerializeField] private GameObject[] columnRocks;
     [SerializeField] private GameObject[] butteRocks;
+    [Header("Dust clouds (sources of the sand storms)")]
+    [Tooltip("Dust cloud raised by the wind (DustCloudWind), as in the scene Exemple_01")]
+    [SerializeField] private GameObject dustCloud;
+    [Tooltip("One dust cloud per square of this size, metres (24 per km2 in Exemple_01)")]
+    [SerializeField] private float dustCellSize = 200f;
+    [Tooltip("Height of the dust clouds above the ground, metres")]
+    [SerializeField] private float dustHeight = 5f;
+    [Tooltip("No dust cloud on a slope steeper than this, degrees")]
+    [SerializeField] private float dustMaxSlope = 25f;
+    [Tooltip("Part of the squares that get a dust cloud, by biome of its point (a biome missing from the list: 1, every square)")]
+    [SerializeField] private BiomeDust[] dustByBiome;
+
+    [System.Serializable]
+    private struct BiomeDust
+    {
+        public TerrainBiome biome;
+        [Range(0f, 1f)] public float chance;
+    }
+
     [Tooltip("Keep the colliders of the small rocks (off: the player walks through them, cheaper)")]
     [SerializeField] private bool smallRockColliders = false;
 
@@ -33,12 +52,16 @@ public class DecorSpawner : MonoBehaviour
     private const string ColliderChild = "Collider";
 
     private readonly List<GameObject> spawned = new List<GameObject>();
+    private readonly List<Renderer> rockRenderers = new List<Renderer>();
 
     // The canyon dressing of the world, shared by the chunks (it memoizes the cells it computed)
     private static TerrainCanyonDecor canyonDecor;
     private static readonly object canyonLock = new object();
 
     public DecorSettings Settings => settings;
+
+    /// <summary>The rocks of an area (world X, Z) changed: placed on a chunk, or removed under a construction (minimap).</summary>
+    public static event System.Action<Rect> RocksChanged;
 
     // Called by TerrainGenerator.ev_OnTerminateGeneration (wired in the Chunk prefab), once the heights are generated
     public async void Spawn(TerrainData data)
@@ -77,6 +100,51 @@ public class DecorSpawner : MonoBehaviour
                     if (child.name == ColliderChild) Destroy(child.gameObject);
             }
             spawned.Add(rockObject);
+            rockRenderers.AddRange(rockObject.GetComponentsInChildren<Renderer>());
+        }
+
+        // Ground blend of the rocks (Nature/Rock World Blend): the terrain of this chunk under them
+        Terrain terrain = GetComponent<Terrain>();
+        if (terrain != null)
+        {
+            RockGroundBlend.SetLayers(terrain.terrainData.terrainLayers);     // the same for every chunk (cheap)
+            RockGroundBlend.ApplyTo(terrain, rockRenderers);
+        }
+        rockRenderers.Clear();
+
+        SpawnDustClouds(shape, origin, size);
+        RocksChanged?.Invoke(new Rect(origin, new Vector2(size, size)));
+    }
+
+    // One dust cloud per square, at a point drawn from the seed; the chunk that holds the point places it
+    private float DustChance(TerrainBiome biome)
+    {
+        if (dustByBiome != null)
+            foreach (BiomeDust d in dustByBiome)
+                if (d.biome == biome) return d.chance;
+        return 1f;
+    }
+
+    private void SpawnDustClouds(TerrainShape shape, Vector2 origin, float size)
+    {
+        if (dustCloud == null || dustCellSize <= 0f) return;
+        int x0 = Mathf.FloorToInt(origin.x / dustCellSize), x1 = Mathf.FloorToInt((origin.x + size) / dustCellSize);
+        int z0 = Mathf.FloorToInt(origin.y / dustCellSize), z1 = Mathf.FloorToInt((origin.y + size) / dustCellSize);
+        uint seed = shape.Seed + 5003u;
+        for (int j = z0; j <= z1; j++)
+        {
+            for (int i = x0; i <= x1; i++)
+            {
+                float x = (i + 0.1f + 0.8f * TerrainNoise.Hash01(i, j, seed)) * dustCellSize;
+                float z = (j + 0.1f + 0.8f * TerrainNoise.Hash01(i, j, seed + 1)) * dustCellSize;
+                if (x < origin.x || x >= origin.x + size || z < origin.y || z >= origin.y + size) continue;
+                float h = shape.Sample(x, z).height;
+                float gx = (shape.Sample(x + 2f, z).height - shape.Sample(x - 2f, z).height) / 4f;
+                float gz = (shape.Sample(x, z + 2f).height - shape.Sample(x, z - 2f).height) / 4f;
+                if (Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg > dustMaxSlope) continue;
+                if (TerrainNoise.Hash01(i, j, seed + 2) >= DustChance(shape.BiomeAt(x, z))) continue;
+                spawned.Add(Instantiate(dustCloud, new Vector3(x, h + dustHeight, z), Quaternion.identity, transform));
+            }
         }
     }
 
@@ -84,15 +152,20 @@ public class DecorSpawner : MonoBehaviour
     public void RemoveAround(Vector3 center, float reach)
     {
         var xz = new Vector2(center.x, center.z);
+        bool removed = false;
         for (int i = spawned.Count - 1; i >= 0; i--)
         {
             GameObject rock = spawned[i];
             if (rock == null) { spawned.RemoveAt(i); continue; }
             Vector3 p = rock.transform.position;
             if (Vector2.Distance(xz, new Vector2(p.x, p.z)) > reach + RadiusOf(rock)) continue;
+            // Destroy happens at the end of the frame: the collider leaves the physics now, before the minimap reads it
+            foreach (Collider collider in rock.GetComponentsInChildren<Collider>()) collider.enabled = false;
             Destroy(rock);
             spawned.RemoveAt(i);
+            removed = true;
         }
+        if (removed) RocksChanged?.Invoke(new Rect(xz - Vector2.one * reach, Vector2.one * reach * 2f));
     }
 
     private static float RadiusOf(GameObject rock)

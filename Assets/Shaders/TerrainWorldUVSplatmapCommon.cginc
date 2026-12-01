@@ -103,6 +103,17 @@ float _RippleWavelength;    // distance between two crests (m)
 float _RippleAlbedo;        // darkening of the troughs and lee sides
 float4 _RippleWind;         // xy: wind direction on the ground (x, z)
 float4 _RippleLayers;       // weight of the ripples on each of the 4 layers
+// Where the ripples are, by biome: a mask per chunk of the generated world (TerrainRipples, set by TerrainGenerator in a
+// property block of the terrain). White by default: the scenes made by hand keep the ripples of their layers.
+sampler2D _RippleMask;
+float4 _RippleMaskRect;     // xy: world (x, z) of the south-west corner of the chunk; z: 1 / size; w: resolution of the mask
+float RippleMask(float2 xz)
+{
+    if (_RippleMaskRect.w <= 0.0) return 1.0;
+    float2 uv = saturate((xz - _RippleMaskRect.xy) * _RippleMaskRect.z);
+    uv = (uv * (_RippleMaskRect.w - 1.0) + 0.5) / _RippleMaskRect.w;     // texel centres at the edges of the chunk
+    return tex2D(_RippleMask, uv).r;
+}
 
 float RippleHash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
 float RippleNoise(float2 p)
@@ -235,7 +246,9 @@ float3 SandRipples(float3 worldPos, float3 geomNormal, float layerWeight, out fl
             float ripple = A * RippleField(q.xz, dir, perp, wavelength);
             shadow = max(shadow, saturate((ripple - rayH) / max(A * 0.25, 1e-4)));
         }
-        shadow *= amp * marchFade;
+        // faded out as the sun reaches the plane of the ground: at grazing light every trough is in shadow, then the
+        // test stops at rise = 0, and the cut made a sharp line moving over the bumpy ground at sunset (2026-12-01)
+        shadow *= amp * marchFade * smoothstep(0.0, 0.25, rise);
     }
 
     // _RippleStrength: 1 = the slopes of the real relief
@@ -603,7 +616,7 @@ void SplatmapMix(Input IN, out half4 splat_control, out half weight, out fixed4 
 
     // Wind ripples (see SandRipples): the troughs and lee sides a bit darker
     float rippleShade, rippleShadow;
-    float sandWeight = dot(splat_control, _RippleLayers);
+    float sandWeight = dot(splat_control, _RippleLayers) * RippleMask(IN.worldXZ);
     float3 ripplePerturbation = SandRipples(float3(IN.worldXZ.x, IN.worldY, IN.worldXZ.y), geomNormal, sandWeight, rippleShade, rippleShadow);
     mixedDiffuse.rgb *= (1.0 + rippleShade * _RippleAlbedo) * (1.0 - rippleShadow * _RippleShadow);
     // Grain, glints, colour patches (see SandDetails)

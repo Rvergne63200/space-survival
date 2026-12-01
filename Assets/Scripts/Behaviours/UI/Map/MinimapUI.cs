@@ -27,6 +27,17 @@ public class MinimapUI : MonoBehaviour
     [SerializeField] private Color highColor = new Color(0.3f, 0.43f, 0.53f);
     [Range(0f, 1f)] [SerializeField] private float backgroundAlpha = 0.5f;
 
+    [Header("Relief")]
+    [Tooltip("Radius of the smoothing of the ground heights, metres: the small bumps no longer draw shading and contours")]
+    [SerializeField] private float reliefSmoothing = 6f;
+    [Tooltip("Decor rocks at least this tall are part of the relief, metres (0: none)")]
+    [SerializeField] private float minRockHeight = 2f;
+    [Tooltip("Smallest height difference between the low and the high colour, metres (a flat area keeps one colour)")]
+    [SerializeField] private float minTintRange = 20f;
+    [Tooltip("Delay before the tile is drawn again when rocks are placed or removed on it, seconds")]
+    [SerializeField] private float rockRefreshDelay = 0.5f;
+    private float rockRefreshTimer = -1f;
+
     private CameraMovement view;
 
     private Texture2D topography;
@@ -45,6 +56,26 @@ public class MinimapUI : MonoBehaviour
     private VisualElement north;
     private Label biomeLabel;
     private float biomeTimer;
+
+    private void OnEnable()
+    {
+        DecorSpawner.RocksChanged += OnRocksChanged;
+    }
+
+    private void OnDisable()
+    {
+        DecorSpawner.RocksChanged -= OnRocksChanged;
+    }
+
+    // Rocks placed or removed on the tile: drawn again after a short delay (the chunks around spawn one after the other)
+    private void OnRocksChanged(Rect area)
+    {
+        if (!hasTile || minRockHeight <= 0f) return;
+
+        var tile = new Rect(tileCenter - Vector2.one * tileSize * 0.5f, Vector2.one * tileSize);
+
+        if (tile.Overlaps(area) && rockRefreshTimer < 0f) rockRefreshTimer = rockRefreshDelay;
+    }
 
     private void OnDestroy()
     {
@@ -129,6 +160,10 @@ public class MinimapUI : MonoBehaviour
         {
             GenerateTile(position);
         }
+        else if (rockRefreshTimer >= 0f && (rockRefreshTimer -= Time.deltaTime) < 0f)
+        {
+            GenerateTile(tileCenter);
+        }
 
         // Biome under the player (to check the classification of the relief)
         biomeTimer -= Time.deltaTime;
@@ -179,6 +214,7 @@ public class MinimapUI : MonoBehaviour
     private void GenerateTile(Vector2 center)
     {
         hasTile = true;
+        rockRefreshTimer = -1f;
         tileCenter = center;
         tileSize = radius * tileFactor;
 
@@ -192,7 +228,12 @@ public class MinimapUI : MonoBehaviour
 
         float step = tileSize / topographyResolution;
         MapUtility.FillTopography(topography, center - new Vector2(tileSize, tileSize) * 0.5f, step, step, contours,
-            lowColor, highColor, backgroundAlpha);
+            lowColor, highColor, backgroundAlpha, new MapUtility.TopographyOptions
+            {
+                smoothing = reliefSmoothing,
+                minRockHeight = minRockHeight,
+                minTintRange = minTintRange,
+            });
         image.MarkDirtyRepaint();
     }
 

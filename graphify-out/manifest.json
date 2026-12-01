@@ -876,15 +876,15 @@
     "semantic_hash": "52214261b538a77b81a952b62d5cde28"
   },
   "Assets/Scripts/Behaviours/UI/Map/MapUtility.cs": {
-    "mtime": 1795461928.3220904,
-    "seen": 1795461980.1585782,
-    "ast_hash": "0637bd37de24a9d915c150b88ec3db26",
+    "mtime": 1796164101.9060483,
+    "seen": 1796164202.2013311,
+    "ast_hash": "8b32ca12f4bc79ca9936b826fc7eca47",
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/UI/Map/MinimapUI.cs": {
-    "mtime": 1795697903.6143618,
-    "seen": 1795697954.229082,
-    "ast_hash": "de0d942a007a0be38ebb12f8aa853376",
+    "mtime": 1796164132.2907107,
+    "seen": 1796164202.201333,
+    "ast_hash": "8f1f65b5360eb14d09ffa735c310acc2",
     "semantic_hash": ""
   },
   "Assets/Scripts/Behaviours/UI/Menu/BuildModeUI.cs": {
@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/00 - Index \u00c0 faire.md": {
-    "mtime": 1795699241.9937887,
-    "seen": 1795699273.3913023,
-    "ast_hash": "afebee2ed508c1c5a70e2004039b210e",
+    "mtime": 1796154893.031604,
+    "seen": 1796154902.0451963,
+    "ast_hash": "61852d677b5b8eef354517dc22aaa8da",
     "semantic_hash": ""
   },
   "obsidian/A faire/B03 - D\u00e9collage en haut des pentes.md": {
@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/F30 - Biomes.md": {
-    "mtime": 1795541644.9751947,
-    "seen": 1795541666.185469,
-    "ast_hash": "9d89bec63a65ff107438f42bb3be9270",
+    "mtime": 1796064137.962909,
+    "seen": 1796153970.0198712,
+    "ast_hash": "8c6360a336aee4827c37bcf4517d234c",
     "semantic_hash": ""
   },
   "obsidian/A faire/F31 - Structures g\u00e9n\u00e9r\u00e9es.md": {
@@ -2208,9 +2208,9 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interfaces/Minimap.md": {
-    "mtime": 1795697943.533784,
-    "seen": 1795697954.2293591,
-    "ast_hash": "ca767ee5d271b107236761010edbe160",
+    "mtime": 1796164192.1222956,
+    "seen": 1796164202.2016008,
+    "ast_hash": "fff578b0a94406b106119f7ff0916780",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Interfaces/Modes de jeu et interfaces.md": {
@@ -2310,15 +2310,15 @@
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Objets du d\u00e9cor.md": {
-    "mtime": 1796063516.472971,
-    "seen": 1796063536.7047744,
-    "ast_hash": "b2d4c80f4a51cecbfd3e260c0cff74ed",
+    "mtime": 1796154892.9466176,
+    "seen": 1796154902.0453632,
+    "ast_hash": "87a09cab1dcc519bd958611f8e516ddf",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Terrain proc\u00e9dural.md": {
-    "mtime": 1795541644.9726293,
-    "seen": 1795541666.1856241,
-    "ast_hash": "892c9bfc6fde195ed1649aa87eeb43da",
+    "mtime": 1796153951.6487806,
+    "seen": 1796153970.0200982,
+    "ast_hash": "92aadc6271abae1c82b5559c4715eb8e",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/\u00c9nergie/Appareils \u00e9lectriques.md": {
@@ -2502,9 +2502,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/01 - Organisation des dossiers.md": {
-    "mtime": 1796063517.189836,
-    "seen": 1796063536.7049587,
-    "ast_hash": "90b686743f7c0e6a6ecc1ba3ed1e1293",
+    "mtime": 1796065093.1454077,
+    "seen": 1796153970.0203931,
+    "ast_hash": "d4ddb213ca95b96e6c2c75e4685cbb58",
     "semantic_hash": ""
   },
   "obsidian/Instructions/Code/02 - Conventions de code.md": {
@@ -2844,9 +2844,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainShape.cs": {
-    "mtime": 1795541022.1875591,
-    "seen": 1795541358.945575,
-    "ast_hash": "12c2f5867509532755ed969aa4bcd6ca",
+    "mtime": 1796070992.5131326,
+    "seen": 1796153970.0198069,
+    "ast_hash": "cbe2256a0dffa63d122ac4177e31381e",
     "semantic_hash": ""
   },
   "obsidian/A faire/F67 - \u00c9l\u00e9ments naturels 3D.md": {
@@ -2862,9 +2862,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainCraters.cs": {
-    "mtime": 1795540973.505328,
-    "seen": 1795541358.9455569,
-    "ast_hash": "6b4eed35b19be63681ba744887e88f80",
+    "mtime": 1796063942.0656574,
+    "seen": 1796153970.019779,
+    "ast_hash": "eb9de1e0fed48af326d0cb30b7a5fee6",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainDryLakes.cs": {
@@ -2892,14 +2892,14 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainPlateaus.cs": {
-    "mtime": 1795540973.5075476,
-    "seen": 1795541358.9455638,
-    "ast_hash": "69bb99a96031a32d495451f4a77efcfc",
+    "mtime": 1796080453.6281195,
+    "seen": 1796153970.019791,
+    "ast_hash": "3174bf9b87d845d34e40a7b497167385",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Features/TerrainRegions.cs": {
-    "mtime": 1795540973.5075476,
-    "seen": 1795541358.9455652,
+    "mtime": 1796066415.8742485,
+    "seen": 1796153970.019793,
     "ast_hash": "4c0d7f0bd44e874dc8ccc5a82190e029",
     "semantic_hash": ""
   },
@@ -2910,9 +2910,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainPoint.cs": {
-    "mtime": 1795540973.5085535,
-    "seen": 1795541358.9455724,
-    "ast_hash": "b7291461222e078dc563ef009e6b4835",
+    "mtime": 1796080453.6281195,
+    "seen": 1796153970.019803,
+    "ast_hash": "2b0c3b226448f7674068ed5b9cfa6e5b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainSample.cs": {
@@ -2922,21 +2922,21 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainShapeSettings.cs": {
-    "mtime": 1795541015.617227,
-    "seen": 1795541358.945576,
-    "ast_hash": "817c0525bc865771ca7445c5edec23fd",
+    "mtime": 1796070992.472655,
+    "seen": 1796153970.0198088,
+    "ast_hash": "e00fe3f0165dc16c6a14031b49a17ae5",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/ChunkManager.cs": {
-    "mtime": 1795541085.0089772,
-    "seen": 1795541358.9455554,
-    "ast_hash": "858f8fd774d5aaed4a2ee9e57644f768",
+    "mtime": 1796064873.7188466,
+    "seen": 1796153970.0197713,
+    "ast_hash": "9ccc61e85155eaa4e1fa2b913330615c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/TerrainGenerator.cs": {
-    "mtime": 1795461804.1396065,
-    "seen": 1795462083.1929011,
-    "ast_hash": "83a8a225da035c0f75f5f40f3a30d344",
+    "mtime": 1796153478.3062809,
+    "seen": 1796153970.0197992,
+    "ast_hash": "e203da844a4ba95547813a5473f087b0",
     "semantic_hash": ""
   },
   "obsidian/A faire/F68 - Bras et corps du joueur.md": {
@@ -3582,21 +3582,21 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/Biomes/TerrainBiomes.cs": {
-    "mtime": 1795541014.785597,
-    "seen": 1795541358.945554,
-    "ast_hash": "860a80c5dc934e523881f60e4ae2c3e8",
+    "mtime": 1796065891.658901,
+    "seen": 1796153970.0197632,
+    "ast_hash": "21ca433dbbe8121ca23ffd82c983ae15",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Biomes du relief.md": {
-    "mtime": 1795697859.943681,
-    "seen": 1795697887.9575562,
-    "ast_hash": "3c888ae13edbda51e7b0fc14238caea2",
+    "mtime": 1796066552.240144,
+    "seen": 1796153970.0200844,
+    "ast_hash": "7d62e0b6b428e8d434355dfb6a43605a",
     "semantic_hash": ""
   },
   "obsidian/A faire/F69 - Habiller le paysage.md": {
-    "mtime": 1796063527.0127797,
-    "seen": 1796063536.7045698,
-    "ast_hash": "85b9a130351f12975ab4a148019b26be",
+    "mtime": 1796153951.649745,
+    "seen": 1796153970.0199142,
+    "ast_hash": "f323a539f14d2fa014f73356ce7f03c1",
     "semantic_hash": ""
   },
   "obsidian/Game Design/G\u00e9n\u00e9ration du monde/00 - Index G\u00e9n\u00e9ration du monde.md": {
@@ -3966,9 +3966,9 @@
     "semantic_hash": ""
   },
   "obsidian/A faire/R23 - G\u00e9n\u00e9ration par grands biomes.md": {
-    "mtime": 1795541652.9966688,
-    "seen": 1795541666.1855304,
-    "ast_hash": "56d37c08c94b60c9c197d67b9ce310a9",
+    "mtime": 1796066552.240144,
+    "seen": 1796153970.019958,
+    "ast_hash": "621237a6bf69da20fcde2b0b85f505e0",
     "semantic_hash": ""
   },
   "obsidian/Game Design/G\u00e9n\u00e9ration du monde/Grands biomes/00 - Index Grands biomes.md": {
@@ -4032,9 +4032,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/01 - Relief de base.md": {
-    "mtime": 1795544683.0247684,
-    "seen": 1795544707.0576527,
-    "ast_hash": "671688765ed2dd1ae8ede2cced9e3fc6",
+    "mtime": 1796080730.5954733,
+    "seen": 1796153970.0204232,
+    "ast_hash": "dd4e9ceb42a31634bc1706d20bbd7763",
     "semantic_hash": ""
   },
   "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/02 - Cartes d'analyse du relief.md": {
@@ -4536,9 +4536,9 @@
     "semantic_hash": ""
   },
   "obsidian/Instructions/G\u00e9n\u00e9ration du terrain/07 - Habillage des falaises.md": {
-    "mtime": 1795698577.1669712,
-    "seen": 1795698608.0690038,
-    "ast_hash": "26985a807b234e7d26821a159a579a7d",
+    "mtime": 1796068326.0645435,
+    "seen": 1796153970.020442,
+    "ast_hash": "cceb8a164459e81146fee87541166217",
     "semantic_hash": ""
   },
   "Assets/Terrain/Ground_RockWall_Albedo.png": {
@@ -4548,15 +4548,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/Terrain/RockGroundBlend.cs": {
-    "mtime": 1795699768.1498015,
-    "seen": 1795700209.0716593,
-    "ast_hash": "b8252b922c6fa32fadb2f3c6e0f40173",
+    "mtime": 1796154802.158813,
+    "seen": 1796154902.0451615,
+    "ast_hash": "03fcab64acaced75ca82510f81a9382f",
     "semantic_hash": ""
   },
   "obsidian/A faire/F71 - Fusion des rochers dans le jeu.md": {
-    "mtime": 1795739340.58255,
-    "seen": 1795739488.3359282,
-    "ast_hash": "5b416bd3b89cd8cc3ba2444ccdd771fe",
+    "mtime": 1796154892.9455924,
+    "seen": 1796154902.0452435,
+    "ast_hash": "6f6853de5bb6eae8f80fe609a959db4e",
     "semantic_hash": ""
   },
   "obsidian/Fonctionnalit\u00e9s/Monde/Rendu des rochers.md": {
@@ -4629,6 +4629,42 @@
     "mtime": 1795740643.4527292,
     "seen": 1795740703.1240454,
     "ast_hash": "155ffa03677042d8d053c420a55d3b72",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Biomes/TerrainGrounds.cs": {
+    "mtime": 1796064046.8736956,
+    "seen": 1796153970.0197668,
+    "ast_hash": "08c3c34734a668dc3a5477328d1d5d59",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Biomes/TerrainRipples.cs": {
+    "mtime": 1796153468.9081955,
+    "seen": 1796153970.0197692,
+    "ast_hash": "953a267c2e11458ca96157b03d87420e",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Decor/DecorSpawner.cs": {
+    "mtime": 1796164112.1421828,
+    "seen": 1796164202.2014198,
+    "ast_hash": "3fc1fd57d0aaac10ee4f2baf6d9585d2",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Decor/TerrainCanyonDecor.cs": {
+    "mtime": 1796153379.3112965,
+    "seen": 1796153970.0197754,
+    "ast_hash": "f8cc836ff23f15fb13b4d8db8901d006",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Decor/TerrainDecor.cs": {
+    "mtime": 1796068127.5496838,
+    "seen": 1796153970.019777,
+    "ast_hash": "93d11a1ab49feaf8a52fb939a209805f",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Utilities/Terrain/Features/TerrainGroundDetail.cs": {
+    "mtime": 1796153485.033931,
+    "seen": 1796153970.019787,
+    "ast_hash": "425329d570c144b42941535031b8d3f1",
     "semantic_hash": ""
   }
 }

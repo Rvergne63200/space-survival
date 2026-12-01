@@ -31,6 +31,24 @@ public static class MapUtility
     public static void FillTopography(Texture2D texture, Vector2 southWest, float stepX, float stepY, List<ContourSegment> contours,
         Color lowColor, Color highColor, float alpha)
     {
+        FillTopography(texture, southWest, stepX, stepY, contours, lowColor, highColor, alpha, new TopographyOptions());
+    }
+
+    // Reading of the relief (minimap): the fine relief of the ground smoothed away, the big rocks added on top, and a
+    // minimum height range for the tint (a flat area stays one colour instead of stretching a few metres to full contrast)
+    public struct TopographyOptions
+    {
+        // Radius of the smoothing of the ground heights, metres (0: none)
+        public float smoothing;
+        // Rocks of the decor at least this tall are added to the relief, metres (0: no rock)
+        public float minRockHeight;
+        // Smallest height difference between the low and the high colour, metres
+        public float minTintRange;
+    }
+
+    public static void FillTopography(Texture2D texture, Vector2 southWest, float stepX, float stepY, List<ContourSegment> contours,
+        Color lowColor, Color highColor, float alpha, TopographyOptions options)
+    {
         int width = texture.width;
         int height = texture.height;
         ChunkManager chunks = ChunkManager.Instance;
@@ -47,13 +65,28 @@ public static class MapUtility
             }
         });
 
+        // Two box blurs (close to a gaussian): the small bumps of the ground no longer draw shading and wavy contours
+        int blur = Mathf.RoundToInt(options.smoothing / Mathf.Max(stepX, stepY) * 0.5f);
+        if (blur >= 1)
+        {
+            BoxBlur(heights, blur);
+            BoxBlur(heights, blur);
+        }
+
+        // The tint range comes from the ground only: the rocks above take the high colour
         foreach (float value in heights)
         {
             minHeight = Mathf.Min(minHeight, value);
             maxHeight = Mathf.Max(maxHeight, value);
         }
 
-        float range = Mathf.Max(1f, maxHeight - minHeight);
+        if (options.minRockHeight > 0f)
+        {
+            AddRocks(heights, southWest, stepX, stepY, options.minRockHeight);
+        }
+
+        float range = Mathf.Max(Mathf.Max(1f, options.minTintRange), maxHeight - minHeight);
+        minHeight = (minHeight + maxHeight - range) * 0.5f;
         Color[] pixels = new Color[width * height];
         Vector3 light = new Vector3(-1f, 1.5f, 1f).normalized;
 
@@ -82,6 +115,78 @@ public static class MapUtility
         if (contours != null)
         {
             BuildContours(heights, southWest, stepX, stepY, contours);
+        }
+    }
+
+    // Box blur of radius r samples along x then y, the edges clamped
+    private static void BoxBlur(float[,] heights, int r)
+    {
+        int w = heights.GetLength(0);
+        int h = heights.GetLength(1);
+        float[] line = new float[Mathf.Max(w, h)];
+        float norm = 1f / (2 * r + 1);
+
+        for (int pass = 0; pass < 2; pass++)
+        {
+            int n = pass == 0 ? w : h;
+            int lines = pass == 0 ? h : w;
+
+            for (int l = 0; l < lines; l++)
+            {
+                for (int i = 0; i < n; i++) line[i] = pass == 0 ? heights[i, l] : heights[l, i];
+
+                float sum = 0f;
+                for (int k = -r; k <= r; k++) sum += line[Mathf.Clamp(k, 0, n - 1)];
+
+                for (int i = 0; i < n; i++)
+                {
+                    float value = sum * norm;
+                    if (pass == 0) heights[i, l] = value; else heights[l, i] = value;
+                    sum += line[Mathf.Min(i + r + 1, n - 1)] - line[Mathf.Max(i - r, 0)];
+                }
+            }
+        }
+    }
+
+    // The decor rocks (children of a DecorSpawner) at least minHeight tall raise the heights to their top: each collider
+    // is cast down on the samples under its bounds. The small rocks have no collider and stay out. Only the loaded chunks
+    // have rocks
+    private static readonly Collider[] overlap = new Collider[2048];
+
+    private static void AddRocks(float[,] heights, Vector2 southWest, float stepX, float stepY, float minHeight)
+    {
+        int w = heights.GetLength(0);
+        int h = heights.GetLength(1);
+        Vector2 size = new Vector2((w - 1) * stepX, (h - 1) * stepY);
+        Vector3 center = new Vector3(southWest.x + size.x * 0.5f, 0f, southWest.y + size.y * 0.5f);
+        int count = Physics.OverlapBoxNonAlloc(center, new Vector3(size.x * 0.5f, 5000f, size.y * 0.5f), overlap,
+            Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+
+        for (int c = 0; c < count; c++)
+        {
+            Collider collider = overlap[c];
+            Bounds bounds = collider.bounds;
+
+            if (collider is TerrainCollider || bounds.size.y < minHeight || collider.GetComponentInParent<DecorSpawner>() == null) continue;
+
+            int x0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.x - southWest.x) / stepX));
+            int x1 = Mathf.Min(w - 1, Mathf.CeilToInt((bounds.max.x - southWest.x) / stepX));
+            int y0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.z - southWest.y) / stepY));
+            int y1 = Mathf.Min(h - 1, Mathf.CeilToInt((bounds.max.z - southWest.y) / stepY));
+            float top = bounds.max.y + 1f;
+
+            for (int x = x0; x <= x1; x++)
+            {
+                for (int y = y0; y <= y1; y++)
+                {
+                    var ray = new Ray(new Vector3(southWest.x + x * stepX, top, southWest.y + y * stepY), Vector3.down);
+
+                    if (collider.Raycast(ray, out RaycastHit hit, bounds.size.y + 2f) && hit.point.y > heights[x, y])
+                    {
+                        heights[x, y] = hit.point.y;
+                    }
+                }
+            }
         }
     }
 

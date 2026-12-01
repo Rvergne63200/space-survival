@@ -200,6 +200,7 @@ MonoBehaviour:
     _panYaw: 20
     _panLean: {x: 3, y: 16}
     _panTop: {x: -1, y: 1.5}
+    _panStandOut: {x: 12, y: 24}
     _panFront: 40
     _panFrontShare: 0.3
     _coverDistance: 70
@@ -209,7 +210,9 @@ MonoBehaviour:
     _coneRocks: {x: 8, y: 18}
     _coneLength: {x: 12, y: 26}
     _coneSpread: 35
-    _footChance: 0.3
+    _footChance: 0.2
+    _boulderChance: 0.03
+    _rimChance: 0.08
     _formationChance: 0.35
     _formationSpacing: 110
   smallRocks:
@@ -250,4 +253,8 @@ MonoBehaviour:
   butteRocks:
   - {fileID: 919132149155446097, guid: f771f38603e6b714fb190497c0c1a3d4, type: 3}
   - {fileID: 919132149155446097, guid: 00ba086083710fe49b5824cf6b63263a, type: 3}
+  dustCloud: {fileID: 7841402862738473539, guid: 6893123081b9812449b5812ccefba6d6, type: 3}
+  dustCellSize: 200
+  dustHeight: 5
+  dustMaxSlope: 25
   smallRockColliders: 0

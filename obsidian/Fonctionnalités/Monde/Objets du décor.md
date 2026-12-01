@@ -30,6 +30,7 @@ Première passe de la méthode validée sur `Exemple_01` ([[07 - Habillage des f
 - `TerrainCanyonDecor` (`Decor/`) : un planificateur par monde, partagé par les chunks (`DecorSpawner`), fonction pure de la seed et de la position. Il lit la géométrie du canyon laissée par le relief (`TerrainPoint.canyonFloor`, `canyonTop`, `canyonOffset`, `canyonTalus`, voir [[Terrain procédural]]). Réglages `canyonSettings` du `DecorSpawner`.
 - **Cellules de 256 m** dont les étapes sont mémorisées (`Lazy`, vidées au-delà de 20 000 entrées) ; échantillons tous les 8 m ; chaque étape ne lit que les cellules voisines : le résultat ne dépend jamais de l'ordre de génération des chunks. Un chunk prend les pièces dont la position est chez lui.
 - **Pas de contrainte de chevauchement** entre les pans et les blocs des parois (choix de l'utilisateur, 2026-11-30, après deux essais ratés : ensemble indépendant maximal, puis test sur la seule partie visible) : un pan par carré d'un tiers de cellule (~85 m, `panPerCell`), une pièce de comblement par carré d'un sixième (`fillPerCell`). Les petites pièces gardent un test (sphère contre boîte réduite à 85 %) pour ne pas tomber à l'intérieur d'un gros rocher.
+- **Seulement dans les canyons** (2026-12-01) : les pans et le comblement ne se posent que là où le masque `canyon` dépasse 0,5. Avant, il en apparaissait sur les falaises extérieures des plateaux près des sorties de canyon (masque faible mais non nul), que l'utilisateur a vus hors des canyons ; ces falaises seront habillées biome par biome ([[F69 - Habiller le paysage|F69]]).
 - **Pans** (`Rock_Eroded_04-06`), règle d'`Exemple_01` (note 07), reprise le 2026-11-30 après le retour de l'utilisateur (« ça ne ressemble pas à l'exemple, les rochers sont dans le terrain ») :
   - candidat : point de paroi à mi-hauteur (± 8 %) ; dans chaque carré, celui de plus haute priorité qui se construit ;
   - hauteur 1,25 × la paroi (± 5 %), largeur 0,9 à 1 × l'échelle de hauteur, **profondeur 0,5 à 0,95 × l'échelle de hauteur** (échelles relevées sur les pans d'`Exemple_01`) ;
@@ -47,6 +48,23 @@ Première passe de la méthode validée sur `Exemple_01` ([[07 - Habillage des f
 - Mesuré (seed 1234, 2026-11-30) : sur 0,6 km² autour de x −1 800, z 300, 101 pans et blocs, tous adossés à une paroi ; tous les points de paroi de plus de 45° ont un pan à moins de 80 m. Rendus 3D faits dans l'éditeur (sans brume ni post-traitement) : les parois sont des murs de rochers ; une paroi de cul-de-sac est restée nue dans un rendu, cause non trouvée.
 - Coût : ~0,7 s pour 1 km² en parallèle au premier calcul, en tâche de fond ; les cellules déjà calculées sont réutilisées.
 - Pas encore vu en jeu ; matériaux Standard (fusion : [[F71 - Fusion des rochers dans le jeu|F71]]).
+
+### Deux niveaux, éboulements et poussière (2026-12-01)
+- Chaque échantillon sait sur quel niveau il est (`canyonBench`, tolérance de 3 m pour les bosses du sol) : sous la banquette, le niveau bas (fond → banquette) ; au-dessus, la marche haute (banquette → plateau). Les pans, le comblement et les cônes suivent le niveau du point : les pans de la paroi basse s'arrêtent à la banquette, ceux de la marche haute vont de la banquette au plateau.
+- **Éboulements** (demande de l'utilisateur : « plus de roche, par regroupements, proches des parois ») : groupes d'un rocher principal et de 2 à 7 plus petits, de 8 à 45 m du pied des parois et sur la banquette ; gros près de la paroi (Giant / Large), plus petits en s'éloignant ; chance 0,2 par échantillon (un sur deux).
+- **Blocs isolés** de 1 à 2 m (`Rock_Medium` × 0,6-1,1 ou `Rock_Small` × 2,2-3,2), un peu partout sur le fond et la banquette, chance 0,03 par échantillon.
+- **Haut des falaises** : groupes de blocs détachés sur les 25 premiers mètres du plateau derrière la crête, chance 0,08 (un échantillon sur deux).
+- Les « blocs au pied » d'avant sont remplacés par les éboulements.
+- Mesuré (seed 1234, 0,6 km² autour de x −1 800, z 300) : 860 pièces (316 Small, 240 Medium, 129 Large, 14 Giant, 127 pans et blocs, 31 cheminées de fée…), aucune ne flotte (9 points de la base contrôlés) ; 2,5 s au premier calcul.
+
+## Nuages de poussière (sources des tempêtes de sable, 2026-12-01)
+- `DecorSpawner.SpawnDustClouds` : le prefab `Assets/Particles/TestParticles.prefab` (`DustCloudWind`, piloté par le vent de `WeatherSystem`), comme dans `Exemple_01` (24 par km², 5 m au-dessus du sol).
+- Un nuage par carré de 200 m (`dustCellSize`), à un point tiré de la seed, 5 m au-dessus du sol généré (`dustHeight`), jamais sur une pente de plus de 25° ; posé par le chunk qui contient le point, détruit avec lui. Partout, pas seulement dans les canyons.
+- Par biome (2026-12-01) : `dustByBiome` donne, pour un biome, la part des carrés qui reçoivent un nuage (biome du point tiré) ; un biome absent de la liste : tous. Liste vide pour l'instant (même densité partout), à régler biome par biome ([[F69 - Habiller le paysage|F69]]).
+
+## Matériau des rochers (2026-12-01)
+- Les rochers générés utilisent le shader `Nature/Rock World Blend` ([[Rendu des rochers]]) : leurs matériaux `M_Rock_*` y sont passés ([[F71 - Fusion des rochers dans le jeu|F71]]).
+- Fusion au sol par chunk : après la pose, `DecorSpawner` appelle `RockGroundBlend.ApplyTo(terrain, renderers)`, qui donne à chaque rocher le terrain de son chunk dans un bloc de propriétés ; le bas du rocher prend la couleur du sol sur 2,5 m.
 
 ## Cailloux ramassables (retirés)
 - Les cailloux ramassables (`Rock_03_LOD2`, 0,1 % par m², composant `PickupSpawner` du prefab `Chunk`) ont été retirés le 2026-11-30 à la demande de l'utilisateur, avec leur script. L'item `Rock` (`0_Rock`) reste, pour les recettes.

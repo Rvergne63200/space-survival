@@ -49,9 +49,13 @@ public class CanyonDecorSettings
     [Tooltip("Half angle of the fan of a cone, degrees")]
     [SerializeField] private float _coneSpread = 35f;
 
-    [Header("Blocks at the foot")]
-    [Tooltip("Chance of a block per sample near the foot of the walls (every third sample)")]
-    [SerializeField] private float _footChance = 0.3f;
+    [Header("Rockfall (corridors and cliff tops)")]
+    [Tooltip("Chance of a group of fallen rocks per floor sample 8 to 45 m from the foot of the walls (every second sample)")]
+    [SerializeField] private float _footChance = 0.2f;
+    [Tooltip("Chance of a lone boulder of 1 to 2 m per sample of the floor and the bench")]
+    [SerializeField] private float _boulderChance = 0.03f;
+    [Tooltip("Chance of a group of loose blocks per sample of the top of the cliffs, 25 m behind the crest (every second sample)")]
+    [SerializeField] private float _rimChance = 0.08f;
 
     [Header("Formations (hoodoos, spires, buttes)")]
     [Tooltip("Chance of a formation per floor sample (every fifth sample)")]
@@ -79,6 +83,8 @@ public class CanyonDecorSettings
     public Vector2 ConeLength => _coneLength;
     public float ConeSpread => _coneSpread;
     public float FootChance => _footChance;
+    public float RimChance => _rimChance;
+    public float BoulderChance => _boulderChance;
     public float FormationChance => _formationChance;
     public float FormationSpacing => _formationSpacing;
 }
@@ -97,6 +103,7 @@ public sealed class TerrainCanyonDecor
 {
     private const float Cell = 256f;
     private const float HoleRadius = 20f;
+    private const float LevelTolerance = 3f;    // a point within this height of the bench is on it, metres (the ground has bumps)
 
     private const int StageWalls = 0, StagePans = 1, StageUncovered = 2, StageFills = 3, StageSmall = 4;
 
@@ -139,9 +146,10 @@ public sealed class TerrainCanyonDecor
     {
         public Vector3 point;       // on the terrain
         public Vector3 normal;      // horizontal, towards the canyon (downhill)
-        public float floor, top, offset, talus;
+        public float floor, top, offset, talus;   // floor and top of the level of the point (lower wall or upper step)
         public int gx, gz;          // global sample indices
-        public bool onWall;         // between the talus and the top
+        public bool onWall;         // on the lower wall or the upper step
+        public bool onBench;        // on the bench between the two levels
         public float Height => top - floor;
     }
 
@@ -189,19 +197,28 @@ public sealed class TerrainCanyonDecor
                 int gx = gx0 + i, gz = gz0 + j;
                 float x = gx * step, z = gz * step;
                 TerrainPoint p = _shape.SampleRelief(x, z);
-                if (p.canyon <= 0.5f) continue;
+                if (p.canyon <= 0.05f) continue;
                 Vector3 normal = Downhill(x, z);
+                // Two levels: up to the bench (lower wall), then from the bench to the top (upper step)
+                bool pastTalus = p.canyonOffset >= p.canyonTalus;
+                bool upper = pastTalus && p.height > p.canyonBench - LevelTolerance;
+                float floor = upper ? p.canyonBench : p.canyonFloor;
+                float top = upper ? p.canyonTop : p.canyonBench;
+                bool onBench = upper && p.height < p.canyonBench + LevelTolerance && SlopeAt(x, z) < 25f;
                 walls.Add(new Wall
                 {
                     point = new Vector3(x, p.height, z),
                     normal = normal,
-                    floor = p.canyonFloor,
-                    top = p.canyonTop,
+                    floor = floor,
+                    top = top,
                     offset = p.canyonOffset,
                     talus = p.canyonTalus,
                     gx = gx,
                     gz = gz,
-                    onWall = p.canyonOffset >= p.canyonTalus && p.height < p.canyonTop - 2f,
+                    // pans only inside a canyon: where a canyon opens on the plains the outer cliffs of the plateau
+                    // keep a weak canyon mask, and they are not dressed yet (biome by biome later)
+                    onWall = p.canyon > 0.5f && pastTalus && !onBench && p.height < top - 2f && p.height > floor + (upper ? LevelTolerance : 0f),
+                    onBench = onBench,
                 });
             }
         }
@@ -460,7 +477,9 @@ public sealed class TerrainCanyonDecor
         var placed = new List<(Vector3 c, float r)>();
         var bounds = new Rect(cx * Cell, cz * Cell, Cell, Cell);
         AddCones(cx, cz, big, placed, bounds, items);
-        AddFootBlocks(cx, cz, big, placed, bounds, items);
+        AddRockfall(cx, cz, big, placed, bounds, items);
+        AddBoulders(cx, cz, big, placed, bounds, items);
+        AddRimBlocks(cx, cz, big, placed, bounds, items);
         AddFormations(cx, cz, big, placed, bounds, items);
         return items;
     });
@@ -522,17 +541,76 @@ public sealed class TerrainCanyonDecor
         return count;
     }
 
-    private void AddFootBlocks(int cx, int cz, List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items)
+    // Fallen rocks in the corridors: groups of all sizes in front of the walls, larger near them
+    private void AddRockfall(int cx, int cz, List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items)
     {
         foreach (Wall w in Walls(cx, cz))
         {
-            if (((w.gx + w.gz * 7) % 3) != 0) continue;
-            if (w.offset < -15f || w.offset > w.talus * 0.6f) continue;
+            bool corridor = w.offset <= -8f && w.offset >= -45f;
+            if (((w.gx + w.gz) & 1) != 0 || !(corridor || w.onBench)) continue;
             if (TerrainNoise.Hash01(w.gx, w.gz, _seed + 7) >= _s.FootChance) continue;
             uint rng = Rng(w.gx, w.gz, 8);
-            RockGroup g = Next(ref rng) < 0.6f ? RockGroup.Large : RockGroup.Giant;
-            TryRock(g, w.point.x, w.point.z, Mathf.Lerp(0.8f, 1.4f, Next(ref rng)), Next(ref rng) * 360f,
-                0.5f, Mathf.Lerp(0.2f, 0.4f, Next(ref rng)), ref rng, big, placed, bounds, items);
+            // 0 near the wall, 1 far (the bench is narrow: near the upper step everywhere)
+            float far = corridor ? Mathf.InverseLerp(-8f, -45f, w.offset) : 0.3f * Next(ref rng);
+            RockGroup main = PickGroup(Next(ref rng), Mathf.Lerp(0.05f, 0.35f, far), Mathf.Lerp(0.25f, 0.45f, far),
+                Mathf.Lerp(0.45f, 0.2f, far), Mathf.Lerp(0.25f, 0f, far));
+            AddGroup(main, w.point, 2 + (int)(Next(ref rng) * 6f), ref rng, big, placed, bounds, items, 0.5f);
+        }
+    }
+
+    // A few lone boulders of 1 to 2 m anywhere on the floor and the bench
+    private void AddBoulders(int cx, int cz, List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items)
+    {
+        foreach (Wall w in Walls(cx, cz))
+        {
+            if (!(w.offset <= -8f || w.onBench)) continue;
+            if (TerrainNoise.Hash01(w.gx, w.gz, _seed + 14) >= _s.BoulderChance) continue;
+            uint rng = Rng(w.gx, w.gz, 15);
+            bool medium = Next(ref rng) < 0.6f;
+            float x = w.point.x + (Next(ref rng) - 0.5f) * _s.SampleStep, z = w.point.z + (Next(ref rng) - 0.5f) * _s.SampleStep;
+            TryRock(medium ? RockGroup.Medium : RockGroup.Small, x, z,
+                medium ? Mathf.Lerp(0.6f, 1.1f, Next(ref rng)) : Mathf.Lerp(2.2f, 3.2f, Next(ref rng)), Next(ref rng) * 360f,
+                0.5f, Mathf.Lerp(0.15f, 0.3f, Next(ref rng)), ref rng, big, placed, bounds, items);
+        }
+    }
+
+    // Loose blocks on the top of the cliffs, up to 25 m behind the crest
+    private void AddRimBlocks(int cx, int cz, List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items)
+    {
+        foreach (Wall w in Walls(cx, cz))
+        {
+            if (((w.gx + w.gz) & 1) != 0 || w.point.y < w.top - 3f || w.offset < w.talus) continue;
+            if (TerrainNoise.Hash01(w.gx, w.gz, _seed + 12) >= _s.RimChance) continue;
+            uint rng = Rng(w.gx, w.gz, 13);
+            RockGroup main = PickGroup(Next(ref rng), 0.1f, 0.4f, 0.4f, 0.1f);
+            AddGroup(main, w.point, (int)(Next(ref rng) * 4f), ref rng, big, placed, bounds, items, 0.02f);
+        }
+    }
+
+    private static RockGroup PickGroup(float r, float small, float medium, float large, float giant)
+    {
+        r *= small + medium + large + giant;
+        if ((r -= small) < 0f) return RockGroup.Small;
+        if ((r -= medium) < 0f) return RockGroup.Medium;
+        if ((r -= large) < 0f) return RockGroup.Large;
+        return RockGroup.Giant;
+    }
+
+    // A main rock and smaller ones around it (one or two sizes below)
+    private void AddGroup(RockGroup main, Vector3 at, int satellites, ref uint rng, List<Box> big, List<(Vector3 c, float r)> placed,
+        Rect bounds, List<DecorRock> items, float minCanyon)
+    {
+        int before = items.Count;
+        TryRock(main, at.x, at.z, Mathf.Lerp(0.8f, 1.4f, Next(ref rng)), Next(ref rng) * 360f, 0.5f,
+            Mathf.Lerp(0.2f, 0.4f, Next(ref rng)), ref rng, big, placed, bounds, items, -1, minCanyon);
+        if (items.Count == before) return;
+        float radius = placed[placed.Count - 1].r;
+        for (int k = 0; k < satellites; k++)
+        {
+            var size = (RockGroup)Mathf.Max(0, (int)main - 1 - (Next(ref rng) < 0.4f ? 1 : 0));
+            float angle = Next(ref rng) * Mathf.PI * 2f, dist = radius * (1.3f + 1.7f * Next(ref rng)) + 0.5f;
+            TryRock(size, at.x + Mathf.Cos(angle) * dist, at.z + Mathf.Sin(angle) * dist, Mathf.Lerp(0.7f, 1.3f, Next(ref rng)),
+                Next(ref rng) * 360f, 0.5f, Mathf.Lerp(0.15f, 0.35f, Next(ref rng)), ref rng, big, placed, bounds, items, -1, minCanyon);
         }
     }
 
@@ -597,7 +675,7 @@ public sealed class TerrainCanyonDecor
     // Places one rock on the canyon floor or talus if it stays in the cell, in a canyon, and touches nothing.
     // align: part of the terrain normal followed (0 = upright); buried: part of its height under the ground
     private void TryRock(RockGroup group, float x, float z, float scale, float yaw, float align, float buried, ref uint rng,
-        List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items, int forcedVariant = -1)
+        List<Box> big, List<(Vector3 c, float r)> placed, Rect bounds, List<DecorRock> items, int forcedVariant = -1, float minCanyon = 0.5f)
     {
         RockShape[] variants = _models[(int)group];
         if (variants == null || variants.Length == 0) return;
@@ -607,7 +685,7 @@ public sealed class TerrainCanyonDecor
         float radius = new Vector2(m.extents.x, m.extents.z).magnitude * scale;
         if (x - radius < bounds.xMin || x + radius > bounds.xMax || z - radius < bounds.yMin || z + radius > bounds.yMax) return;
         TerrainPoint p = _shape.SampleRelief(x, z);
-        if (p.canyon <= 0.5f) return;
+        if (p.canyon <= minCanyon) return;
 
         Vector3 normal = TerrainNormal(x, z);
         Quaternion rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, normal), align)
