@@ -20,6 +20,14 @@ public class PlateausSettings
     [SerializeField] private Vector2 _canyonFloor = new Vector2(45f, 110f);
     [Tooltip("Slope of the canyon walls in the heightmap, degrees (the rock kit covers them). The distance to the canyon line is an estimate: some walls come out steeper, keep under ~70° there")]
     [SerializeField] private float _canyonWallSlope = 65f;
+    [Tooltip("The walls are this much gentler in places, degrees (varied along the canyon, never steeper than the wall slope)")]
+    [SerializeField] private float _wallSlopeVariation = 9f;
+    [Tooltip("Thickness of the rock layers of the lower wall, metres: min, max (each layer = a steep face, then a narrow ledge)")]
+    [SerializeField] private Vector2 _wallStrata = new Vector2(11f, 18f);
+    [Tooltip("The foot of the walls moves back and forth by this much, metres (spurs and recesses, ~110 m apart)")]
+    [SerializeField] private float _wallOutline = 6f;
+    [Tooltip("Bumps on the faces of the walls, metres (~18 m wide)")]
+    [SerializeField] private float _wallRoughness = 1.2f;
     [Tooltip("Height of the talus at the foot of the walls, metres: min, max")]
     [SerializeField] private Vector2 _talusHeight = new Vector2(8f, 14f);
     [Tooltip("Height of the bench between the lower wall and the upper step, as a part of the plateau height: min, max (~80 m for 100 m in Exemple_01)")]
@@ -36,6 +44,10 @@ public class PlateausSettings
     public float CanyonSize => _canyonSize;
     public Vector2 CanyonFloor => _canyonFloor;
     public float CanyonWallSlope => Mathf.Clamp(_canyonWallSlope, 20f, 70f);
+    public float WallSlopeVariation => Mathf.Clamp(_wallSlopeVariation, 0f, 30f);
+    public Vector2 WallStrata => _wallStrata;
+    public float WallOutline => Mathf.Max(0f, _wallOutline);
+    public float WallRoughness => Mathf.Max(0f, _wallRoughness);
     public Vector2 TalusHeight => _talusHeight;
     public Vector2 BenchHeight => _benchHeight;
     public Vector2 BenchWidth => _benchWidth;
@@ -55,6 +67,9 @@ public class TerrainPlateaus : ITerrainFeature
     private const float TopRounding = 6f;      // the top edge of the walls is rounded over this height, metres
     private const float BenchRounding = 3f;    // the edge of the bench is rounded over this height, metres
     private const float BenchRise = 2f;        // the bench rises this much across its width, metres
+    private const float TalusRounding = 3f;    // the top of the talus bends into the wall over this height, metres
+    private const float StrataFace = 1.15f;    // slope of the faces of the rock layers, times the wall ramp (under ~70°)
+    private const float StrataLedge = 0.4f;    // slope of their ledges, times the wall ramp (~40° on a 65° wall)
 
     private readonly PlateausSettings _s;
     private readonly uint _seed;
@@ -111,7 +126,8 @@ public class TerrainPlateaus : ITerrainFeature
     private float CanyonCut(in TerrainPoint p, float height, out float inCanyon, out float wall, out float offset, out float talus,
         out float bench)
     {
-        float d = CanyonDistance(p);
+        // Spurs and recesses (2026-12-02): the whole profile moves back and forth along the canyon
+        float d = CanyonDistance(p) + _s.WallOutline * TerrainNoise.Fbm(p.x / 110f, p.z / 110f, _seed + 25, 2);
 
         float floor = Mathf.Lerp(_s.CanyonFloor.x, _s.CanyonFloor.y,
             0.5f + 0.5f * TerrainNoise.Fbm(p.x / 700f, p.z / 700f, _seed + 21, 2));
@@ -119,7 +135,10 @@ public class TerrainPlateaus : ITerrainFeature
         float talusHeight = Mathf.Lerp(_s.TalusHeight.x, _s.TalusHeight.y,
             0.5f + 0.5f * TerrainNoise.Gradient(p.x / 150f, p.z / 150f, _seed + 22));   // 40 m in Exemple_01: too fast here, it moves the foot of the wall and steepens it
         float talusLength = talusHeight / 0.62f * 1.3f;
-        float wallRise = Mathf.Tan(_s.CanyonWallSlope * Mathf.Deg2Rad);
+        // the walls are gentler in places, never steeper than set (the distance estimate already steepens some)
+        float wallSlope = _s.CanyonWallSlope - _s.WallSlopeVariation *
+            (0.5f + 0.5f * TerrainNoise.Fbm(p.x / 260f, p.z / 260f, _seed + 26, 2));
+        float wallRise = Mathf.Tan(wallSlope * Mathf.Deg2Rad);
         float upperRise = Mathf.Tan(_s.UpperSlope * Mathf.Deg2Rad);
 
         // Two levels (Exemple_01): the lower wall up to the bench, the bench, the upper step
@@ -134,12 +153,19 @@ public class TerrainPlateaus : ITerrainFeature
         float s = d - floor;
         offset = s;
         talus = talusLength;
+        // Talus: ~37° at the top, flat at the foot; past its top it goes on at 37° under the wall
+        float talusCurve = s < talusLength
+            ? talusHeight * Mathf.Pow(Mathf.Max(0f, s) / talusLength, 1.6f)
+            : talusHeight + (s - talusLength) * 1.6f * talusHeight / talusLength;
         float h;
         if (s <= 0f) h = 0f;
-        else if (s < talusLength) h = talusHeight * Mathf.Pow(s / talusLength, 1.6f);
+        else if (s < talusLength - TalusRounding * 3f) h = talusCurve;
         else
         {
             float lower = talusHeight + (s - talusLength) * wallRise;
+            lower = Strata(lower, p, talusHeight, bench);
+            // the top of the talus bends into the wall instead of a sharp angle (2026-12-02)
+            lower = SmoothMax(talusCurve, lower, TalusRounding);
             float benchLine = bench + BenchRise * Mathf.Clamp01((s - benchStart) / Mathf.Max(1f, benchWidth));
             float upper = bench + BenchRise + (s - benchEnd) * upperRise;
             h = SmoothMin(lower, Mathf.Max(benchLine, upper), BenchRounding);
@@ -151,7 +177,34 @@ public class TerrainPlateaus : ITerrainFeature
         bool onLower = s > talusLength && s < benchStart;
         bool onUpper = s > benchEnd && h < height - 1f;
         wall = onLower || onUpper ? 1f : 0f;
+
+        // Bumps on the rock faces, from the top of the talus to the top edge (not on the floor nor the plateau)
+        float faces = TerrainNoise.SmoothStep01(talusHeight, talusHeight + 8f, h) * (1f - TerrainNoise.SmoothStep01(height - 10f, height - 2f, h));
+        h += faces * _s.WallRoughness * TerrainNoise.Fbm(p.x / 18f, p.z / 18f, _seed + 27, 2);
+
         return Mathf.Clamp01(h / Mathf.Max(1f, height));
+    }
+
+    // Rock layers of the lower wall (2026-12-02): the straight ramp becomes steep faces (×StrataFace of its slope)
+    // separated by narrow ledges (×StrataLedge), at the same world heights on both sides of a canyon, gently dipping.
+    // The mean slope is unchanged and the ramp is kept as is near the talus and the bench, so they do not move
+    private float Strata(float x, in TerrainPoint p, float talusHeight, float bench)
+    {
+        float window = TerrainNoise.SmoothStep01(talusHeight, talusHeight + 10f, x) * (1f - TerrainNoise.SmoothStep01(bench - 10f, bench, x));
+        if (window <= 0f) return x;
+        float thickness = Mathf.Lerp(_s.WallStrata.x, _s.WallStrata.y,
+            0.5f + 0.5f * TerrainNoise.Fbm(p.x / 600f, p.z / 600f, _seed + 28, 2));
+        if (thickness < 2f) return x;
+        // world height of the point, the layers dip by a few metres over a few hundred
+        float y = p.height + x + 4f * TerrainNoise.Fbm(p.x / 300f, p.z / 300f, _seed + 29, 2);
+        float u = y / thickness;
+        u -= Mathf.Floor(u);
+        // the face takes (1 - ledge) of the layer, the ledge the rest, so that a whole layer rises by its thickness
+        const float ledge = (StrataFace - 1f) / (StrataFace - StrataLedge);
+        float offset = u < 1f - ledge
+            ? (StrataFace - 1f) * u
+            : (StrataFace - 1f) * (1f - ledge) - (1f - StrataLedge) * (u - (1f - ledge));
+        return x + window * offset * thickness;
     }
 
     // Distance (metres) to the nearest canyon line: the zero lines of a distorted noise, as value / gradient in the
@@ -177,4 +230,7 @@ public class TerrainPlateaus : ITerrainFeature
         float h = Mathf.Clamp01(0.5f + 0.5f * (b - a) / k);
         return Mathf.Lerp(b, a, h) - k * h * (1f - h);
     }
+
+    // Smooth maximum of a and b, rounded over k
+    private static float SmoothMax(float a, float b, float k) => -SmoothMin(-a, -b, k);
 }

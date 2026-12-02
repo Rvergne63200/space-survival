@@ -151,6 +151,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 734431898}
+  - {fileID: 1457062624}
   - {fileID: 1336205866}
   - {fileID: 665834134}
   - {fileID: 1240813254}
@@ -251,7 +252,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &734431896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -808,6 +809,492 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefab: {fileID: 9063360765937022082, guid: c4c05dd7da298874cb34d6d37753a606, type: 3}
+--- !u!1 &1457062623
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1457062624}
+  - component: {fileID: 1457062627}
+  - component: {fileID: 1457062626}
+  - component: {fileID: 1457062625}
+  m_Layer: 0
+  m_Name: PlayerManager (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1457062624
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457062623}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 437489374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1457062625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457062623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 382b3a67d13c01e4a83fa770065aa22c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraManager: {fileID: 1336205867}
+  prefab: {fileID: 8774627701926431398, guid: 0b69f9f6c6b0f1443b76d40c763d9d9c, type: 3}
+  inventory: {fileID: 1457062627}
+  stats: {fileID: 1457062626}
+  deathBagPrefab: {fileID: 4101000000000000001, guid: 09acd80faf5b47489a7ab1f665f5db26, type: 3}
+  ev_updatePlayerContext:
+    m_PersistentCalls:
+      m_Calls: []
+  ev_spawnPlayer:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1457062626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457062623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68880755869cfbc469d4434e81245470, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats:
+  - _key: 0
+    _value:
+      ev_updateValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateMaxValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateRecuperation:
+        m_PersistentCalls:
+          m_Calls: []
+      baseRegeneration: 10
+      _value: 100
+      _maxValue: 100
+  - _key: 1
+    _value:
+      ev_updateValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateMaxValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateRecuperation:
+        m_PersistentCalls:
+          m_Calls: []
+      baseRegeneration: 10
+      _value: 100
+      _maxValue: 100
+  - _key: 2
+    _value:
+      ev_updateValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateMaxValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateRecuperation:
+        m_PersistentCalls:
+          m_Calls: []
+      baseRegeneration: 10
+      _value: 100
+      _maxValue: 100
+  - _key: 3
+    _value:
+      ev_updateValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateMaxValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateRecuperation:
+        m_PersistentCalls:
+          m_Calls: []
+      baseRegeneration: 10
+      _value: 100
+      _maxValue: 100
+  - _key: 4
+    _value:
+      ev_updateValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateMaxValue:
+        m_PersistentCalls:
+          m_Calls: []
+      ev_updateRecuperation:
+        m_PersistentCalls:
+          m_Calls: []
+      baseRegeneration: 10
+      _value: 100
+      _maxValue: 100
+  vitalStats: 020000000300000004000000
+  emptyVitalDamage: 1
+--- !u!114 &1457062627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457062623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c90ee05d14f4aca439ef205f7b8c0c24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _content:
+    ev_Update:
+      m_PersistentCalls:
+        m_Calls: []
+    _slots:
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    _maxSize: 32
+  size: 0
+  ev_UpdateIsOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  ev_UpdateHandedIndex:
+    m_PersistentCalls:
+      m_Calls: []
+  draggingSlot:
+    _ev_update:
+      m_PersistentCalls:
+        m_Calls: []
+    _item:
+      _data: {fileID: 0}
+      _gaugeSet: 0
+      _gauge: 0
+    _quantity: 0
+  _toolBar:
+    ev_Update:
+      m_PersistentCalls:
+        m_Calls: []
+    _slots:
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    - _ev_update:
+        m_PersistentCalls:
+          m_Calls: []
+      _item:
+        _data: {fileID: 0}
+        _gaugeSet: 0
+        _gauge: 0
+      _quantity: 0
+    _maxSize: 6
 --- !u!1 &2045110001
 GameObject:
   m_ObjectHideFlags: 0

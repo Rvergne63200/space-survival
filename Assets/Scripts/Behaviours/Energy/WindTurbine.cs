@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Wind turbine (placed item 33, prefab Prefabs/Environment/Energy/WindTurbine): a generator whose power follows the wind
-// of the WeatherSystem. The model (Resources/Models/Machines/WindTurbine) is moved by its WindTurbineAnimator, on the model child:
+// Wind turbine (placed item 33, prefab Prefabs/Environment/Energy/WindTurbine): a generator whose power follows the local wind
+// at its place (WeatherSystem.WindAt, relief included). The model (Resources/Models/Machines/WindTurbine) is moved by its WindTurbineAnimator, on the model child:
 // - On: it deploys (mast, then blades), its nacelle turns to face the wind and its rotor turns with the wind. Off (or held
 //   off by a distribution panel): it slows down, folds its blades and lowers its mast
 // - Power: "generation" (the max) x a curve of the wind speed: nothing under "cutInSpeed", full from "ratedSpeed"
@@ -38,7 +38,10 @@ public class WindTurbine : EnergyGenerator
         if (turbineAnimator == null) Debug.LogWarning(name + ": no WindTurbineAnimator on the model, the wind turbine gives nothing", this);
     }
 
-    private static float Wind => WeatherSystem.Instance != null ? WeatherSystem.Instance.WindSpeed : 0f;
+    // Local wind at the turbine (WeatherSystem.WindAt: turned and scaled by the relief, so the place matters: more in a
+    // canyon along the wind or on a top, little at the bottom of a canyon across it or behind a hill)
+    private Vector3 localWind;
+    private float Wind => localWind.magnitude;
 
     private void Update()
     {
@@ -48,6 +51,7 @@ public class WindTurbine : EnergyGenerator
             return;
         }
 
+        localWind = WeatherSystem.Instance != null ? WeatherSystem.Instance.WindAt(transform.position) : Vector3.zero;
         float wind = Wind;
 
         if (wind > cutOutSpeed) protecting = true;
@@ -63,7 +67,7 @@ public class WindTurbine : EnergyGenerator
             else turbineAnimator.Fold();
         }
 
-        if (WeatherSystem.Instance != null) turbineAnimator.SetWindDirection(WeatherSystem.Instance.WindFrom);
+        if (wind > 0.01f) turbineAnimator.SetWindDirection(-localWind / wind);
 
         turbineAnimator.WindStrength = Mathf.Min(4f, rotorSpeedAtRated * wind / Mathf.Max(ratedSpeed, 0.01f));
 

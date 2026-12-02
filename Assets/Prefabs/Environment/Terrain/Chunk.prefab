@@ -143,6 +143,18 @@ MonoBehaviour:
     _hillDust: {x: 0.1, y: 0.45}
     _nuanceSize: 90
   groundResolution: 64
+  ripples:
+    _canyon: 1
+    _dunes: 0.2
+    _fadeFrom: 8
+    _fadeTo: 18
+    _resolution: 33
+    _strength: 1
+    _wavelength: 1
+    _height: 0.06
+    _albedo: 0.05
+    _softness: 1
+    _shadow: 0
 --- !u!114 &3015637043068668077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,4 +269,6 @@ MonoBehaviour:
   dustCellSize: 200
   dustHeight: 5
   dustMaxSlope: 25
+  dustByBiome: []
+  spawnBudget: 2
   smallRockColliders: 0

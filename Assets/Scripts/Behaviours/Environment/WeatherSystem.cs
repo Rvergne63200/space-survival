@@ -4,8 +4,13 @@ using UnityEngine;
 // Nothing is saved: the weather is drawn from the world seed and the time of the world (DayNightCycle), so the same time
 // of the same world always has the same weather, and a reloaded game finds the weather it left.
 // - Wind: its speed (m/s) and the direction it comes from drift slowly (Perlin noise over the game hours), from "calmWind"
-//   to "strongWind". It rises before a storm and reaches "stormWind" during it, coming from the side of the storm.
-//   Used by the wind turbines
+//   to "strongWind", the direction within "prevailingSpread" of the prevailing wind of the world. It rises before a
+//   storm and reaches "stormWind" during it, coming from the side of the storm (also around the prevailing wind)
+// - Local wind (WindAt): the weather wind turned and scaled by the relief (TerrainWind: canyons, tops, lee shelter,
+//   slopes), with a slow noise over zones of about "localNoiseSize" metres. Cached by cell of "windCellSize" metres,
+//   computed again when the weather wind turned more than "reliefRecomputeAngle". Used by the wind turbines, the dust
+//   clouds and the blowing sand
+// - Sand by biome (SandDensity): how much sand the wind raises in each biome (dust clouds, blowing sand)
 // - Storms: each day from day 2 has a "stormChance" chance of a storm, at a random hour, lasting "minStormHours" to
 //   "maxStormHours" game hours (a storm may go on past midnight). It is announced "warningHours" before (message to the
 //   player, the haze thickens and the sky darkens a little), grows in "rampHours", then calms down in "rampHours"
@@ -36,6 +41,47 @@ public class WeatherSystem : MonoBehaviour
     [SerializeField] private float directionPeriod = 16f;
     // Share of the storm wind already blowing at the end of the warning
     [Range(0f, 1f)] [SerializeField] private float warningWind = 0.35f;
+
+    [Header("Wind map")]
+    [Tooltip("Without a generated world (scenes made by hand): direction the prevailing wind comes from, degrees")]
+    [SerializeField] private float fallbackPrevailingFrom = 60f;
+    [Tooltip("Without a generated world: how far the weather wind turns on each side of the prevailing wind, degrees")]
+    [SerializeField] private float fallbackPrevailingSpread = 70f;
+    [Tooltip("Size of the zones of the slow local noise of the wind, metres")]
+    [SerializeField] private float localNoiseSize = 1500f;
+    [Tooltip("Turn of the wind by the local noise, at most, degrees")]
+    [SerializeField] private float localNoiseAngle = 20f;
+    [Tooltip("Change of the wind speed by the local noise, at most (0.25: +/- 25 %)")]
+    [SerializeField] private float localNoiseSpeed = 0.25f;
+    [Tooltip("Game hours over which the local noise changes")]
+    [SerializeField] private float localNoisePeriod = 1f;
+    [Tooltip("Cell of the cache of the relief effect, metres")]
+    [SerializeField] private float windCellSize = 16f;
+    [Tooltip("The relief effect of a cell is computed again when the weather wind turned more than this, degrees")]
+    [SerializeField] private float reliefRecomputeAngle = 5f;
+
+    [Header("Sand by biome")]
+    [Tooltip("How much sand the wind raises, by biome (dust clouds, blowing sand). A biome missing from the list: 1")]
+    [SerializeField] private BiomeSand[] sandByBiome =
+    {
+        new BiomeSand { biome = TerrainBiome.Canyon, density = 1f },
+        new BiomeSand { biome = TerrainBiome.Dunes, density = 1f },
+        new BiomeSand { biome = TerrainBiome.DryBed, density = 0.6f },
+        new BiomeSand { biome = TerrainBiome.CraterRim, density = 0.5f },
+        new BiomeSand { biome = TerrainBiome.Plains, density = 0.4f },
+        new BiomeSand { biome = TerrainBiome.Foothills, density = 0.3f },
+        new BiomeSand { biome = TerrainBiome.Hills, density = 0.3f },
+        new BiomeSand { biome = TerrainBiome.Talus, density = 0.3f },
+        new BiomeSand { biome = TerrainBiome.Cliff, density = 0.3f },
+        new BiomeSand { biome = TerrainBiome.Plateau, density = 0.2f },
+    };
+
+    [System.Serializable]
+    private struct BiomeSand
+    {
+        public TerrainBiome biome;
+        [Range(0f, 2f)] public float density;
+    }
 
     [Header("Storms (game hours)")]
     [Range(0f, 1f)] [SerializeField] private float stormChance = 0.3f;
@@ -72,6 +118,8 @@ public class WeatherSystem : MonoBehaviour
     // "Legacy Shaders/Particles/Alpha Blended" (set here so that it is included in the builds)
     [SerializeField] private Shader dustShader;
     [SerializeField] private float dustRate = 900f;
+    [Tooltip("Seconds for the amount of blowing sand to follow a change (a cell of the wind map, a biome)")]
+    [SerializeField] private float dustSmoothing = 1.5f;
     // Half size of the box around the camera where the sand appears
     [SerializeField] private float dustRadius = 10f;
     [SerializeField] private Color dustColor = new Color(0.85f, 0.62f, 0.4f, 0.55f);
@@ -113,6 +161,18 @@ public class WeatherSystem : MonoBehaviour
     // Warning: 0 (not coming) to 1 (starting now)
     private float warning;
     private float windAngle;
+    private double windTime;
+
+    // Cache of the relief effect on the wind, by cell (key: packed cell coordinates)
+    private struct ReliefCell { public float angle; public WindRelief relief; }
+    private readonly System.Collections.Generic.Dictionary<long, ReliefCell> reliefCache = new System.Collections.Generic.Dictionary<long, ReliefCell>();
+    private TerrainShape reliefShape;
+    private const int RELIEF_CACHE_MAX = 60000;
+
+    // Blowing sand: biome under the camera (read a few times per second) and smoothed amount
+    private float cameraSand = 1f;
+    private float cameraSandTimer;
+    private float dustAmount;
     // Direction the wind of the current (or coming) storm comes from (NaN: no storm)
     private float stormFromAngle = float.NaN;
     private double lastTime = double.NaN;
@@ -147,6 +207,73 @@ public class WeatherSystem : MonoBehaviour
     public float WindSpeed => windSpeed;
     public Vector3 WindFrom => Quaternion.Euler(0f, windAngle, 0f) * Vector3.forward;
     public Vector3 WindVelocity => -WindFrom * windSpeed;
+
+    // Prevailing wind of the world: from the seed (TerrainWind), else the fallback of the scene
+    private static TerrainShape WorldShape => ChunkManager.Instance != null ? ChunkManager.Instance.Shape : null;
+    public float PrevailingFrom => WorldShape != null ? WorldShape.Wind.PrevailingFrom : fallbackPrevailingFrom;
+    private float PrevailingSpread => WorldShape != null ? WorldShape.Wind.Settings.PrevailingSpread : fallbackPrevailingSpread;
+
+    /// <summary>
+    /// Velocity of the air (m/s, world, horizontal) at a position: the weather wind turned and scaled by the relief
+    /// (TerrainWind, without a generated world: no relief) and by the slow local noise.
+    /// </summary>
+    public Vector3 WindAt(Vector3 position)
+    {
+        Vector2 blow = TerrainWind.BlowToward(windAngle);
+        WindRelief relief = ReliefAt(position.x, position.z, blow);
+
+        // Slow noise over zones, drifting with the time
+        float size = Mathf.Max(localNoiseSize, 1f);
+        float t = (float)(windTime / Mathf.Max(localNoisePeriod, 0.01f) % 10000.0);
+        uint seed = unchecked((uint)Seed) + 9173u;
+        float nx = position.x / size, nz = position.z / size;
+        float turn = Mathf.Clamp(TerrainNoise.Gradient(nx + t * 0.37f, nz - t * 0.23f, seed), -1f, 1f) * localNoiseAngle;
+        float gust = Mathf.Clamp(TerrainNoise.Gradient(nx - t * 0.29f + 31.7f, nz + t * 0.41f, seed + 1u), -1f, 1f) * localNoiseSpeed;
+
+        Vector3 direction = Quaternion.Euler(0f, turn, 0f) * new Vector3(relief.direction.x, 0f, relief.direction.y);
+        return direction * (windSpeed * relief.factor * Mathf.Max(0f, 1f + gust));
+    }
+
+    /// <summary>How much sand the wind raises in a biome (multiplier, 1 = the reference: canyons, dunes).</summary>
+    public float SandDensity(TerrainBiome biome)
+    {
+        if (sandByBiome != null)
+            foreach (BiomeSand b in sandByBiome)
+                if (b.biome == biome) return b.density;
+        return 1f;
+    }
+
+    /// <summary>How much sand the wind raises at a position (its biome; 1 without a biome).</summary>
+    public float SandDensityAt(Vector3 position)
+    {
+        return BiomeAtmosphere.TryGetBiomeAt(position.x, position.z, out TerrainBiome biome) ? SandDensity(biome) : 1f;
+    }
+
+    // Relief effect, cached by cell: computed again when the weather wind turned more than reliefRecomputeAngle
+    private WindRelief ReliefAt(float x, float z, Vector2 blow)
+    {
+        TerrainShape shape = WorldShape;
+        if (shape == null) return WindRelief.None(blow);
+
+        if (shape != reliefShape || reliefCache.Count > RELIEF_CACHE_MAX)
+        {
+            reliefCache.Clear();
+            reliefShape = shape;
+        }
+
+        float cell = Mathf.Max(windCellSize, 1f);
+        int cx = Mathf.FloorToInt(x / cell), cz = Mathf.FloorToInt(z / cell);
+        long key = ((long)cx << 32) ^ (uint)cz;
+
+        if (reliefCache.TryGetValue(key, out ReliefCell cached) && Mathf.Abs(Mathf.DeltaAngle(cached.angle, windAngle)) <= reliefRecomputeAngle)
+        {
+            return cached.relief;
+        }
+
+        WindRelief relief = shape.Wind.At((cx + 0.5f) * cell, (cz + 0.5f) * cell, blow);
+        reliefCache[key] = new ReliefCell { angle = windAngle, relief = relief };
+        return relief;
+    }
 
     // Multipliers of the weather (1: clear): power of the solar panels, sun light, sky exposure, ambient light
     public float SolarFactor => Mathf.Lerp(1f, stormSolar, storm);
@@ -286,7 +413,7 @@ public class WeatherSystem : MonoBehaviour
             Exists = true,
             Start = start,
             End = start + duration,
-            FromAngle = (float)random.NextDouble() * 360f
+            FromAngle = PrevailingFrom + ((float)random.NextDouble() * 2f - 1f) * PrevailingSpread
         };
     }
 
@@ -357,7 +484,9 @@ public class WeatherSystem : MonoBehaviour
         float stormShare = Mathf.Max(storm, warning * warningWind);
         windSpeed = Mathf.Lerp(speed, stormWind, stormShare);
 
-        float angle = testWindOverride ? testWindFrom : angleNoise * 720f;
+        // Around the prevailing wind (Perlin noise is mostly within 0.2..0.8: stretched to reach the spread)
+        float swing = Mathf.Clamp((angleNoise - 0.5f) * 3f, -1f, 1f);
+        float angle = testWindOverride ? testWindFrom : PrevailingFrom + swing * PrevailingSpread;
 
         if (!float.IsNaN(stormFromAngle))
         {
@@ -365,6 +494,7 @@ public class WeatherSystem : MonoBehaviour
         }
 
         windAngle = Mathf.Repeat(angle, 360f);
+        windTime = now;
     }
 
     // ---------- Messages ----------
@@ -537,14 +667,26 @@ public class WeatherSystem : MonoBehaviour
         if (dust == null) return;
 
         bool indoor = CameraIndoor(out Camera camera);
-        float amount = camera != null && !indoor ? storm * storm : 0f;
+        Vector3 velocity = camera != null ? WindAt(camera.transform.position) : WindVelocity;
 
-        dustEmission.rateOverTime = dustRate * amount;
+        // Biome under the camera, a few times per second
+        cameraSandTimer -= Time.deltaTime;
+        if (camera != null && cameraSandTimer <= 0f)
+        {
+            cameraSandTimer = 0.5f;
+            cameraSand = SandDensityAt(camera.transform.position);
+        }
+
+        // The storm, scaled by the local wind (sheltered canyon floor: little sand) and by the sand of the biome
+        float local = windSpeed > 0.01f ? Mathf.Clamp(velocity.magnitude / windSpeed, 0f, 1.6f) : 1f;
+        float target = camera != null && !indoor ? storm * storm * local * cameraSand : 0f;
+        dustAmount = Mathf.MoveTowards(dustAmount, target, Time.deltaTime / Mathf.Max(dustSmoothing, 0.01f));
+
+        dustEmission.rateOverTime = dustRate * dustAmount;
 
         if (camera == null) return;
 
         // Centered on the camera, a little upwind so that the sand crosses the view
-        Vector3 velocity = WindVelocity;
         dust.transform.position = camera.transform.position - velocity.normalized * dustRadius * 0.5f;
 
         dustVelocity.x = new ParticleSystem.MinMaxCurve(velocity.x * 0.8f, velocity.x * 1.2f);

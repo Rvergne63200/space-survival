@@ -46,75 +46,293 @@ public static class MapUtility
         public float minTintRange;
     }
 
+    // Synchronous: the whole topography at once (map of the control panel). The minimap uses TopographyBuild in the
+    // background instead (a tile took about 100 ms on the main thread: a freeze each time it was drawn again)
     public static void FillTopography(Texture2D texture, Vector2 southWest, float stepX, float stepY, List<ContourSegment> contours,
         Color lowColor, Color highColor, float alpha, TopographyOptions options)
     {
-        int width = texture.width;
-        int height = texture.height;
-        ChunkManager chunks = ChunkManager.Instance;
-        float[,] heights = new float[width + 1, height + 1];
-        float minHeight = float.MaxValue;
-        float maxHeight = float.MinValue;
+        var build = new TopographyBuild(texture.width, texture.height, southWest, stepX, stepY, lowColor, highColor, alpha, options, contours != null);
+        build.Wait();
+        build.ApplyTo(texture, contours);
+    }
 
-        // The generated height is a pure function (TerrainShape): the columns are sampled in parallel
-        System.Threading.Tasks.Parallel.For(0, width + 1, x =>
+    /// <summary>
+    /// The topography of an area computed over a few frames, off the main thread: the heights (pure TerrainShape) and
+    /// their smoothing in a task, the tops of the rocks by a batch of raycasts in a job (RaycastCommand), then the
+    /// pixels and the contour lines in a second task. Poll it each frame on the main thread; once it returns true,
+    /// ApplyTo uploads the texture. Cancel (or let it finish) before dropping it: it holds native arrays.
+    /// </summary>
+    public sealed class TopographyBuild
+    {
+        private readonly int width, height;
+        private readonly Vector2 southWest;
+        private readonly float stepX, stepY;
+        private readonly Color lowColor, highColor;
+        private readonly float alpha;
+        private readonly TopographyOptions options;
+        private readonly bool withContours;
+
+        private float[,] heights;
+        private float groundMin, groundMax;
+        private Color32[] pixels;
+        private readonly List<ContourSegment> segments = new List<ContourSegment>();
+
+        private System.Threading.Tasks.Task heightsTask;
+        private System.Threading.Tasks.Task finishTask;
+
+        private Unity.Collections.NativeArray<RaycastCommand> commands;
+        private Unity.Collections.NativeArray<RaycastHit> hits;
+        private int[] commandCells;
+        private float[] commandBottoms;
+        private Unity.Jobs.JobHandle rayJob;
+        private bool raysScheduled;
+
+        public TopographyBuild(int width, int height, Vector2 southWest, float stepX, float stepY, Color lowColor, Color highColor,
+            float alpha, TopographyOptions options, bool withContours)
         {
-            for (int y = 0; y <= height; y++)
+            this.width = width;
+            this.height = height;
+            this.southWest = southWest;
+            this.stepX = stepX;
+            this.stepY = stepY;
+            this.lowColor = lowColor;
+            this.highColor = highColor;
+            this.alpha = alpha;
+            this.options = options;
+            this.withContours = withContours;
+
+            TerrainShape shape = ChunkManager.Instance != null ? ChunkManager.Instance.Shape : null;
+            heightsTask = System.Threading.Tasks.Task.Run(() => SampleHeights(shape));
+
+            if (options.minRockHeight > 0f)
             {
-                heights[x, y] = chunks != null ? chunks.GeneratedHeightAt(southWest.x + x * stepX, southWest.y + y * stepY) : 0f;
+                ScheduleRocks();
             }
-        });
-
-        // Two box blurs (close to a gaussian): the small bumps of the ground no longer draw shading and wavy contours
-        int blur = Mathf.RoundToInt(options.smoothing / Mathf.Max(stepX, stepY) * 0.5f);
-        if (blur >= 1)
-        {
-            BoxBlur(heights, blur);
-            BoxBlur(heights, blur);
         }
 
-        // The tint range comes from the ground only: the rocks above take the high colour
-        foreach (float value in heights)
+        // Main thread, once per frame: true when the result is ready for ApplyTo
+        public bool Poll()
         {
-            minHeight = Mathf.Min(minHeight, value);
-            maxHeight = Mathf.Max(maxHeight, value);
-        }
+            if (finishTask != null) return finishTask.IsCompleted;
+            if (!heightsTask.IsCompleted || (raysScheduled && !rayJob.IsCompleted)) return false;
 
-        if (options.minRockHeight > 0f)
-        {
-            AddRocks(heights, southWest, stepX, stepY, options.minRockHeight);
-        }
-
-        float range = Mathf.Max(Mathf.Max(1f, options.minTintRange), maxHeight - minHeight);
-        minHeight = (minHeight + maxHeight - range) * 0.5f;
-        Color[] pixels = new Color[width * height];
-        Vector3 light = new Vector3(-1f, 1.5f, 1f).normalized;
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
+            if (heightsTask.IsFaulted)
             {
-                float value = heights[x, y];
-                float right = heights[x + 1, y];
-                float up = heights[x, y + 1];
+                Debug.LogException(heightsTask.Exception);
+                heights = new float[width + 1, height + 1];
+            }
 
-                // Height as a tint, slope as a shading
-                Color color = Color.Lerp(lowColor, highColor, (value - minHeight) / range);
-                Vector3 normal = new Vector3(value - right, stepX, value - up).normalized;
-                float shade = Mathf.Clamp01(Vector3.Dot(normal, light));
-                color *= 0.75f + shade * 0.5f;
+            if (raysScheduled)
+            {
+                rayJob.Complete();
+                MergeRocks();
+            }
 
-                color.a = alpha;
-                pixels[y * width + x] = color;
+            finishTask = System.Threading.Tasks.Task.Run(Finish);
+            return false;
+        }
+
+        // Main thread: waits for the whole build (synchronous use)
+        public void Wait()
+        {
+            heightsTask.Wait();
+            if (raysScheduled) rayJob.Complete();
+            Poll();
+            finishTask.Wait();
+        }
+
+        public void ApplyTo(Texture2D texture, List<ContourSegment> contours)
+        {
+            if (finishTask == null || !finishTask.IsCompleted) return;
+
+            if (finishTask.IsFaulted)
+            {
+                Debug.LogException(finishTask.Exception);
+                return;
+            }
+
+            texture.SetPixels32(pixels);
+            texture.Apply();
+
+            if (contours != null)
+            {
+                contours.Clear();
+                contours.AddRange(segments);
             }
         }
 
-        texture.SetPixels(pixels);
-        texture.Apply();
-
-        if (contours != null)
+        // Frees the native arrays of the raycasts if they are still held (the tasks finish on their own)
+        public void Cancel()
         {
-            BuildContours(heights, southWest, stepX, stepY, contours);
+            if (!raysScheduled) return;
+            rayJob.Complete();
+            DisposeRays();
+        }
+
+        // ---- Task: the heights of the ground, smoothed, and their range
+        private void SampleHeights(TerrainShape shape)
+        {
+            var grid = new float[width + 1, height + 1];
+
+            // The generated height is a pure function (TerrainShape): the columns are sampled in parallel
+            System.Threading.Tasks.Parallel.For(0, width + 1, x =>
+            {
+                for (int y = 0; y <= height; y++)
+                {
+                    grid[x, y] = shape != null ? shape.Sample(southWest.x + x * stepX, southWest.y + y * stepY).height : 0f;
+                }
+            });
+
+            // Two box blurs (close to a gaussian): the small bumps of the ground no longer draw shading and wavy contours
+            int blur = Mathf.RoundToInt(options.smoothing / Mathf.Max(stepX, stepY) * 0.5f);
+            if (blur >= 1)
+            {
+                BoxBlur(grid, blur);
+                BoxBlur(grid, blur);
+            }
+
+            // The tint range comes from the ground only: the rocks above take the high colour
+            float min = float.MaxValue, max = float.MinValue;
+            foreach (float value in grid)
+            {
+                min = Mathf.Min(min, value);
+                max = Mathf.Max(max, value);
+            }
+
+            groundMin = min;
+            groundMax = max;
+            heights = grid;
+        }
+
+        // ---- Main thread: one ray down per sample under each decor rock at least minRockHeight tall (children of a
+        // DecorSpawner; the small rocks have no collider), cast in a job. Only the loaded chunks have rocks
+        // One ray per RockStride x RockStride samples (the canyon pans gave ~130 000 rays for a minimap tile)
+        private const int RockStride = 2;
+
+        private void ScheduleRocks()
+        {
+            Vector2 size = new Vector2(width * stepX, height * stepY);
+            Vector3 center = new Vector3(southWest.x + size.x * 0.5f, 0f, southWest.y + size.y * 0.5f);
+            int count = Physics.OverlapBoxNonAlloc(center, new Vector3(size.x * 0.5f, 5000f, size.y * 0.5f), overlap,
+                Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+
+            // First the rocks and their sample ranges, then the commands in arrays of the right size (a List of 40 000
+            // commands and its growth took ~60 ms on the main thread)
+            var rocks = new List<(int x0, int x1, int y0, int y1, float top, float bottom, float length, int layer)>();
+            int total = 0;
+
+            for (int c = 0; c < count; c++)
+            {
+                Collider collider = overlap[c];
+                Bounds bounds = collider.bounds;
+
+                if (collider is TerrainCollider || bounds.size.y < options.minRockHeight || collider.GetComponentInParent<DecorSpawner>() == null) continue;
+
+                int x0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.x - southWest.x) / stepX));
+                int x1 = Mathf.Min(width, Mathf.CeilToInt((bounds.max.x - southWest.x) / stepX));
+                int y0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.z - southWest.y) / stepY));
+                int y1 = Mathf.Min(height, Mathf.CeilToInt((bounds.max.z - southWest.y) / stepY));
+                if (x1 < x0 || y1 < y0) continue;
+
+                rocks.Add((x0, x1, y0, y1, bounds.max.y + 1f, bounds.min.y, bounds.size.y + 2f, collider.gameObject.layer));
+                total += ((x1 - x0) / RockStride + 1) * ((y1 - y0) / RockStride + 1);
+            }
+
+            if (total == 0) return;
+
+            var array = new RaycastCommand[total];
+            commandCells = new int[total];
+            commandBottoms = new float[total];
+            PhysicsScene scene = Physics.defaultPhysicsScene;
+            int i = 0;
+
+            foreach (var rock in rocks)
+            {
+                // Only the layer of this rock (the decor rocks are on Default, the terrain on its own layer)
+                var query = new QueryParameters(1 << rock.layer, false, QueryTriggerInteraction.Ignore, false);
+
+                for (int x = rock.x0; x <= rock.x1; x += RockStride)
+                {
+                    for (int y = rock.y0; y <= rock.y1; y += RockStride, i++)
+                    {
+                        var command = new RaycastCommand();
+                        command.from = new Vector3(southWest.x + x * stepX, rock.top, southWest.y + y * stepY);
+                        command.direction = Vector3.down;
+                        command.distance = rock.length;
+                        command.queryParameters = query;
+                        command.physicsScene = scene;
+                        array[i] = command;
+                        commandCells[i] = x * (height + 1) + y;
+                        commandBottoms[i] = rock.bottom;
+                    }
+                }
+            }
+
+            commands = new Unity.Collections.NativeArray<RaycastCommand>(array, Unity.Collections.Allocator.Persistent);
+            hits = new Unity.Collections.NativeArray<RaycastHit>(total, Unity.Collections.Allocator.Persistent);
+            rayJob = RaycastCommand.ScheduleBatch(commands, hits, 64, 1);
+            raysScheduled = true;
+        }
+
+        // ---- Main thread: the tops of the rocks raise the heights
+        private void MergeRocks()
+        {
+            for (int i = 0; i < hits.Length; i++)
+            {
+                RaycastHit hit = hits[i];
+                // no hit: distance 0 (the rays start above the rock: a real hit is never at 0; reading hit.collider
+                // for 40 000 rays was slow); a hit below the rock (another object of the layer under it) is not its top
+                if (hit.distance <= 0f || hit.point.y < commandBottoms[i]) continue;
+
+                int x0 = commandCells[i] / (height + 1), y0 = commandCells[i] % (height + 1);
+                for (int x = x0; x < Mathf.Min(x0 + RockStride, width + 1); x++)
+                    for (int y = y0; y < Mathf.Min(y0 + RockStride, height + 1); y++)
+                        if (hit.point.y > heights[x, y]) heights[x, y] = hit.point.y;
+            }
+
+            DisposeRays();
+        }
+
+        private void DisposeRays()
+        {
+            if (commands.IsCreated) commands.Dispose();
+            if (hits.IsCreated) hits.Dispose();
+            raysScheduled = false;
+        }
+
+        // ---- Task: tint by height, shading by slope, and the contour lines
+        private void Finish()
+        {
+            float range = Mathf.Max(Mathf.Max(1f, options.minTintRange), groundMax - groundMin);
+            float low = (groundMin + groundMax - range) * 0.5f;
+            var result = new Color32[width * height];
+            Vector3 light = new Vector3(-1f, 1.5f, 1f).normalized;
+
+            for (int x = 0; x < width; x++)
+            {
+                for (int y = 0; y < height; y++)
+                {
+                    float value = heights[x, y];
+                    float right = heights[x + 1, y];
+                    float up = heights[x, y + 1];
+
+                    // Height as a tint, slope as a shading
+                    Color color = Color.Lerp(lowColor, highColor, (value - low) / range);
+                    Vector3 normal = new Vector3(value - right, stepX, value - up).normalized;
+                    float shade = Mathf.Clamp01(Vector3.Dot(normal, light));
+                    color *= 0.75f + shade * 0.5f;
+
+                    color.a = alpha;
+                    result[y * width + x] = color;
+                }
+            }
+
+            pixels = result;
+
+            if (withContours)
+            {
+                BuildContours(heights, southWest, stepX, stepY, segments);
+            }
         }
     }
 
@@ -148,47 +366,8 @@ public static class MapUtility
         }
     }
 
-    // The decor rocks (children of a DecorSpawner) at least minHeight tall raise the heights to their top: each collider
-    // is cast down on the samples under its bounds. The small rocks have no collider and stay out. Only the loaded chunks
-    // have rocks
+    // Colliders in the area of a topography (main thread only)
     private static readonly Collider[] overlap = new Collider[2048];
-
-    private static void AddRocks(float[,] heights, Vector2 southWest, float stepX, float stepY, float minHeight)
-    {
-        int w = heights.GetLength(0);
-        int h = heights.GetLength(1);
-        Vector2 size = new Vector2((w - 1) * stepX, (h - 1) * stepY);
-        Vector3 center = new Vector3(southWest.x + size.x * 0.5f, 0f, southWest.y + size.y * 0.5f);
-        int count = Physics.OverlapBoxNonAlloc(center, new Vector3(size.x * 0.5f, 5000f, size.y * 0.5f), overlap,
-            Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore);
-
-        for (int c = 0; c < count; c++)
-        {
-            Collider collider = overlap[c];
-            Bounds bounds = collider.bounds;
-
-            if (collider is TerrainCollider || bounds.size.y < minHeight || collider.GetComponentInParent<DecorSpawner>() == null) continue;
-
-            int x0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.x - southWest.x) / stepX));
-            int x1 = Mathf.Min(w - 1, Mathf.CeilToInt((bounds.max.x - southWest.x) / stepX));
-            int y0 = Mathf.Max(0, Mathf.FloorToInt((bounds.min.z - southWest.y) / stepY));
-            int y1 = Mathf.Min(h - 1, Mathf.CeilToInt((bounds.max.z - southWest.y) / stepY));
-            float top = bounds.max.y + 1f;
-
-            for (int x = x0; x <= x1; x++)
-            {
-                for (int y = y0; y <= y1; y++)
-                {
-                    var ray = new Ray(new Vector3(southWest.x + x * stepX, top, southWest.y + y * stepY), Vector3.down);
-
-                    if (collider.Raycast(ray, out RaycastHit hit, bounds.size.y + 2f) && hit.point.y > heights[x, y])
-                    {
-                        heights[x, y] = hit.point.y;
-                    }
-                }
-            }
-        }
-    }
 
     // ---------- Contour lines ----------
 

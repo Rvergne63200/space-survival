@@ -15,17 +15,20 @@ public class RipplesSettings
     [Tooltip("Mask texels per side of a chunk")]
     [SerializeField] private int _resolution = 33;
 
+    // Soft waves since 2026-12-02 (thin hard lines before), without their own shadow (computed near the camera only, it moved with the view): wavelength 0.55, height 0.04, albedo 0.04, shadow 0.35, sharp profile (TerrainWorldUV_SandTest)
     [Header("Look (overrides the terrain material on the generated chunks)")]
     [Tooltip("Slope of the ripples (0 = no ripples anywhere)")]
     [SerializeField] private float _strength = 1f;
     [Tooltip("Distance between two crests, metres")]
-    [SerializeField] private float _wavelength = 0.55f;
+    [SerializeField] private float _wavelength = 1f;
     [Tooltip("Height of a ripple from trough to crest, metres")]
-    [SerializeField] private float _height = 0.04f;
+    [SerializeField] private float _height = 0.06f;
     [Tooltip("Darkening of the troughs and lee sides")]
-    [SerializeField] private float _albedo = 0.04f;
+    [SerializeField] private float _albedo = 0.05f;
+    [Tooltip("Shape of a ripple: 0 = sharp streaks (thin crest, steep lee side), 1 = soft waves (rounded, smooth gradients)")]
+    [SerializeField] private float _softness = 1f;
     [Tooltip("Darkening of the ripples' own shadows")]
-    [SerializeField] private float _shadow = 0.35f;
+    [SerializeField] private float _shadow = 0f;
 
     public float Canyon => _canyon;
     public float Dunes => _dunes;
@@ -37,6 +40,7 @@ public class RipplesSettings
     public float Height => _height;
     public float Albedo => _albedo;
     public float Shadow => _shadow;
+    public float Softness => _softness;
 }
 
 /// <summary>
@@ -53,7 +57,9 @@ public static class TerrainRipples
     private static readonly int ID_HEIGHT = Shader.PropertyToID("_RippleHeight");
     private static readonly int ID_ALBEDO = Shader.PropertyToID("_RippleAlbedo");
     private static readonly int ID_SHADOW = Shader.PropertyToID("_RippleShadow");
+    private static readonly int ID_SOFTNESS = Shader.PropertyToID("_RippleSoftness");
     private static readonly int ID_LAYERS = Shader.PropertyToID("_RippleLayers");
+    private static readonly int ID_WIND = Shader.PropertyToID("_RippleWind");
 
     /// <summary>Mask (res × res, row by row from the south-west corner) of the chunk whose south-west corner is at origin.</summary>
     public static float[] Generate(TerrainShape shape, RipplesSettings s, Vector2 origin, float size)
@@ -85,7 +91,9 @@ public static class TerrainRipples
     }
 
     /// <summary>Gives the mask and the look of the ripples to the terrain (main thread). Returns the texture (to destroy with the chunk).</summary>
-    public static Texture2D Apply(Terrain terrain, RipplesSettings s, float[] mask, Vector2 origin, float size)
+    /// <param name="wind">Direction (world x, z) the prevailing wind of the world blows toward: the crests stand across it. The
+    /// same on every chunk (a direction that changes over the ground broke the ripples into patches, 2026-12-02)</param>
+    public static Texture2D Apply(Terrain terrain, RipplesSettings s, float[] mask, Vector2 origin, float size, Vector2 wind)
     {
         int res = s.Resolution;
         var texture = new Texture2D(res, res, TextureFormat.R8, false, true)
@@ -112,8 +120,10 @@ public static class TerrainRipples
         block.SetFloat(ID_HEIGHT, s.Height);
         block.SetFloat(ID_ALBEDO, s.Albedo);
         block.SetFloat(ID_SHADOW, s.Shadow);
+        block.SetFloat(ID_SOFTNESS, s.Softness);
         // every ground layer: the mask decides (the steep rock layer is faded by the slope)
         block.SetVector(ID_LAYERS, Vector4.one);
+        block.SetVector(ID_WIND, new Vector4(wind.x, wind.y, 0f, 0f));
         terrain.SetSplatMaterialPropertyBlock(block);
         return texture;
     }

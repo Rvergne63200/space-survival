@@ -93,7 +93,8 @@ public class TerrainGenerator : MonoBehaviour
         if (rippleMask != null)
         {
             if (rippleTexture != null) Destroy(rippleTexture);
-            rippleTexture = TerrainRipples.Apply(terrain, ripples, rippleMask, origin, size);
+            // crests across the prevailing wind of the world (TerrainWind), the same on every chunk
+            rippleTexture = TerrainRipples.Apply(terrain, ripples, rippleMask, origin, size, shape.Wind.PrevailingDirection);
         }
 
         // Saved terrain flattenings (constructions), before the objects are placed on the terrain

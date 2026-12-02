@@ -15,6 +15,7 @@ Shader "Terrain/World UV Standard"
         _RippleAlbedo ("Ripple shading", Range(0, 0.3)) = 0.06
         _RippleHeight ("Ripple height, trough to crest (m)", Range(0, 0.3)) = 0.05
         _RippleShadow ("Ripple self-shadow darkening", Range(0, 1)) = 0.5
+        _RippleSoftness ("Ripple softness (0 sharp streaks, 1 soft waves)", Range(0, 1)) = 0
         _RippleWind ("Wind direction (x, z)", Vector) = (1, 0.3, 0, 0)
         _RippleLayers ("Ripples per layer (also grain, glints, patches)", Vector) = (1, 1, 0, 0)
         [HideInInspector] _RippleMask ("Ripple mask by biome (set by code on the generated chunks)", 2D) = "white" {}

@@ -30,6 +30,8 @@ public class TerrainShapeSettings : ScriptableObject
     [SerializeField] private CratersSettings _craters = new CratersSettings();
     [SerializeField] private GroundDetailSettings _groundDetail = new GroundDetailSettings();
     [SerializeField] private BiomesSettings _biomes = new BiomesSettings();
+    [Tooltip("Wind map: prevailing wind and effect of the relief on the wind (TerrainWind)")]
+    [SerializeField] private WindSettings _wind = new WindSettings();
 
     public RegionsSettings Regions => _regions;
     public PlainsSettings Plains => _plains;
@@ -40,4 +42,5 @@ public class TerrainShapeSettings : ScriptableObject
     public CratersSettings Craters => _craters;
     public GroundDetailSettings GroundDetail => _groundDetail;
     public BiomesSettings Biomes => _biomes;
+    public WindSettings Wind => _wind;
 }

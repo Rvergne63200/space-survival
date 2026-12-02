@@ -145,13 +145,20 @@ float RipplePhase(float2 xz, float2 dir, float2 perp, float wavelength)
 
 // Profile of a wind ripple, in [-1, 1]: a long gentle back rising into the wind, a thin sharp crest, a short steep lee
 // side, and a wide flat trough between two crests (thin streaks drawn by the wind, not round rolls)
+// _RippleSoftness blends it toward a soft wave: a rounded crest and trough, the lee side only a little steeper than the
+// windward one (a sine with its phase warped), every slope smooth so that the light fades from crest to trough instead
+// of drawing thin hard lines (2026-12-02, the generated chunks; 0 = the sharp streaks, material default)
+float _RippleSoftness;
 float RippleProfile(float u)
 {
     float f = frac(u);
     float rise = smoothstep(0.3, 0.93, f);
     rise *= rise;
     float fall = 1.0 - smoothstep(0.93, 1.0, f);
-    return rise * fall * 2.0 - 1.0;
+    float sharp = rise * fall * 2.0 - 1.0;
+    float g = f * 6.2831853;
+    float soft = -cos(g + 0.55 * sin(g));
+    return lerp(sharp, soft, saturate(_RippleSoftness));
 }
 
 
@@ -188,10 +195,13 @@ float3 SandRipples(float3 worldPos, float3 geomNormal, float layerWeight, out fl
     float2 xz = worldPos.xz;
 
     // Amplitude: patches, flat ground and dune slopes only, faded when a ripple gets smaller than a few pixels
-    float u0 = RipplePhase(xz, dir, perp, wavelength);
     float patches = lerp(0.35, 1.0, smoothstep(0.2, 0.6, RippleNoise(xz / 23.0 + 5.0)));
     float flat = saturate((geomNormal.y - 0.8) / 0.12);      // flat ground and gentle slopes: the steep dune faces stay grainy
-    float alias = 1.0 - saturate((fwidth(u0) - 0.12) / 0.2);
+    // Faded out as a wave gets from ~10 to ~4 pixels on screen, from the size of a pixel on the ground (steady, unlike the
+    // noisy phase it was measured on before). 2026-12-02: 16 to 7 pixels for a while, against moving bands that turned out
+    // to come from the ambient occlusion; the ripples then vanished too close
+    float pixel = length(fwidth(xz)) / wavelength;          // wavelengths per pixel
+    float alias = 1.0 - smoothstep(0.2, 0.50, pixel);
     float amp = patches * flat * alias * layerWeight;
     if (amp <= 0.001) return 0;
 
@@ -207,7 +217,10 @@ float3 SandRipples(float3 worldPos, float3 geomNormal, float layerWeight, out fl
     float t = 0;
     // The march (and the shadow) only near the camera: farther, the ripples keep their slope and shading only
     float marchFade = 1.0 - smoothstep(RIPPLE_MARCH_NEAR, RIPPLE_MARCH_FAR, distance(worldPos, _WorldSpaceCameraPos));
-    [loop] for (int i = 1; i <= RIPPLE_STEPS && marchFade > 0.01; i++)
+    // Not for the soft waves: the point found moves with the view, and with the fade around the camera the ripples
+    // seemed to slide and shade as the camera went up and down (2026-12-02); rounded waves need no occlusion
+    float parallaxFade = marchFade * (1.0 - saturate(_RippleSoftness));
+    [loop] for (int i = 1; i <= RIPPLE_STEPS && parallaxFade > 0.01; i++)
     {
         t = stepT * i;
         float3 p = start + V * t;

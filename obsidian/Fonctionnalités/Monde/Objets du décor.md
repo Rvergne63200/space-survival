@@ -60,11 +60,17 @@ Première passe de la méthode validée sur `Exemple_01` ([[07 - Habillage des f
 ## Nuages de poussière (sources des tempêtes de sable, 2026-12-01)
 - `DecorSpawner.SpawnDustClouds` : le prefab `Assets/Particles/TestParticles.prefab` (`DustCloudWind`, piloté par le vent de `WeatherSystem`), comme dans `Exemple_01` (24 par km², 5 m au-dessus du sol).
 - Un nuage par carré de 200 m (`dustCellSize`), à un point tiré de la seed, 5 m au-dessus du sol généré (`dustHeight`), jamais sur une pente de plus de 25° ; posé par le chunk qui contient le point, détruit avec lui. Partout, pas seulement dans les canyons.
+- Densité (2026-12-01, [[F72 - Carte des vents|F72]]) : chaque nuage posé reçoit le sable de son biome (`DustCloudWind.Density` = `WeatherSystem.SandDensity`), et suit le vent local ([[Météo]]).
 - Par biome (2026-12-01) : `dustByBiome` donne, pour un biome, la part des carrés qui reçoivent un nuage (biome du point tiré) ; un biome absent de la liste : tous. Liste vide pour l'instant (même densité partout), à régler biome par biome ([[F69 - Habiller le paysage|F69]]).
+
+- Collision avec les rochers (2026-12-02) : les particules des nuages s'arrêtent sur les colliders du calque `Default` (les rochers ; pas le terrain, ils mourraient sur chaque pente), en collision monde de qualité moyenne (requêtes en cache par voxels de 2 m), rayon de collision 8 % de la taille de la bouffée (son centre), puis perdent 3 % de leur vie à chaque frame de contact : elles traversent la fin de leur fondu et disparaissent sans « pop » (`DustCloudWind`, section Rocks).
+
+## Pose étalée (2026-12-02)
+- `DecorSpawner` pose les rochers d'un chunk sur plusieurs frames : `spawnBudget` ms (2) par frame, partagés par tous les chunks ; une fois le budget dépensé, la pose reprend à la frame suivante (`await Task.Yield()`). Un chunk de canyon posait tout d'un coup, ~35 ms ([[O08 - Performances des canyons|O08]]).
 
 ## Matériau des rochers (2026-12-01)
 - Les rochers générés utilisent le shader `Nature/Rock World Blend` ([[Rendu des rochers]]) : leurs matériaux `M_Rock_*` y sont passés ([[F71 - Fusion des rochers dans le jeu|F71]]).
-- Fusion au sol par chunk : après la pose, `DecorSpawner` appelle `RockGroundBlend.ApplyTo(terrain, renderers)`, qui donne à chaque rocher le terrain de son chunk dans un bloc de propriétés ; le bas du rocher prend la couleur du sol sur 2,5 m.
+- Fusion au sol par chunk : après la pose, `DecorSpawner` appelle `RockGroundBlend.ApplyTo(terrain, renderers)`, qui donne à chaque rocher le terrain de son chunk dans un bloc de propriétés ; le bas du rocher prend la couleur du sol sur 2,5 m. Au-delà de son chunk, un rocher ne reprend la hauteur du bord que sur 4 m, en fondu, et la fusion suit la part des 4 premiers sols sous le point (2026-12-02) : jusqu'à un demi-chunk, le bord d'un plateau pouvait être bien plus haut que le sol réel, et toute une face d'un panneau de canyon prenait la couleur (presque noire) du sol, coupée par les bords droits du chunk.
 
 ## Cailloux ramassables (retirés)
 - Les cailloux ramassables (`Rock_03_LOD2`, 0,1 % par m², composant `PickupSpawner` du prefab `Chunk`) ont été retirés le 2026-11-30 à la demande de l'utilisateur, avec leur script. L'item `Rock` (`0_Rock`) reste, pour les recettes.

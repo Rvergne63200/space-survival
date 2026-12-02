@@ -45,6 +45,11 @@ public class DecorSpawner : MonoBehaviour
         [Range(0f, 1f)] public float chance;
     }
 
+    [Tooltip("Main thread time given to placing rocks per frame, shared by every chunk (ms): a canyon chunk placed all its rocks in one frame, ~35 ms")]
+    [SerializeField] private float spawnBudget = 2f;
+    private static int budgetFrame = -1;
+    private static double budgetUsed;
+
     [Tooltip("Keep the colliders of the small rocks (off: the player walks through them, cheaper)")]
     [SerializeField] private bool smallRockColliders = false;
 
@@ -89,8 +94,19 @@ public class DecorSpawner : MonoBehaviour
         });
         if (this == null) return;
 
+        var watch = new System.Diagnostics.Stopwatch();
         foreach (DecorRock rock in rocks)
         {
+            // Spread over the frames: once the budget of this frame is spent, go on at the next one
+            while (true)
+            {
+                if (Time.frameCount != budgetFrame) { budgetFrame = Time.frameCount; budgetUsed = 0; }
+                if (budgetUsed < spawnBudget) break;
+                await Task.Yield();
+                if (this == null) return;
+            }
+            watch.Restart();
+
             GameObject rockObject = Instantiate(models[(int)rock.group][rock.variant], rock.position, rock.rotation, transform);
             rockObject.transform.localScale = rock.scale;
             if (rock.group == RockGroup.Small && !smallRockColliders)
@@ -101,6 +117,7 @@ public class DecorSpawner : MonoBehaviour
             }
             spawned.Add(rockObject);
             rockRenderers.AddRange(rockObject.GetComponentsInChildren<Renderer>());
+            budgetUsed += watch.Elapsed.TotalMilliseconds;
         }
 
         // Ground blend of the rocks (Nature/Rock World Blend): the terrain of this chunk under them
@@ -142,8 +159,13 @@ public class DecorSpawner : MonoBehaviour
                 float gx = (shape.Sample(x + 2f, z).height - shape.Sample(x - 2f, z).height) / 4f;
                 float gz = (shape.Sample(x, z + 2f).height - shape.Sample(x, z - 2f).height) / 4f;
                 if (Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg > dustMaxSlope) continue;
-                if (TerrainNoise.Hash01(i, j, seed + 2) >= DustChance(shape.BiomeAt(x, z))) continue;
-                spawned.Add(Instantiate(dustCloud, new Vector3(x, h + dustHeight, z), Quaternion.identity, transform));
+                TerrainBiome biome = shape.BiomeAt(x, z);
+                if (TerrainNoise.Hash01(i, j, seed + 2) >= DustChance(biome)) continue;
+                GameObject cloud = Instantiate(dustCloud, new Vector3(x, h + dustHeight, z), Quaternion.identity, transform);
+                // Sand of the biome (WeatherSystem.SandDensity): fewer clouds raised in the plains than in the canyons
+                DustCloudWind wind = cloud.GetComponent<DustCloudWind>();
+                if (wind != null && WeatherSystem.Instance != null) wind.Density = WeatherSystem.Instance.SandDensity(biome);
+                spawned.Add(cloud);
             }
         }
     }

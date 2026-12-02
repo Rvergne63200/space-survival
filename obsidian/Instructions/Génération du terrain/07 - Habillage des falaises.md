@@ -21,7 +21,7 @@ Méthode validée par l'utilisateur le 2026-11-26 sur la scène de référence `
 ## 1. Talus (modifie la heightmap)
 - Sources : paroi (> 40°) dont la hauteur au-dessus du sol local dépasse Ht = 8 + 6·Perlin(x·0,025, z·0,025) m.
 - h = max(h, sol + Ht·(1 − d/R)^1,6) avec R = Ht/0,62·1,3 (~37° en haut, plat au pied), surplus plafonné à 14 m, flou 3×3. Nul autour des structures.
-- Pentes restées nues : couche de terrain de roche (`Ground_RockWall`) peinte de 36° à 46° de pente.
+- Pentes restées nues : couche de terrain de roche (`Ground_RockWall`) peinte de 36° à 46° de pente dans `Exemple_01`. En jeu (2026-12-02) : 34° à 54°, seuil décalé par un bruit et flouté, car une ligne nette en haut du talus est laide là où aucun pan ne couvre la paroi.
 
 ## 2. Pans (Rock_Eroded_04-06)
 - Points candidats : paroi > 45° à mi-hauteur (|h − (sol + Hw/2)| < 8 % Hw), Hw ≥ 12 m ; parcourus dans un ordre tiré de la seed ; modèle au hasard parmi les trois.

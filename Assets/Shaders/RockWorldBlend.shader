@@ -189,9 +189,11 @@ Shader "Nature/Rock World Blend"
 
         // Colour of the terrain at (x, z): its 4 first layers mixed by the splatmap. lod: mip bias of the layers (high = their
         // average colour, used higher on the rock where the projection from above would stretch them)
-        half3 GroundColor(float2 uv, float2 xz, float lod)
+        // coverage: weight of these 4 layers under the point (0 on a ground left out, the bare rock of the steep walls)
+        half3 GroundColor(float2 uv, float2 xz, float lod, out half coverage)
         {
             half4 c = tex2Dlod(_RockGroundControl, float4(uv, 0, 0));
+            coverage = saturate(dot(c, 1.0));
             // world position, like the terrain shader Terrain/World UV Standard (the layers match between the chunks)
             float2 local = xz;
             half3 col = c.r * tex2Dlod(_RockGroundSplat0, float4(local * _RockGroundST0.xy + _RockGroundST0.zw, 0, lod)).rgb
@@ -293,9 +295,13 @@ Shader "Nature/Rock World Blend"
             [branch] if (_RockGroundParams.z > 0.5)
             {
                 float2 uv = (p.xz - _RockGroundRect.xy) / _RockGroundRect.zw;
-                // a rock crossing the edge of its chunk (generated world) takes the heights of the edge, up to half a
-                // chunk away; farther, no blend
-                if (all(uv >= -0.5) && all(uv <= 1.5))
+                // A rock crossing the edge of its chunk (generated world) takes the heights of the edge a few metres
+                // beyond it only, faded out: up to half a chunk away, the edge of a plateau could stand far above the real
+                // ground, and a whole face of a canyon pan took the colour of the ground, cut by the straight edges of the
+                // chunk (2026-12-02)
+                float2 outside = max(-uv, uv - 1.0) * _RockGroundRect.zw;       // metres beyond the chunk, per axis
+                float edgeFade = 1.0 - saturate(max(outside.x, outside.y) / 4.0);
+                if (edgeFade > 0.0)
                 {
                     uv = saturate(uv);
                     float groundY = _RockGroundParams.x + tex2Dlod(_RockGroundHeight, float4(uv, 0, 0)).r * _RockGroundParams.y;
@@ -304,8 +310,11 @@ Shader "Nature/Rock World Blend"
                     float blend = saturate(1.0 - h + edge);
                     blend = blend * blend * (3.0 - 2.0 * blend);
                     blend *= lerp(0.7, 1.0, saturate(geomNormal.y + 0.5));     // dust holds better on the faces turned up
-                    blend *= _BlendStrength;
-                    half3 ground = GroundColor(uv, p.xz, saturate(h) * 6.0);
+                    blend *= _BlendStrength * edgeFade;
+                    half coverage;
+                    half3 ground = GroundColor(uv, p.xz, saturate(h) * 6.0, coverage);
+                    // no colour to take where the ground is a layer left out (its normalised mix was near black)
+                    blend *= saturate(coverage * 2.0);
                     albedo = lerp(albedo, ground, blend);
                     normal = lerp(normal, geomNormal, blend * 0.6);
                     smoothness = lerp(smoothness, _DustSmoothness, blend);

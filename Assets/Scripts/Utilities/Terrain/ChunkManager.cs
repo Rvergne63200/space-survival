@@ -23,6 +23,8 @@ public class ChunkManager : MonoBehaviour
     Transform playerTransform;
     // Built from the settings and the world seed: gives the generated height of any point, loaded or not
     TerrainShape shape;
+    // The shape of the generated world (null before Awake): relief, biomes, wind map
+    public TerrainShape Shape => shape;
 
     // Terrain flattenings (constructions): saved, and applied again to the chunks when they are generated
     readonly List<TerrainEditSaveData> terrainEdits = new List<TerrainEditSaveData>();
@@ -39,6 +41,11 @@ public class ChunkManager : MonoBehaviour
 
     HashSet<Vector2Int> loadedChunks = new HashSet<Vector2Int>();
     HashSet<Vector2Int> generatedChunks = new HashSet<Vector2Int>();
+
+    // New chunks waiting to be created, a few per frame (a whole row at once froze the game ~40 ms at each border)
+    readonly List<Vector2Int> pendingChunks = new List<Vector2Int>();
+    // Main thread time given to the creation of new chunks per frame (ms); the chunks next to the player are always created at once
+    [SerializeField] float chunkCreationBudget = 3f;
 
     public HashSet<Transform> ToReplace = new HashSet<Transform>();
 
@@ -229,6 +236,8 @@ public class ChunkManager : MonoBehaviour
         if (playerTransform == null) return;
 
         Vector2Int playerChunk = GetChunkPositionFor(playerTransform.position);
+
+        CreatePendingChunks(playerChunk);
 
         // The needed chunks only change when the player enters another chunk
         if (lastPlayerChunk == playerChunk) return;
@@ -459,12 +468,43 @@ public class ChunkManager : MonoBehaviour
 
                 if (!loadedChunks.Contains(coord))
                 {
-                    LoadChunk(coord);
-                    generatedChunks.Add(coord);
+                    // An existing chunk is only activated (cheap); a new one waits in the queue, except next to the player
+                    if (chunks.ContainsKey(coord) || Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) <= 1)
+                    {
+                        LoadChunk(coord);
+                        generatedChunks.Add(coord);
+                    }
+                    else if (!pendingChunks.Contains(coord))
+                    {
+                        pendingChunks.Add(coord);
+                    }
                 }
             }
         }
     }
+
+    // Creates the queued chunks still needed, nearest first, within chunkCreationBudget ms (at least one per frame)
+    void CreatePendingChunks(Vector2Int playerChunk)
+    {
+        if (pendingChunks.Count == 0) return;
+
+        pendingChunks.RemoveAll(coord => !loadedChunks.Contains(coord) || chunks.ContainsKey(coord));
+        pendingChunks.Sort((a, b) => ChunkDistance(a, playerChunk).CompareTo(ChunkDistance(b, playerChunk)));
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        int created = 0;
+
+        while (created < pendingChunks.Count && (created == 0 || watch.Elapsed.TotalMilliseconds < chunkCreationBudget))
+        {
+            Vector2Int coord = pendingChunks[created++];
+            LoadChunk(coord);
+            generatedChunks.Add(coord);
+        }
+
+        pendingChunks.RemoveRange(0, created);
+    }
+
+    static int ChunkDistance(Vector2Int a, Vector2Int b) => Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
 
     void UnloadNotNeededChunks(HashSet<Vector2Int> neededChunks)
     {

@@ -4,8 +4,8 @@ using UnityEngine.UIElements;
 
 // Round minimap of the HUD (element "minimap" of Hud.uxml), turning with the view: what is in front of the player is at
 // the top. Stylized like the map of the control panel (MapUtility), without the electrical network:
-// - topography of a square tile around the player (generated heights), generated again when the player gets close to
-//   its edge
+// - topography of a square tile around the player (generated heights and big rocks), generated again in the background
+//   (MapUtility.TopographyBuild) when the player gets close to its edge or rocks change on it
 // - a grid every 25 m, the outlines of the buildings and corridors (BuiltStructure) and of the placed objects
 //   (PlacedObject), collected again every "refreshInterval" seconds
 // The tile (element "minimap-image") is moved and turned around the player; the arrow at the center is the player
@@ -37,6 +37,11 @@ public class MinimapUI : MonoBehaviour
     [Tooltip("Delay before the tile is drawn again when rocks are placed or removed on it, seconds")]
     [SerializeField] private float rockRefreshDelay = 0.5f;
     private float rockRefreshTimer = -1f;
+
+    // Tile being computed in the background (MapUtility.TopographyBuild): shown once ready, the old one until then
+    private MapUtility.TopographyBuild build;
+    private Vector2 buildCenter;
+    private float buildSize;
 
     private CameraMovement view;
 
@@ -79,6 +84,9 @@ public class MinimapUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        build?.Cancel();
+        build = null;
+
         if (topography != null)
         {
             Destroy(topography);
@@ -156,11 +164,24 @@ public class MinimapUI : MonoBehaviour
         float half = radius * tileFactor * 0.5f;
         Vector2 offset = position - tileCenter;
 
-        if (!hasTile || Mathf.Max(Mathf.Abs(offset.x), Mathf.Abs(offset.y)) > half - radius * 1.1f)
+        // A tile computed in the background is ready: it replaces the shown one
+        if (build != null && build.Poll())
+        {
+            build.ApplyTo(topography, contours);
+            build = null;
+            hasTile = true;
+            tileCenter = buildCenter;
+            tileSize = buildSize;
+            image.MarkDirtyRepaint();
+            offset = position - tileCenter;
+        }
+
+        // One tile at a time: the next one is decided once this one is shown
+        if (build == null && (!hasTile || Mathf.Max(Mathf.Abs(offset.x), Mathf.Abs(offset.y)) > half - radius * 1.1f))
         {
             GenerateTile(position);
         }
-        else if (rockRefreshTimer >= 0f && (rockRefreshTimer -= Time.deltaTime) < 0f)
+        else if (build == null && rockRefreshTimer >= 0f && (rockRefreshTimer -= Time.deltaTime) < 0f)
         {
             GenerateTile(tileCenter);
         }
@@ -213,10 +234,9 @@ public class MinimapUI : MonoBehaviour
 
     private void GenerateTile(Vector2 center)
     {
-        hasTile = true;
         rockRefreshTimer = -1f;
-        tileCenter = center;
-        tileSize = radius * tileFactor;
+        buildCenter = center;
+        buildSize = radius * tileFactor;
 
         if (topography == null || topography.width != topographyResolution)
         {
@@ -226,15 +246,15 @@ public class MinimapUI : MonoBehaviour
             image.style.backgroundImage = Background.FromTexture2D(topography);
         }
 
-        float step = tileSize / topographyResolution;
-        MapUtility.FillTopography(topography, center - new Vector2(tileSize, tileSize) * 0.5f, step, step, contours,
-            lowColor, highColor, backgroundAlpha, new MapUtility.TopographyOptions
+        // In the background (heights in a task, rocks in a raycast job): shown by LateUpdate once ready
+        float step = buildSize / topographyResolution;
+        build = new MapUtility.TopographyBuild(topographyResolution, topographyResolution, center - new Vector2(buildSize, buildSize) * 0.5f,
+            step, step, lowColor, highColor, backgroundAlpha, new MapUtility.TopographyOptions
             {
                 smoothing = reliefSmoothing,
                 minRockHeight = minRockHeight,
                 minTintRange = minTintRange,
-            });
-        image.MarkDirtyRepaint();
+            }, true);
     }
 
     // The tile under the minimap: the player at the center, turned so that the view points up

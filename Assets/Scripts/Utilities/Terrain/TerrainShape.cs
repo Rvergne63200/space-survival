@@ -31,7 +31,11 @@ public class TerrainShape
             new TerrainGroundDetail(settings.GroundDetail, seed),
         };
         Biomes = new TerrainBiomes(settings.Biomes, settings.Plateaus);
+        Wind = new TerrainWind(this, settings.Wind, seed);
     }
+
+    /// <summary>The wind map: prevailing wind and effect of the relief on the wind.</summary>
+    public TerrainWind Wind { get; }
 
     public TerrainSample Sample(float x, float z) => SampleRelief(x, z).ToSample();
 

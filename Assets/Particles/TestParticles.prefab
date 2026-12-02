@@ -445,7 +445,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -498,7 +498,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -5281,7 +5281,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -5334,7 +5334,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -9718,8 +9718,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c006e764b91844f8bd7aa8d1405d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DustCloudWind
-  minWind: 3
-  fullWind: 12
+  minWind: 5
+  fullWind: 14
+  windCurve: 2
   rate: 10
   stormRate: 3
   windShare: {x: 0.6, y: 1}

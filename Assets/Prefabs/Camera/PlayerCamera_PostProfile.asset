@@ -1414,16 +1414,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1cb7e9e120078f43bce4f0b1be547a7, type: 3}
   m_Name: AmbientOcclusion
   m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.AmbientOcclusion
-  active: 1
+  active: 0
   enabled:
     overrideState: 1
-    value: 1
+    value: 0
   mode:
     overrideState: 1
     value: 1
   intensity:
     overrideState: 1
-    value: 0.7
+    value: 1.18
   color:
     overrideState: 0
     value: {r: 0, g: 0, b: 0, a: 1}
@@ -1441,19 +1441,19 @@ MonoBehaviour:
     value: -12
   thicknessModifier:
     overrideState: 1
-    value: 1.5
+    value: 1
   zBias:
-    overrideState: 0
-    value: 0.0001
+    overrideState: 1
+    value: 0.000104
   directLightingStrength:
     overrideState: 0
     value: 0
   radius:
     overrideState: 0
-    value: 0.25
+    value: 25
   quality:
     overrideState: 0
-    value: 2
+    value: 3
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

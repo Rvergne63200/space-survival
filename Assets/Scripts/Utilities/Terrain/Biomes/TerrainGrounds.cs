@@ -31,10 +31,14 @@ public class GroundsSettings
 {
     [Tooltip("Radius of the blur between the biomes, texels (about metres): width of the soft transitions")]
     [SerializeField] private int _blendRadius = 4;
-    [Tooltip("Slope where the bare rock layer starts, degrees")]
-    [SerializeField] private float _rockWallFrom = 36f;
-    [Tooltip("Slope where the ground is only bare rock, degrees")]
-    [SerializeField] private float _rockWallTo = 46f;
+    [Tooltip("Slope where the bare rock layer starts, degrees (36 until 2026-12-02: a clean line at the top of the taluses)")]
+    [SerializeField] private float _rockWallFrom = 34f;
+    [Tooltip("Slope where the ground is only bare rock, degrees (46 until 2026-12-02)")]
+    [SerializeField] private float _rockWallTo = 54f;
+    [Tooltip("Noise added to the slope before the bare rock threshold, degrees: the edge of the rock wanders, with patches of rock on the talus and of sand on the wall")]
+    [SerializeField] private float _rockWallNoise = 7f;
+    [Tooltip("Radius of the blur of the bare rock layer, texels (about metres; at most the blend radius)")]
+    [SerializeField] private int _rockWallBlur = 2;
     [Tooltip("Share of dust in the foothills and hills: min and max, varied by a noise")]
     [SerializeField] private Vector2 _hillDust = new Vector2(0.1f, 0.45f);
     [Tooltip("Size of the patches of the dust nuance, metres")]
@@ -43,6 +47,8 @@ public class GroundsSettings
     public int BlendRadius => _blendRadius;
     public float RockWallFrom => _rockWallFrom;
     public float RockWallTo => _rockWallTo;
+    public float RockWallNoise => _rockWallNoise;
+    public int RockWallBlur => Mathf.Clamp(_rockWallBlur, 0, _blendRadius);
     public Vector2 HillDust => _hillDust;
     public float NuanceSize => _nuanceSize;
 }
@@ -76,7 +82,7 @@ public static class TerrainGrounds
         // Ground of each biome, before the blur
         var w = new float[Layers][,];
         for (int k = 0; k < Layers; k++) w[k] = new float[n, n];
-        var slopes = new float[n, n];
+        var rocks = new float[n, n];     // weight of the bare rock, before its blur
 
         for (int y = 0; y < n; y++)
         {
@@ -86,7 +92,11 @@ public static class TerrainGrounds
                 float gx = (points[y + 1, x + 2].height - points[y + 1, x].height) / (2f * step);
                 float gz = (points[y + 2, x + 1].height - points[y, x + 1].height) / (2f * step);
                 float slope = Mathf.Atan(Mathf.Sqrt(gx * gx + gz * gz)) * Mathf.Rad2Deg;
-                slopes[y, x] = slope;
+                // Bare rock of the slopes (2026-12-02): the threshold wanders with a noise (patches of 30 m, then of
+                // 8 m), so the edge of the rock is not a clean line along the top of the talus
+                float wander = TerrainNoise.Fbm(p.x / 30f, p.z / 30f, shape.Seed + 903u, 2)
+                    + 0.5f * TerrainNoise.Gradient(p.x / 8f, p.z / 8f, shape.Seed + 904u);
+                rocks[y, x] = TerrainNoise.SmoothStep01(s.RockWallFrom, s.RockWallTo, slope + s.RockWallNoise * wander);
 
                 TerrainBiome biome = shape.Biomes.Classify(p, slope);
                 float dust;
@@ -113,6 +123,8 @@ public static class TerrainGrounds
 
         for (int k = 0; k < Layers; k++)
             w[k] = Blur(w[k], n, s.BlendRadius);
+        // a narrower blur for the rock: its edge stays irregular, but soft
+        rocks = Blur(rocks, n, s.RockWallBlur);
 
         // Crop the margin, add the bare rock of the slopes, and give each weight to its terrain layer
         int[] target = { layers.rust, layers.dust, layers.ochre, layers.sediment, layers.rockWall };
@@ -123,7 +135,7 @@ public static class TerrainGrounds
             for (int x = 0; x < res; x++)
             {
                 int gx = x + margin, gy = y + margin;
-                float rock = TerrainNoise.SmoothStep01(s.RockWallFrom, s.RockWallTo, slopes[gy, gx]);
+                float rock = rocks[gy, gx];
                 float total = 0f;
                 for (int k = 0; k < Layers; k++)
                 {

@@ -15,7 +15,7 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 
 ## Prochains numéros libres
 
-- Bug : **B69** · Feature : **F72** · Optimisation : **O08** · Refonte : **R24**
+- Bug : **B69** · Feature : **F73** · Optimisation : **O09** · Refonte : **R24**
 
 ## Bugs
 
@@ -52,11 +52,13 @@ Une note par tâche ouverte. Chaque note a ses propriétés : `id`, `categorie`,
 - [[F67 - Éléments naturels 3D]] · Terrain
 - [[F69 - Habiller le paysage]] · Terrain
 - [[F71 - Fusion des rochers dans le jeu]] · Terrain · *en cours*
+- [[F72 - Carte des vents]] · Météo · *en cours*
 - [[F65 - Intégration des modèles 3D]] · Modèles · *en cours*
 
 ## Optimisations
 
 - [[O03 - Monde infini]] · Terrain
+- [[O08 - Performances des canyons]] · Terrain · *en cours*
 
 ## Refontes
 

@@ -14,6 +14,7 @@ Le concept du jeu : gameplay, systèmes, monde, progression. Ces notes disent **
 
 ## Monde
 - [[La planète]]
+- [[Carte des vents]]
 - [[Paysages de la planète]]
 - [[Vie ancienne de la planète]]
 
